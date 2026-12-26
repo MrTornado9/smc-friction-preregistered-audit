@@ -4,6 +4,7 @@ title: "When Smart-Money Concepts Meet Market Friction: A Pre-Registered Multi-A
 version: "1.0.0"
 date-released: "2026-12-26"
 license: MIT
+repository-code: "https://github.com/MrTornado9/smc-friction-preregistered-audit"
 authors:
   - family-names: "Esa"
     given-names: "Kareem Said Ahmed"
