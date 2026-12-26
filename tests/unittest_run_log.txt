@@ -1,6 +1,7 @@
 test_01_original_seal_intact_and_ast_clean (test_v18_paper_package.TestV18PaperPackage) ... ok
 test_02_parity_ram_and_exp_outputs (test_v18_paper_package.TestV18PaperPackage) ... ok
 test_03_all_9_figures_8_tables_and_appendix (test_v18_paper_package.TestV18PaperPackage) ... ok
+test_04_r3_forward_oof_spread_cis_and_trade_csv (test_v18_paper_package.TestV18PaperPackage) ... ok
 test_01_ast_zero_leakage_and_governance (test_v18_stage0_integrity.TestV18Stage0Integrity) ... ok
 test_02_altdata_publication_lag_and_unit_scaling (test_v18_stage0_integrity.TestV18Stage0Integrity) ... ok
 test_03_causal_truncation_invariance (test_v18_stage0_integrity.TestV18Stage0Integrity) ... ok
@@ -22,6 +23,6 @@ test_03_dual_clock_mtm_telescoping_and_volbar_parity (test_v18_stage3b_integrity
 test_04_stage3b_ram_ledger_gates_and_verdict_report (test_v18_stage3b_integrity.TestV18Stage3BIntegrity) ... ok
 
 ----------------------------------------------------------------------
-Ran 22 tests in 30.563s
+Ran 23 tests in 30.700s
 
 OK

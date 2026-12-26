@@ -1,0 +1,1644 @@
+{
+  "generated_utc": "2026-12-26T18:55:50.140320+00:00",
+  "original_sha256_seal_verified": "22869ae3bea4c8ad115fa3013ce62439179eb36c4c5da2e306d8f00c27a2b0a3",
+  "peak_ram_mb": 198.2,
+  "audit_a_forward_oof_and_quantile": {
+    "provenance": "POST-HOC SENSITIVITY",
+    "blocks_blind": {},
+    "summary_blind": {
+      "PURGED_KFOLD": {
+        "blocks": [
+          {
+            "block": "2025-H1",
+            "n_train": 756,
+            "n_oof_valid": 756,
+            "n_test": 78,
+            "p_be": 0.33377,
+            "q_iso_linear": 0.69562,
+            "q_iso_higher": 0.69562,
+            "q_platt_linear": 0.6667,
+            "q_platt_higher": 0.66674
+          },
+          {
+            "block": "2025-H2",
+            "n_train": 833,
+            "n_oof_valid": 833,
+            "n_test": 78,
+            "p_be": 0.33472,
+            "q_iso_linear": 0.6893,
+            "q_iso_higher": 0.6893,
+            "q_platt_linear": 0.68389,
+            "q_platt_higher": 0.68392
+          },
+          {
+            "block": "2026-H1",
+            "n_train": 915,
+            "n_oof_valid": 915,
+            "n_test": 74,
+            "p_be": 0.33545,
+            "q_iso_linear": 0.67746,
+            "q_iso_higher": 0.67746,
+            "q_platt_linear": 0.68542,
+            "q_platt_higher": 0.6855
+          },
+          {
+            "block": "2026-H2",
+            "n_train": 988,
+            "n_oof_valid": 988,
+            "n_test": 58,
+            "p_be": 0.33578,
+            "q_iso_linear": 0.70121,
+            "q_iso_higher": 0.70121,
+            "q_platt_linear": 0.66554,
+            "q_platt_higher": 0.66565
+          }
+        ],
+        "calibrators": {
+          "ISOTONIC": {
+            "brier": 0.2213,
+            "brier_base": 0.2231,
+            "bss": 0.0083,
+            "log_loss": 0.634,
+            "ece_pct": 1.27,
+            "noconf_1x": {
+              "n_active": 126,
+              "wr_pct": 36.51,
+              "pf": 1.126,
+              "total_r": 6.16,
+              "sharpe": 0.397,
+              "max_dd_r": 8.82,
+              "calmar": 0.357,
+              "n_sessions": 566
+            },
+            "quantile_methods": {
+              "linear": {
+                "emp_cov_pct": 94.79,
+                "n_conf1": 0,
+                "n_unc01": 245,
+                "n_block0": 43,
+                "pct_unc01": 85.07,
+                "1x": {
+                  "n_active": 126,
+                  "wr_pct": 36.51,
+                  "pf": 1.126,
+                  "total_r": 3.08,
+                  "sharpe": 0.397,
+                  "max_dd_r": 4.41,
+                  "calmar": 0.357,
+                  "n_sessions": 566
+                },
+                "recorded": {
+                  "n_active": 126,
+                  "wr_pct": 36.51,
+                  "pf": 1.136,
+                  "total_r": 3.31,
+                  "sharpe": 0.426,
+                  "max_dd_r": 4.29,
+                  "calmar": 0.395,
+                  "n_sessions": 566
+                },
+                "2x": {
+                  "n_active": 126,
+                  "wr_pct": 36.51,
+                  "pf": 1.053,
+                  "total_r": 1.36,
+                  "sharpe": 0.175,
+                  "max_dd_r": 4.87,
+                  "calmar": 0.143,
+                  "n_sessions": 566
+                },
+                "swap": {
+                  "n_active": 126,
+                  "wr_pct": 36.51,
+                  "pf": 1.053,
+                  "total_r": 1.34,
+                  "sharpe": 0.173,
+                  "max_dd_r": 4.76,
+                  "calmar": 0.144,
+                  "n_sessions": 566
+                },
+                "gate1_pass": false,
+                "gate2_pass": false,
+                "verdict": "NO_GO"
+              },
+              "higher": {
+                "emp_cov_pct": 94.79,
+                "n_conf1": 0,
+                "n_unc01": 245,
+                "n_block0": 43,
+                "pct_unc01": 85.07,
+                "1x": {
+                  "n_active": 126,
+                  "wr_pct": 36.51,
+                  "pf": 1.126,
+                  "total_r": 3.08,
+                  "sharpe": 0.397,
+                  "max_dd_r": 4.41,
+                  "calmar": 0.357,
+                  "n_sessions": 566
+                },
+                "recorded": {
+                  "n_active": 126,
+                  "wr_pct": 36.51,
+                  "pf": 1.136,
+                  "total_r": 3.31,
+                  "sharpe": 0.426,
+                  "max_dd_r": 4.29,
+                  "calmar": 0.395,
+                  "n_sessions": 566
+                },
+                "2x": {
+                  "n_active": 126,
+                  "wr_pct": 36.51,
+                  "pf": 1.053,
+                  "total_r": 1.36,
+                  "sharpe": 0.175,
+                  "max_dd_r": 4.87,
+                  "calmar": 0.143,
+                  "n_sessions": 566
+                },
+                "swap": {
+                  "n_active": 126,
+                  "wr_pct": 36.51,
+                  "pf": 1.053,
+                  "total_r": 1.34,
+                  "sharpe": 0.173,
+                  "max_dd_r": 4.76,
+                  "calmar": 0.144,
+                  "n_sessions": 566
+                },
+                "gate1_pass": false,
+                "gate2_pass": false,
+                "verdict": "NO_GO"
+              }
+            }
+          },
+          "PLATT": {
+            "brier": 0.2221,
+            "brier_base": 0.2231,
+            "bss": 0.0045,
+            "log_loss": 0.6361,
+            "ece_pct": 1.34,
+            "noconf_1x": {
+              "n_active": 177,
+              "wr_pct": 34.46,
+              "pf": 1.079,
+              "total_r": 4.78,
+              "sharpe": 0.274,
+              "max_dd_r": 9.66,
+              "calmar": 0.253,
+              "n_sessions": 573
+            },
+            "quantile_methods": {
+              "linear": {
+                "emp_cov_pct": 92.71,
+                "n_conf1": 0,
+                "n_unc01": 215,
+                "n_block0": 73,
+                "pct_unc01": 74.65,
+                "1x": {
+                  "n_active": 177,
+                  "wr_pct": 34.46,
+                  "pf": 1.079,
+                  "total_r": 2.39,
+                  "sharpe": 0.274,
+                  "max_dd_r": 4.83,
+                  "calmar": 0.253,
+                  "n_sessions": 573
+                },
+                "recorded": {
+                  "n_active": 177,
+                  "wr_pct": 34.46,
+                  "pf": 1.088,
+                  "total_r": 2.65,
+                  "sharpe": 0.304,
+                  "max_dd_r": 4.76,
+                  "calmar": 0.285,
+                  "n_sessions": 573
+                },
+                "2x": {
+                  "n_active": 177,
+                  "wr_pct": 34.46,
+                  "pf": 1.01,
+                  "total_r": 0.33,
+                  "sharpe": 0.038,
+                  "max_dd_r": 5.81,
+                  "calmar": 0.029,
+                  "n_sessions": 573
+                },
+                "swap": {
+                  "n_active": 177,
+                  "wr_pct": 34.46,
+                  "pf": 1.012,
+                  "total_r": 0.38,
+                  "sharpe": 0.044,
+                  "max_dd_r": 5.94,
+                  "calmar": 0.033,
+                  "n_sessions": 573
+                },
+                "gate1_pass": false,
+                "gate2_pass": false,
+                "verdict": "NO_GO"
+              },
+              "higher": {
+                "emp_cov_pct": 92.71,
+                "n_conf1": 0,
+                "n_unc01": 215,
+                "n_block0": 73,
+                "pct_unc01": 74.65,
+                "1x": {
+                  "n_active": 177,
+                  "wr_pct": 34.46,
+                  "pf": 1.079,
+                  "total_r": 2.39,
+                  "sharpe": 0.274,
+                  "max_dd_r": 4.83,
+                  "calmar": 0.253,
+                  "n_sessions": 573
+                },
+                "recorded": {
+                  "n_active": 177,
+                  "wr_pct": 34.46,
+                  "pf": 1.088,
+                  "total_r": 2.65,
+                  "sharpe": 0.304,
+                  "max_dd_r": 4.76,
+                  "calmar": 0.285,
+                  "n_sessions": 573
+                },
+                "2x": {
+                  "n_active": 177,
+                  "wr_pct": 34.46,
+                  "pf": 1.01,
+                  "total_r": 0.33,
+                  "sharpe": 0.038,
+                  "max_dd_r": 5.81,
+                  "calmar": 0.029,
+                  "n_sessions": 573
+                },
+                "swap": {
+                  "n_active": 177,
+                  "wr_pct": 34.46,
+                  "pf": 1.012,
+                  "total_r": 0.38,
+                  "sharpe": 0.044,
+                  "max_dd_r": 5.94,
+                  "calmar": 0.033,
+                  "n_sessions": 573
+                },
+                "gate1_pass": false,
+                "gate2_pass": false,
+                "verdict": "NO_GO"
+              }
+            }
+          }
+        }
+      },
+      "FORWARD_EXPANDING": {
+        "blocks": [
+          {
+            "block": "2025-H1",
+            "n_train": 756,
+            "n_oof_valid": 604,
+            "n_test": 78,
+            "p_be": 0.33377,
+            "q_iso_linear": 0.67618,
+            "q_iso_higher": 0.67618,
+            "q_platt_linear": 0.67626,
+            "q_platt_higher": 0.67644
+          },
+          {
+            "block": "2025-H2",
+            "n_train": 833,
+            "n_oof_valid": 666,
+            "n_test": 78,
+            "p_be": 0.33472,
+            "q_iso_linear": 0.71524,
+            "q_iso_higher": 0.71524,
+            "q_platt_linear": 0.67807,
+            "q_platt_higher": 0.67887
+          },
+          {
+            "block": "2026-H1",
+            "n_train": 915,
+            "n_oof_valid": 732,
+            "n_test": 74,
+            "p_be": 0.33545,
+            "q_iso_linear": 0.6725,
+            "q_iso_higher": 0.6725,
+            "q_platt_linear": 0.68731,
+            "q_platt_higher": 0.68733
+          },
+          {
+            "block": "2026-H2",
+            "n_train": 988,
+            "n_oof_valid": 790,
+            "n_test": 58,
+            "p_be": 0.33578,
+            "q_iso_linear": 0.67003,
+            "q_iso_higher": 0.67003,
+            "q_platt_linear": 0.67012,
+            "q_platt_higher": 0.67055
+          }
+        ],
+        "calibrators": {
+          "ISOTONIC": {
+            "brier": 0.2266,
+            "brier_base": 0.2231,
+            "bss": -0.0159,
+            "log_loss": 0.6456,
+            "ece_pct": 5.88,
+            "noconf_1x": {
+              "n_active": 230,
+              "wr_pct": 34.35,
+              "pf": 0.957,
+              "total_r": -4.41,
+              "sharpe": -0.179,
+              "max_dd_r": 25.77,
+              "calmar": -0.087,
+              "n_sessions": 583
+            },
+            "quantile_methods": {
+              "linear": {
+                "emp_cov_pct": 100.0,
+                "n_conf1": 0,
+                "n_unc01": 288,
+                "n_block0": 0,
+                "pct_unc01": 100.0,
+                "1x": {
+                  "n_active": 230,
+                  "wr_pct": 34.35,
+                  "pf": 0.957,
+                  "total_r": -2.2,
+                  "sharpe": -0.179,
+                  "max_dd_r": 12.89,
+                  "calmar": -0.087,
+                  "n_sessions": 583
+                },
+                "recorded": {
+                  "n_active": 230,
+                  "wr_pct": 34.35,
+                  "pf": 0.965,
+                  "total_r": -1.78,
+                  "sharpe": -0.145,
+                  "max_dd_r": 12.77,
+                  "calmar": -0.071,
+                  "n_sessions": 583
+                },
+                "2x": {
+                  "n_active": 230,
+                  "wr_pct": 34.35,
+                  "pf": 0.895,
+                  "total_r": -5.62,
+                  "sharpe": -0.455,
+                  "max_dd_r": 14.71,
+                  "calmar": -0.195,
+                  "n_sessions": 583
+                },
+                "swap": {
+                  "n_active": 230,
+                  "wr_pct": 34.35,
+                  "pf": 0.9,
+                  "total_r": -5.23,
+                  "sharpe": -0.426,
+                  "max_dd_r": 14.58,
+                  "calmar": -0.184,
+                  "n_sessions": 583
+                },
+                "gate1_pass": false,
+                "gate2_pass": false,
+                "verdict": "NO_GO"
+              },
+              "higher": {
+                "emp_cov_pct": 100.0,
+                "n_conf1": 0,
+                "n_unc01": 288,
+                "n_block0": 0,
+                "pct_unc01": 100.0,
+                "1x": {
+                  "n_active": 230,
+                  "wr_pct": 34.35,
+                  "pf": 0.957,
+                  "total_r": -2.2,
+                  "sharpe": -0.179,
+                  "max_dd_r": 12.89,
+                  "calmar": -0.087,
+                  "n_sessions": 583
+                },
+                "recorded": {
+                  "n_active": 230,
+                  "wr_pct": 34.35,
+                  "pf": 0.965,
+                  "total_r": -1.78,
+                  "sharpe": -0.145,
+                  "max_dd_r": 12.77,
+                  "calmar": -0.071,
+                  "n_sessions": 583
+                },
+                "2x": {
+                  "n_active": 230,
+                  "wr_pct": 34.35,
+                  "pf": 0.895,
+                  "total_r": -5.62,
+                  "sharpe": -0.455,
+                  "max_dd_r": 14.71,
+                  "calmar": -0.195,
+                  "n_sessions": 583
+                },
+                "swap": {
+                  "n_active": 230,
+                  "wr_pct": 34.35,
+                  "pf": 0.9,
+                  "total_r": -5.23,
+                  "sharpe": -0.426,
+                  "max_dd_r": 14.58,
+                  "calmar": -0.184,
+                  "n_sessions": 583
+                },
+                "gate1_pass": false,
+                "gate2_pass": false,
+                "verdict": "NO_GO"
+              }
+            }
+          },
+          "PLATT": {
+            "brier": 0.2254,
+            "brier_base": 0.2231,
+            "bss": -0.0104,
+            "log_loss": 0.6432,
+            "ece_pct": 4.97,
+            "noconf_1x": {
+              "n_active": 260,
+              "wr_pct": 33.08,
+              "pf": 0.973,
+              "total_r": -2.8,
+              "sharpe": -0.113,
+              "max_dd_r": 20.56,
+              "calmar": -0.07,
+              "n_sessions": 586
+            },
+            "quantile_methods": {
+              "linear": {
+                "emp_cov_pct": 100.0,
+                "n_conf1": 0,
+                "n_unc01": 281,
+                "n_block0": 7,
+                "pct_unc01": 97.57,
+                "1x": {
+                  "n_active": 260,
+                  "wr_pct": 33.08,
+                  "pf": 0.973,
+                  "total_r": -1.4,
+                  "sharpe": -0.113,
+                  "max_dd_r": 10.28,
+                  "calmar": -0.07,
+                  "n_sessions": 586
+                },
+                "recorded": {
+                  "n_active": 260,
+                  "wr_pct": 33.08,
+                  "pf": 0.982,
+                  "total_r": -0.95,
+                  "sharpe": -0.077,
+                  "max_dd_r": 10.15,
+                  "calmar": -0.048,
+                  "n_sessions": 586
+                },
+                "2x": {
+                  "n_active": 260,
+                  "wr_pct": 33.08,
+                  "pf": 0.91,
+                  "total_r": -4.91,
+                  "sharpe": -0.395,
+                  "max_dd_r": 12.53,
+                  "calmar": -0.2,
+                  "n_sessions": 586
+                },
+                "swap": {
+                  "n_active": 260,
+                  "wr_pct": 33.08,
+                  "pf": 0.915,
+                  "total_r": -4.56,
+                  "sharpe": -0.369,
+                  "max_dd_r": 12.32,
+                  "calmar": -0.189,
+                  "n_sessions": 586
+                },
+                "gate1_pass": false,
+                "gate2_pass": false,
+                "verdict": "NO_GO"
+              },
+              "higher": {
+                "emp_cov_pct": 100.0,
+                "n_conf1": 0,
+                "n_unc01": 281,
+                "n_block0": 7,
+                "pct_unc01": 97.57,
+                "1x": {
+                  "n_active": 260,
+                  "wr_pct": 33.08,
+                  "pf": 0.973,
+                  "total_r": -1.4,
+                  "sharpe": -0.113,
+                  "max_dd_r": 10.28,
+                  "calmar": -0.07,
+                  "n_sessions": 586
+                },
+                "recorded": {
+                  "n_active": 260,
+                  "wr_pct": 33.08,
+                  "pf": 0.982,
+                  "total_r": -0.95,
+                  "sharpe": -0.077,
+                  "max_dd_r": 10.15,
+                  "calmar": -0.048,
+                  "n_sessions": 586
+                },
+                "2x": {
+                  "n_active": 260,
+                  "wr_pct": 33.08,
+                  "pf": 0.91,
+                  "total_r": -4.91,
+                  "sharpe": -0.395,
+                  "max_dd_r": 12.53,
+                  "calmar": -0.2,
+                  "n_sessions": 586
+                },
+                "swap": {
+                  "n_active": 260,
+                  "wr_pct": 33.08,
+                  "pf": 0.915,
+                  "total_r": -4.56,
+                  "sharpe": -0.369,
+                  "max_dd_r": 12.32,
+                  "calmar": -0.189,
+                  "n_sessions": 586
+                },
+                "gate1_pass": false,
+                "gate2_pass": false,
+                "verdict": "NO_GO"
+              }
+            }
+          }
+        }
+      }
+    },
+    "summary_dev_2022_2024": {
+      "PURGED_KFOLD": {
+        "blocks": [
+          {
+            "block": "2022-H1",
+            "n_train": 285,
+            "n_oof_valid": 285,
+            "n_test": 77,
+            "p_be": 0.33026,
+            "q_iso_linear": 0.71491,
+            "q_iso_higher": 0.71491,
+            "q_platt_linear": 0.70725,
+            "q_platt_higher": 0.7107
+          },
+          {
+            "block": "2022-H2",
+            "n_train": 364,
+            "n_oof_valid": 364,
+            "n_test": 78,
+            "p_be": 0.32668,
+            "q_iso_linear": 0.68435,
+            "q_iso_higher": 0.68435,
+            "q_platt_linear": 0.7061,
+            "q_platt_higher": 0.71105
+          },
+          {
+            "block": "2023-H1",
+            "n_train": 438,
+            "n_oof_valid": 438,
+            "n_test": 82,
+            "p_be": 0.3306,
+            "q_iso_linear": 0.71519,
+            "q_iso_higher": 0.71519,
+            "q_platt_linear": 0.71198,
+            "q_platt_higher": 0.71472
+          },
+          {
+            "block": "2023-H2",
+            "n_train": 527,
+            "n_oof_valid": 527,
+            "n_test": 69,
+            "p_be": 0.3285,
+            "q_iso_linear": 0.71684,
+            "q_iso_higher": 0.71684,
+            "q_platt_linear": 0.70925,
+            "q_platt_higher": 0.70946
+          },
+          {
+            "block": "2024-H1",
+            "n_train": 592,
+            "n_oof_valid": 592,
+            "n_test": 84,
+            "p_be": 0.33179,
+            "q_iso_linear": 0.63847,
+            "q_iso_higher": 0.63847,
+            "q_platt_linear": 0.69275,
+            "q_platt_higher": 0.6948
+          },
+          {
+            "block": "2024-H2",
+            "n_train": 672,
+            "n_oof_valid": 672,
+            "n_test": 81,
+            "p_be": 0.33417,
+            "q_iso_linear": 0.74234,
+            "q_iso_higher": 0.74861,
+            "q_platt_linear": 0.68777,
+            "q_platt_higher": 0.68884
+          }
+        ],
+        "calibrators": {
+          "ISOTONIC": {
+            "brier": 0.2266,
+            "brier_base": 0.2301,
+            "bss": 0.0151,
+            "log_loss": 0.6452,
+            "ece_pct": 4.21,
+            "noconf_1x": {
+              "n_active": 201,
+              "wr_pct": 42.79,
+              "pf": 1.535,
+              "total_r": 32.81,
+              "sharpe": 1.244,
+              "max_dd_r": 8.11,
+              "calmar": 1.341,
+              "n_sessions": 869
+            },
+            "quantile_methods": {
+              "linear": {
+                "emp_cov_pct": 90.45,
+                "n_conf1": 0,
+                "n_unc01": 319,
+                "n_block0": 152,
+                "pct_unc01": 67.73,
+                "1x": {
+                  "n_active": 201,
+                  "wr_pct": 42.79,
+                  "pf": 1.535,
+                  "total_r": 16.4,
+                  "sharpe": 1.244,
+                  "max_dd_r": 4.06,
+                  "calmar": 1.341,
+                  "n_sessions": 869
+                },
+                "recorded": {
+                  "n_active": 201,
+                  "wr_pct": 42.79,
+                  "pf": 1.548,
+                  "total_r": 16.69,
+                  "sharpe": 1.267,
+                  "max_dd_r": 4.0,
+                  "calmar": 1.384,
+                  "n_sessions": 869
+                },
+                "2x": {
+                  "n_active": 201,
+                  "wr_pct": 42.79,
+                  "pf": 1.435,
+                  "total_r": 13.88,
+                  "sharpe": 1.051,
+                  "max_dd_r": 4.32,
+                  "calmar": 1.065,
+                  "n_sessions": 869
+                },
+                "swap": {
+                  "n_active": 201,
+                  "wr_pct": 42.29,
+                  "pf": 1.467,
+                  "total_r": 14.65,
+                  "sharpe": 1.114,
+                  "max_dd_r": 4.15,
+                  "calmar": 1.169,
+                  "n_sessions": 869
+                },
+                "gate1_pass": true,
+                "gate2_pass": true,
+                "verdict": "GO"
+              },
+              "higher": {
+                "emp_cov_pct": 92.14,
+                "n_conf1": 0,
+                "n_unc01": 342,
+                "n_block0": 129,
+                "pct_unc01": 72.61,
+                "1x": {
+                  "n_active": 201,
+                  "wr_pct": 42.79,
+                  "pf": 1.535,
+                  "total_r": 16.4,
+                  "sharpe": 1.244,
+                  "max_dd_r": 4.06,
+                  "calmar": 1.341,
+                  "n_sessions": 869
+                },
+                "recorded": {
+                  "n_active": 201,
+                  "wr_pct": 42.79,
+                  "pf": 1.548,
+                  "total_r": 16.69,
+                  "sharpe": 1.267,
+                  "max_dd_r": 4.0,
+                  "calmar": 1.384,
+                  "n_sessions": 869
+                },
+                "2x": {
+                  "n_active": 201,
+                  "wr_pct": 42.79,
+                  "pf": 1.435,
+                  "total_r": 13.88,
+                  "sharpe": 1.051,
+                  "max_dd_r": 4.32,
+                  "calmar": 1.065,
+                  "n_sessions": 869
+                },
+                "swap": {
+                  "n_active": 201,
+                  "wr_pct": 42.29,
+                  "pf": 1.467,
+                  "total_r": 14.65,
+                  "sharpe": 1.114,
+                  "max_dd_r": 4.15,
+                  "calmar": 1.169,
+                  "n_sessions": 869
+                },
+                "gate1_pass": true,
+                "gate2_pass": true,
+                "verdict": "GO"
+              }
+            }
+          },
+          "PLATT": {
+            "brier": 0.2271,
+            "brier_base": 0.2301,
+            "bss": 0.013,
+            "log_loss": 0.6464,
+            "ece_pct": 5.21,
+            "noconf_1x": {
+              "n_active": 178,
+              "wr_pct": 42.13,
+              "pf": 1.359,
+              "total_r": 21.26,
+              "sharpe": 0.884,
+              "max_dd_r": 7.3,
+              "calmar": 0.965,
+              "n_sessions": 868
+            },
+            "quantile_methods": {
+              "linear": {
+                "emp_cov_pct": 88.54,
+                "n_conf1": 0,
+                "n_unc01": 274,
+                "n_block0": 197,
+                "pct_unc01": 58.17,
+                "1x": {
+                  "n_active": 178,
+                  "wr_pct": 42.13,
+                  "pf": 1.359,
+                  "total_r": 10.63,
+                  "sharpe": 0.884,
+                  "max_dd_r": 3.65,
+                  "calmar": 0.965,
+                  "n_sessions": 868
+                },
+                "recorded": {
+                  "n_active": 178,
+                  "wr_pct": 42.13,
+                  "pf": 1.371,
+                  "total_r": 10.92,
+                  "sharpe": 0.909,
+                  "max_dd_r": 3.56,
+                  "calmar": 1.018,
+                  "n_sessions": 868
+                },
+                "2x": {
+                  "n_active": 178,
+                  "wr_pct": 42.13,
+                  "pf": 1.275,
+                  "total_r": 8.44,
+                  "sharpe": 0.7,
+                  "max_dd_r": 4.22,
+                  "calmar": 0.664,
+                  "n_sessions": 868
+                },
+                "swap": {
+                  "n_active": 178,
+                  "wr_pct": 41.57,
+                  "pf": 1.304,
+                  "total_r": 9.19,
+                  "sharpe": 0.767,
+                  "max_dd_r": 4.02,
+                  "calmar": 0.758,
+                  "n_sessions": 868
+                },
+                "gate1_pass": true,
+                "gate2_pass": true,
+                "verdict": "GO"
+              },
+              "higher": {
+                "emp_cov_pct": 88.96,
+                "n_conf1": 0,
+                "n_unc01": 287,
+                "n_block0": 184,
+                "pct_unc01": 60.93,
+                "1x": {
+                  "n_active": 178,
+                  "wr_pct": 42.13,
+                  "pf": 1.359,
+                  "total_r": 10.63,
+                  "sharpe": 0.884,
+                  "max_dd_r": 3.65,
+                  "calmar": 0.965,
+                  "n_sessions": 868
+                },
+                "recorded": {
+                  "n_active": 178,
+                  "wr_pct": 42.13,
+                  "pf": 1.371,
+                  "total_r": 10.92,
+                  "sharpe": 0.909,
+                  "max_dd_r": 3.56,
+                  "calmar": 1.018,
+                  "n_sessions": 868
+                },
+                "2x": {
+                  "n_active": 178,
+                  "wr_pct": 42.13,
+                  "pf": 1.275,
+                  "total_r": 8.44,
+                  "sharpe": 0.7,
+                  "max_dd_r": 4.22,
+                  "calmar": 0.664,
+                  "n_sessions": 868
+                },
+                "swap": {
+                  "n_active": 178,
+                  "wr_pct": 41.57,
+                  "pf": 1.304,
+                  "total_r": 9.19,
+                  "sharpe": 0.767,
+                  "max_dd_r": 4.02,
+                  "calmar": 0.758,
+                  "n_sessions": 868
+                },
+                "gate1_pass": true,
+                "gate2_pass": true,
+                "verdict": "GO"
+              }
+            }
+          }
+        }
+      },
+      "FORWARD_EXPANDING": {
+        "blocks": [
+          {
+            "block": "2022-H1",
+            "n_train": 285,
+            "n_oof_valid": 228,
+            "n_test": 77,
+            "p_be": 0.33026,
+            "q_iso_linear": 0.72098,
+            "q_iso_higher": 0.72098,
+            "q_platt_linear": 0.70485,
+            "q_platt_higher": 0.7053
+          },
+          {
+            "block": "2022-H2",
+            "n_train": 364,
+            "n_oof_valid": 291,
+            "n_test": 78,
+            "p_be": 0.32668,
+            "q_iso_linear": 0.6924,
+            "q_iso_higher": 0.6924,
+            "q_platt_linear": 0.7115,
+            "q_platt_higher": 0.71264
+          },
+          {
+            "block": "2023-H1",
+            "n_train": 438,
+            "n_oof_valid": 350,
+            "n_test": 82,
+            "p_be": 0.3306,
+            "q_iso_linear": 0.73439,
+            "q_iso_higher": 0.73439,
+            "q_platt_linear": 0.71257,
+            "q_platt_higher": 0.71574
+          },
+          {
+            "block": "2023-H2",
+            "n_train": 527,
+            "n_oof_valid": 421,
+            "n_test": 69,
+            "p_be": 0.3285,
+            "q_iso_linear": 0.75498,
+            "q_iso_higher": 0.75498,
+            "q_platt_linear": 0.70359,
+            "q_platt_higher": 0.70483
+          },
+          {
+            "block": "2024-H1",
+            "n_train": 592,
+            "n_oof_valid": 473,
+            "n_test": 84,
+            "p_be": 0.33179,
+            "q_iso_linear": 0.76459,
+            "q_iso_higher": 0.76459,
+            "q_platt_linear": 0.69768,
+            "q_platt_higher": 0.69773
+          },
+          {
+            "block": "2024-H2",
+            "n_train": 672,
+            "n_oof_valid": 537,
+            "n_test": 81,
+            "p_be": 0.33417,
+            "q_iso_linear": 0.68051,
+            "q_iso_higher": 0.68051,
+            "q_platt_linear": 0.6845,
+            "q_platt_higher": 0.68561
+          }
+        ],
+        "calibrators": {
+          "ISOTONIC": {
+            "brier": 0.2243,
+            "brier_base": 0.2301,
+            "bss": 0.0251,
+            "log_loss": 0.6393,
+            "ece_pct": 3.47,
+            "noconf_1x": {
+              "n_active": 264,
+              "wr_pct": 43.56,
+              "pf": 1.397,
+              "total_r": 34.54,
+              "sharpe": 1.137,
+              "max_dd_r": 9.93,
+              "calmar": 1.153,
+              "n_sessions": 888
+            },
+            "quantile_methods": {
+              "linear": {
+                "emp_cov_pct": 98.09,
+                "n_conf1": 4,
+                "n_unc01": 435,
+                "n_block0": 32,
+                "pct_unc01": 92.36,
+                "1x": {
+                  "n_active": 264,
+                  "wr_pct": 43.56,
+                  "pf": 1.429,
+                  "total_r": 18.89,
+                  "sharpe": 1.184,
+                  "max_dd_r": 5.21,
+                  "calmar": 1.203,
+                  "n_sessions": 888
+                },
+                "recorded": {
+                  "n_active": 264,
+                  "wr_pct": 43.56,
+                  "pf": 1.442,
+                  "total_r": 19.32,
+                  "sharpe": 1.212,
+                  "max_dd_r": 5.16,
+                  "calmar": 1.241,
+                  "n_sessions": 888
+                },
+                "2x": {
+                  "n_active": 264,
+                  "wr_pct": 43.56,
+                  "pf": 1.337,
+                  "total_r": 15.48,
+                  "sharpe": 0.968,
+                  "max_dd_r": 5.46,
+                  "calmar": 0.94,
+                  "n_sessions": 888
+                },
+                "swap": {
+                  "n_active": 264,
+                  "wr_pct": 43.18,
+                  "pf": 1.361,
+                  "total_r": 16.28,
+                  "sharpe": 1.023,
+                  "max_dd_r": 5.3,
+                  "calmar": 1.018,
+                  "n_sessions": 888
+                },
+                "gate1_pass": true,
+                "gate2_pass": true,
+                "verdict": "GO"
+              },
+              "higher": {
+                "emp_cov_pct": 98.09,
+                "n_conf1": 4,
+                "n_unc01": 435,
+                "n_block0": 32,
+                "pct_unc01": 92.36,
+                "1x": {
+                  "n_active": 264,
+                  "wr_pct": 43.56,
+                  "pf": 1.429,
+                  "total_r": 18.89,
+                  "sharpe": 1.184,
+                  "max_dd_r": 5.21,
+                  "calmar": 1.203,
+                  "n_sessions": 888
+                },
+                "recorded": {
+                  "n_active": 264,
+                  "wr_pct": 43.56,
+                  "pf": 1.442,
+                  "total_r": 19.32,
+                  "sharpe": 1.212,
+                  "max_dd_r": 5.16,
+                  "calmar": 1.241,
+                  "n_sessions": 888
+                },
+                "2x": {
+                  "n_active": 264,
+                  "wr_pct": 43.56,
+                  "pf": 1.337,
+                  "total_r": 15.48,
+                  "sharpe": 0.968,
+                  "max_dd_r": 5.46,
+                  "calmar": 0.94,
+                  "n_sessions": 888
+                },
+                "swap": {
+                  "n_active": 264,
+                  "wr_pct": 43.18,
+                  "pf": 1.361,
+                  "total_r": 16.28,
+                  "sharpe": 1.023,
+                  "max_dd_r": 5.3,
+                  "calmar": 1.018,
+                  "n_sessions": 888
+                },
+                "gate1_pass": true,
+                "gate2_pass": true,
+                "verdict": "GO"
+              }
+            }
+          },
+          "PLATT": {
+            "brier": 0.2265,
+            "brier_base": 0.2301,
+            "bss": 0.0157,
+            "log_loss": 0.6448,
+            "ece_pct": 3.56,
+            "noconf_1x": {
+              "n_active": 234,
+              "wr_pct": 42.74,
+              "pf": 1.44,
+              "total_r": 34.52,
+              "sharpe": 1.122,
+              "max_dd_r": 8.62,
+              "calmar": 1.327,
+              "n_sessions": 879
+            },
+            "quantile_methods": {
+              "linear": {
+                "emp_cov_pct": 92.36,
+                "n_conf1": 0,
+                "n_unc01": 350,
+                "n_block0": 121,
+                "pct_unc01": 74.31,
+                "1x": {
+                  "n_active": 234,
+                  "wr_pct": 42.74,
+                  "pf": 1.44,
+                  "total_r": 17.26,
+                  "sharpe": 1.122,
+                  "max_dd_r": 4.31,
+                  "calmar": 1.327,
+                  "n_sessions": 879
+                },
+                "recorded": {
+                  "n_active": 234,
+                  "wr_pct": 42.74,
+                  "pf": 1.453,
+                  "total_r": 17.65,
+                  "sharpe": 1.148,
+                  "max_dd_r": 4.27,
+                  "calmar": 1.369,
+                  "n_sessions": 879
+                },
+                "2x": {
+                  "n_active": 234,
+                  "wr_pct": 42.74,
+                  "pf": 1.345,
+                  "total_r": 14.13,
+                  "sharpe": 0.916,
+                  "max_dd_r": 4.53,
+                  "calmar": 1.034,
+                  "n_sessions": 879
+                },
+                "swap": {
+                  "n_active": 234,
+                  "wr_pct": 42.31,
+                  "pf": 1.374,
+                  "total_r": 15.02,
+                  "sharpe": 0.98,
+                  "max_dd_r": 4.39,
+                  "calmar": 1.135,
+                  "n_sessions": 879
+                },
+                "gate1_pass": true,
+                "gate2_pass": true,
+                "verdict": "GO"
+              },
+              "higher": {
+                "emp_cov_pct": 92.78,
+                "n_conf1": 0,
+                "n_unc01": 355,
+                "n_block0": 116,
+                "pct_unc01": 75.37,
+                "1x": {
+                  "n_active": 234,
+                  "wr_pct": 42.74,
+                  "pf": 1.44,
+                  "total_r": 17.26,
+                  "sharpe": 1.122,
+                  "max_dd_r": 4.31,
+                  "calmar": 1.327,
+                  "n_sessions": 879
+                },
+                "recorded": {
+                  "n_active": 234,
+                  "wr_pct": 42.74,
+                  "pf": 1.453,
+                  "total_r": 17.65,
+                  "sharpe": 1.148,
+                  "max_dd_r": 4.27,
+                  "calmar": 1.369,
+                  "n_sessions": 879
+                },
+                "2x": {
+                  "n_active": 234,
+                  "wr_pct": 42.74,
+                  "pf": 1.345,
+                  "total_r": 14.13,
+                  "sharpe": 0.916,
+                  "max_dd_r": 4.53,
+                  "calmar": 1.034,
+                  "n_sessions": 879
+                },
+                "swap": {
+                  "n_active": 234,
+                  "wr_pct": 42.31,
+                  "pf": 1.374,
+                  "total_r": 15.02,
+                  "sharpe": 0.98,
+                  "max_dd_r": 4.39,
+                  "calmar": 1.135,
+                  "n_sessions": 879
+                },
+                "gate1_pass": true,
+                "gate2_pass": true,
+                "verdict": "GO"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "audit_b_spread_timing": {
+    "provenance": "POST-HOC SENSITIVITY",
+    "description": "Compares entry-bar median spread max(sp_med[t+1], floor) against strictly pre-entry signal-bar median max(sp_med[t], floor) and P90 spread stress on the 126 active blind Holdout-6 trades.",
+    "mean_abs_cost_diff_r_ent_vs_sig": 0.00022,
+    "max_abs_cost_diff_r_ent_vs_sig": 0.00719,
+    "pct_trades_identical_cost_ent_vs_sig": 90.48,
+    "regimes_blind_m1_conf90": {
+      "ENTRY_BAR_MED_FLOOR_LOCKED": {
+        "n_active": 126,
+        "wr_pct": 36.51,
+        "pf": 1.126,
+        "total_r": 3.08,
+        "sharpe": 0.397,
+        "max_dd_r": 4.41,
+        "calmar": 0.357,
+        "n_sessions": 566
+      },
+      "STRICT_PRE_ENTRY_SIG_MED_FLOOR": {
+        "n_active": 126,
+        "wr_pct": 36.51,
+        "pf": 1.126,
+        "total_r": 3.08,
+        "sharpe": 0.396,
+        "max_dd_r": 4.41,
+        "calmar": 0.357,
+        "n_sessions": 566
+      },
+      "ENTRY_BAR_P90_FLOOR": {
+        "n_active": 126,
+        "wr_pct": 36.51,
+        "pf": 1.123,
+        "total_r": 3.0,
+        "sharpe": 0.387,
+        "max_dd_r": 4.41,
+        "calmar": 0.348,
+        "n_sessions": 566
+      },
+      "STRICT_PRE_ENTRY_SIG_P90_FLOOR": {
+        "n_active": 126,
+        "wr_pct": 36.51,
+        "pf": 1.122,
+        "total_r": 2.99,
+        "sharpe": 0.385,
+        "max_dd_r": 4.41,
+        "calmar": 0.347,
+        "n_sessions": 566
+      }
+    }
+  },
+  "audit_c_blind_bootstrap_cis": {
+    "n_boot": 5000,
+    "block": 5,
+    "brier": {
+      "obs": 0.2213,
+      "ci95": [
+        0.2041,
+        0.2399
+      ]
+    },
+    "bss": {
+      "obs": 0.0083,
+      "ci95": [
+        -0.0188,
+        0.0332
+      ]
+    },
+    "ece_pct": {
+      "obs": 1.27,
+      "ci95": [
+        1.34,
+        7.97
+      ]
+    },
+    "log_loss": {
+      "obs": 0.634,
+      "ci95": [
+        0.5981,
+        0.6732
+      ]
+    },
+    "pf_1x": {
+      "obs": 1.126,
+      "ci95": [
+        0.724,
+        1.552
+      ]
+    },
+    "pf_recorded": {
+      "obs": 1.136,
+      "ci95": [
+        0.73,
+        1.567
+      ]
+    },
+    "pf_swap": {
+      "obs": 1.053,
+      "ci95": [
+        0.672,
+        1.462
+      ]
+    },
+    "win_rate_pct_boot": {
+      "obs": 36.51,
+      "ci95": [
+        27.78,
+        43.65
+      ]
+    },
+    "win_rate_pct_wilson95": [
+      28.62,
+      45.2
+    ],
+    "total_r_1x": {
+      "obs": 3.08,
+      "ci95": [
+        -7.45,
+        12.37
+      ]
+    },
+    "standalone_sharpe_1x": {
+      "obs": 0.397,
+      "ci95": [
+        -0.974,
+        1.604
+      ]
+    },
+    "max_dd_r_1x": {
+      "obs": 4.41,
+      "ci95": [
+        2.25,
+        10.34
+      ]
+    }
+  },
+  "audit_d_fold_pbe_reconciliation": [
+    {
+      "n_train": 756,
+      "n_oof_valid": 756,
+      "avg_u": 0.5056,
+      "base_rate": 0.3499,
+      "avg_win_r": 2.0191,
+      "avg_loss_r": 1.0115,
+      "raw_ratio_p_be": 0.33377,
+      "p_be": 0.33377,
+      "pct_tp": 24.21,
+      "pct_sl": 61.9,
+      "pct_time": 13.89,
+      "mean_win_tp_r": 2.4486,
+      "mean_time_r": 0.7217,
+      "mean_cost_1x_r": 0.043,
+      "refit_block": "2025-H1",
+      "n_test": 78,
+      "q_hat_iso_linear": 0.69562,
+      "q_hat_iso_higher": 0.69562
+    },
+    {
+      "n_train": 833,
+      "n_oof_valid": 833,
+      "avg_u": 0.5016,
+      "base_rate": 0.3411,
+      "avg_win_r": 2.01,
+      "avg_loss_r": 1.0113,
+      "raw_ratio_p_be": 0.33472,
+      "p_be": 0.33472,
+      "pct_tp": 23.41,
+      "pct_sl": 62.18,
+      "pct_time": 14.41,
+      "mean_win_tp_r": 2.4491,
+      "mean_time_r": 0.7328,
+      "mean_cost_1x_r": 0.0428,
+      "refit_block": "2025-H2",
+      "n_test": 78,
+      "q_hat_iso_linear": 0.6893,
+      "q_hat_iso_higher": 0.6893
+    },
+    {
+      "n_train": 915,
+      "n_oof_valid": 915,
+      "avg_u": 0.499,
+      "base_rate": 0.3327,
+      "avg_win_r": 2.0017,
+      "avg_loss_r": 1.0104,
+      "raw_ratio_p_be": 0.33545,
+      "p_be": 0.33545,
+      "pct_tp": 22.95,
+      "pct_sl": 62.4,
+      "pct_time": 14.64,
+      "mean_win_tp_r": 2.4492,
+      "mean_time_r": 0.683,
+      "mean_cost_1x_r": 0.0433,
+      "refit_block": "2026-H1",
+      "n_test": 74,
+      "q_hat_iso_linear": 0.67746,
+      "q_hat_iso_higher": 0.67746
+    },
+    {
+      "n_train": 988,
+      "n_oof_valid": 988,
+      "avg_u": 0.501,
+      "base_rate": 0.3472,
+      "avg_win_r": 2.0023,
+      "avg_loss_r": 1.0122,
+      "raw_ratio_p_be": 0.33578,
+      "p_be": 0.33578,
+      "pct_tp": 23.68,
+      "pct_sl": 61.64,
+      "pct_time": 14.68,
+      "mean_win_tp_r": 2.4495,
+      "mean_time_r": 0.6702,
+      "mean_cost_1x_r": 0.0434,
+      "refit_block": "2026-H2",
+      "n_test": 58,
+      "q_hat_iso_linear": 0.70121,
+      "q_hat_iso_higher": 0.70121
+    }
+  ],
+  "audit_e_contract_specs_16": [
+    {
+      "asset": "UK100",
+      "sector": "Equity_Indices",
+      "cohort": "Holdout-6",
+      "point": 0.01,
+      "usd_per_1px_1lot": 1.277,
+      "floor_sp_px": 1.67,
+      "floor_sp_usd_1lot": 2.13,
+      "comm_rt_usd_1lot": 0.0,
+      "swap_long_pts": -163.8,
+      "swap_short_pts": 0.0,
+      "swap_3x_day": "Fri"
+    },
+    {
+      "asset": "EU50",
+      "sector": "Equity_Indices",
+      "cohort": "Holdout-6",
+      "point": 0.01,
+      "usd_per_1px_1lot": 1.0667,
+      "floor_sp_px": 1.5,
+      "floor_sp_usd_1lot": 1.6,
+      "comm_rt_usd_1lot": 0.0,
+      "swap_long_pts": 0.0,
+      "swap_short_pts": -60.8,
+      "swap_3x_day": "Fri"
+    },
+    {
+      "asset": "AUDNZD",
+      "sector": "FX_MR_Cross",
+      "cohort": "Holdout-6",
+      "point": 1e-05,
+      "usd_per_1px_1lot": 53540.0,
+      "floor_sp_px": 4e-05,
+      "floor_sp_usd_1lot": 2.14,
+      "comm_rt_usd_1lot": 7.0,
+      "swap_long_pts": 0.0,
+      "swap_short_pts": -8.1,
+      "swap_3x_day": "Wed"
+    },
+    {
+      "asset": "EURCHF",
+      "sector": "FX_MR_Cross",
+      "cohort": "Holdout-6",
+      "point": 1e-05,
+      "usd_per_1px_1lot": 115029.7927,
+      "floor_sp_px": 9e-05,
+      "floor_sp_usd_1lot": 10.35,
+      "comm_rt_usd_1lot": 7.0,
+      "swap_long_pts": 0.0,
+      "swap_short_pts": -8.6,
+      "swap_3x_day": "Wed"
+    },
+    {
+      "asset": "NZDCAD",
+      "sector": "FX_MR_Cross",
+      "cohort": "Holdout-6",
+      "point": 1e-05,
+      "usd_per_1px_1lot": 69324.0901,
+      "floor_sp_px": 4e-05,
+      "floor_sp_usd_1lot": 2.77,
+      "comm_rt_usd_1lot": 7.0,
+      "swap_long_pts": -0.1,
+      "swap_short_pts": -2.7,
+      "swap_3x_day": "Wed"
+    },
+    {
+      "asset": "CADCHF",
+      "sector": "FX_MR_Cross",
+      "cohort": "Holdout-6",
+      "point": 1e-05,
+      "usd_per_1px_1lot": 115029.7927,
+      "floor_sp_px": 1e-05,
+      "floor_sp_usd_1lot": 1.15,
+      "comm_rt_usd_1lot": 7.0,
+      "swap_long_pts": 0.0,
+      "swap_short_pts": -5.4,
+      "swap_3x_day": "Wed"
+    },
+    {
+      "asset": "XAUUSD",
+      "sector": "Metals",
+      "cohort": "Benchmark Control",
+      "point": 0.001,
+      "usd_per_1px_1lot": 100.0,
+      "floor_sp_px": 0.063,
+      "floor_sp_usd_1lot": 6.3,
+      "comm_rt_usd_1lot": 7.0,
+      "swap_long_pts": -468.3,
+      "swap_short_pts": 0.0,
+      "swap_3x_day": "Wed"
+    },
+    {
+      "asset": "US500",
+      "sector": "Equity_Indices",
+      "cohort": "Benchmark Control",
+      "point": 0.01,
+      "usd_per_1px_1lot": 1.0,
+      "floor_sp_px": 0.5,
+      "floor_sp_usd_1lot": 0.5,
+      "comm_rt_usd_1lot": 0.0,
+      "swap_long_pts": -152.0,
+      "swap_short_pts": 0.0,
+      "swap_3x_day": "Fri"
+    },
+    {
+      "asset": "USTEC",
+      "sector": "Equity_Indices",
+      "cohort": "Benchmark Control",
+      "point": 0.01,
+      "usd_per_1px_1lot": 1.0,
+      "floor_sp_px": 1.5,
+      "floor_sp_usd_1lot": 1.5,
+      "comm_rt_usd_1lot": 0.0,
+      "swap_long_pts": -603.1,
+      "swap_short_pts": 0.0,
+      "swap_3x_day": "Fri"
+    },
+    {
+      "asset": "US30",
+      "sector": "Equity_Indices",
+      "cohort": "Benchmark Control",
+      "point": 0.1,
+      "usd_per_1px_1lot": 1.0,
+      "floor_sp_px": 2.7,
+      "floor_sp_usd_1lot": 2.7,
+      "comm_rt_usd_1lot": 0.0,
+      "swap_long_pts": -103.3,
+      "swap_short_pts": 0.0,
+      "swap_3x_day": "Fri"
+    },
+    {
+      "asset": "EURGBP",
+      "sector": "FX_MR_SafeHaven",
+      "cohort": "Benchmark Control",
+      "point": 1e-05,
+      "usd_per_1px_1lot": 127703.0,
+      "floor_sp_px": 4e-05,
+      "floor_sp_usd_1lot": 5.11,
+      "comm_rt_usd_1lot": 7.0,
+      "swap_long_pts": -4.0,
+      "swap_short_pts": 0.0,
+      "swap_3x_day": "Wed"
+    },
+    {
+      "asset": "USDCHF",
+      "sector": "FX_MR_SafeHaven",
+      "cohort": "Benchmark Control",
+      "point": 1e-05,
+      "usd_per_1px_1lot": 115029.7927,
+      "floor_sp_px": 3e-05,
+      "floor_sp_usd_1lot": 3.45,
+      "comm_rt_usd_1lot": 7.0,
+      "swap_long_pts": 0.0,
+      "swap_short_pts": -11.6,
+      "swap_3x_day": "Wed"
+    },
+    {
+      "asset": "AUDCAD",
+      "sector": "FX_MR_SafeHaven",
+      "cohort": "Benchmark Control",
+      "point": 1e-05,
+      "usd_per_1px_1lot": 69324.0901,
+      "floor_sp_px": 6e-05,
+      "floor_sp_usd_1lot": 4.16,
+      "comm_rt_usd_1lot": 7.0,
+      "swap_long_pts": 0.0,
+      "swap_short_pts": -7.7,
+      "swap_3x_day": "Wed"
+    },
+    {
+      "asset": "EURUSD",
+      "sector": "FX_Major",
+      "cohort": "Benchmark Control",
+      "point": 1e-05,
+      "usd_per_1px_1lot": 100000.0,
+      "floor_sp_px": 1e-05,
+      "floor_sp_usd_1lot": 1.0,
+      "comm_rt_usd_1lot": 7.0,
+      "swap_long_pts": -5.8,
+      "swap_short_pts": 0.0,
+      "swap_3x_day": "Wed"
+    },
+    {
+      "asset": "USDJPY",
+      "sector": "FX_Trend_Carry",
+      "cohort": "Benchmark Control",
+      "point": 0.001,
+      "usd_per_1px_1lot": 618.0355,
+      "floor_sp_px": 0.001618,
+      "floor_sp_usd_1lot": 1.0,
+      "comm_rt_usd_1lot": 7.0,
+      "swap_long_pts": 0.0,
+      "swap_short_pts": -14.3,
+      "swap_3x_day": "Wed"
+    },
+    {
+      "asset": "GBPJPY",
+      "sector": "FX_Trend_Carry",
+      "cohort": "Benchmark Control",
+      "point": 0.001,
+      "usd_per_1px_1lot": 618.0355,
+      "floor_sp_px": 0.005,
+      "floor_sp_usd_1lot": 3.09,
+      "comm_rt_usd_1lot": 7.0,
+      "swap_long_pts": 0.0,
+      "swap_short_pts": -17.7,
+      "swap_3x_day": "Wed"
+    }
+  ],
+  "trade_level_csv_summary": {
+    "path": "paper_package/data/trade_level_holdout6_2020_2026.csv",
+    "sha256": "e074ebaaf3cbdadcb0e823aaddbe2eb3514bdf5bf3fb5f8493dc20cd900af775",
+    "total_rows": 1049,
+    "blind_rows": 288,
+    "blind_active": 126,
+    "blind_total_r_1x": 3.0777,
+    "blind_pf_1x": 1.126
+  }
+}

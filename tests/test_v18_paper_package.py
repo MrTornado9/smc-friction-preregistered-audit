@@ -53,6 +53,7 @@ EXPECTED_TABLES = (
     "tab4_exp4_killzone_volbars_stats.tex",
     "tab5_exp5_smc_sensitivity_grid.tex",
     "tab6_exp6_limitations_cost_audit.tex",
+    "tab7_r3_forward_oof_and_spread.tex",
 )
 
 
@@ -64,7 +65,7 @@ class TestV18PaperPackage(unittest.TestCase):
         self.assertEqual(sha_p.read_text(encoding="utf-8").strip().split()[0].lower(), EXPECTED_SHA256)
 
         scripts = sorted((PKG_ROOT / "scripts").glob("*.py"))
-        self.assertEqual(len(scripts), 3)
+        self.assertEqual(len(scripts), 5)
         for py in scripts:
             src = py.read_text(encoding="utf-8")
             tree = ast.parse(src, filename=str(py))
@@ -219,6 +220,50 @@ class TestV18PaperPackage(unittest.TestCase):
 
         app = PKG_ROOT / "PAPER_DATA_APPENDIX.md"
         self.assertTrue(app.exists() and app.stat().st_size > 2000)
+
+    def test_04_r3_forward_oof_spread_cis_and_trade_csv(self) -> None:
+        r3_p = PKG_ROOT / "data" / "r3_reviewer_audits.json"
+        csv_p = PKG_ROOT / "data" / "trade_level_holdout6_2020_2026.csv"
+        self.assertTrue(r3_p.exists() and csv_p.exists())
+        r3 = json.loads(r3_p.read_text(encoding="utf-8"))
+        self.assertEqual(r3["original_sha256_seal_verified"], EXPECTED_SHA256)
+        self.assertLess(float(r3["peak_ram_mb"]), 1024.0)
+
+        # Verify sealed baseline parity & exact linear == higher invariance in 2025-2026
+        sb = r3["audit_a_forward_oof_and_quantile"]["summary_blind"]
+        lin = sb["PURGED_KFOLD"]["calibrators"]["ISOTONIC"]["quantile_methods"]["linear"]
+        hi = sb["PURGED_KFOLD"]["calibrators"]["ISOTONIC"]["quantile_methods"]["higher"]
+        self.assertEqual(lin["1x"]["n_active"], 126)
+        self.assertAlmostEqual(lin["1x"]["pf"], 1.126, delta=1e-3)
+        self.assertEqual(lin["1x"], hi["1x"])
+        self.assertEqual(lin["n_conf1"], 0)
+
+        # Verify forward-only expanding OOF produces valid NO_GO audit & realistic ECE (< 100%)
+        fwd = sb["FORWARD_EXPANDING"]["calibrators"]["ISOTONIC"]
+        self.assertLess(fwd["ece_pct"], 25.0)
+        self.assertEqual(fwd["quantile_methods"]["linear"]["verdict"], "NO_GO")
+        self.assertEqual(fwd["quantile_methods"]["linear"]["n_conf1"], 0)
+
+        # Verify pre-entry signal-bar spread matches locked PF within 0.002
+        ab = r3["audit_b_spread_timing"]["regimes_blind_m1_conf90"]
+        self.assertAlmostEqual(
+            ab["ENTRY_BAR_MED_FLOOR_LOCKED"]["pf"],
+            ab["STRICT_PRE_ENTRY_SIG_MED_FLOOR"]["pf"],
+            delta=0.002,
+        )
+
+        # Verify blind 95% CIs are well-formed (ECE < 25%) and trade CSV SHA-256 matches
+        ac = r3["audit_c_blind_bootstrap_cis"]
+        self.assertLess(ac["ece_pct"]["obs"], 10.0)
+        self.assertLess(ac["ece_pct"]["ci95"][1], 25.0)
+        self.assertEqual(len(r3["audit_d_fold_pbe_reconciliation"]), 4)
+        self.assertEqual(len(r3["audit_e_contract_specs_16"]), 16)
+
+        csv_meta = r3["trade_level_csv_summary"]
+        self.assertEqual(csv_meta["total_rows"], 1049)
+        self.assertEqual(csv_meta["blind_rows"], 288)
+        self.assertEqual(csv_meta["blind_active"], 126)
+        self.assertEqual(hashlib.sha256(csv_p.read_bytes()).hexdigest().lower(), csv_meta["sha256"])
 
 
 if __name__ == "__main__":

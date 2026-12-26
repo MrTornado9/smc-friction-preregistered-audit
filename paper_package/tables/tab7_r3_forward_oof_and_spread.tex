@@ -1,0 +1,34 @@
+\begin{table*}[t]
+\centering
+\caption{[POST-HOC SENSITIVITY] Causal OOF Splitting, Conformal Quantile Order-Statistic, and Spread-Timing Sensitivity on Holdout-6 (1/N EW, Standalone NY-Session Sharpe, 1.0x Base Cost). Panel~A contrasts inner 4-fold PurgedKFold OOF (hash-sealed baseline) against strictly forward-only 5-block Expanding-Window OOF ($t_1 < \min t_{0,\text{val}} - 5$ BDays) across Isotonic and Platt calibration and both \texttt{linear} and conservative \texttt{higher} quantile order statistics. Panel~B compares entry-bar median spread ($t+1$) against strictly pre-entry signal-bar median spread ($t$) and P90 spread stress on the 126 active sealed holdout trades.}
+\label{tab:r3_sensitivity}
+\begin{tabular}{llrrrrrrrrrr}
+\toprule
+\multicolumn{12}{@{}l}{\textit{Panel A: Inner OOF Splitting (PurgedKFold vs.\ Strictly Forward-Only Expanding) \& Conformal Quantile Method}} \\
+\addlinespace[3pt]
+\midrule
+Window & OOF / Calib. / Quantile & Brier & BSS & ECE & Act. & \{1\} & \{0,1\}\% & Cov\% & PF 1x & Tot.\ R & Sh.\ 1x \\
+\midrule
+2022--24 & PurgedKF / Iso / linear & 0.2266 & +0.0151 & 4.21\% & 201 & 0 & 67.7\% & 90.45\% & 1.535 & +16.40 & +1.244 \\
+2022--24 & PurgedKF / Platt / linear & 0.2271 & +0.0130 & 5.21\% & 178 & 0 & 58.2\% & 88.54\% & 1.359 & +10.63 & +0.884 \\
+2022--24 & Fwd-Exp / Iso / linear & 0.2243 & +0.0251 & 3.47\% & 264 & 4 & 92.4\% & 98.09\% & 1.429 & +18.89 & +1.184 \\
+2022--24 & Fwd-Exp / Platt / linear & 0.2265 & +0.0157 & 3.56\% & 234 & 0 & 74.3\% & 92.36\% & 1.440 & +17.26 & +1.122 \\
+2025--26 & PurgedKF / Iso / linear [HS] & 0.2213 & +0.0083 & 1.27\% & 126 & 0 & 85.1\% & 94.79\% & 1.126 & +3.08 & +0.397 \\
+2025--26 & PurgedKF / Iso / higher & 0.2213 & +0.0083 & 1.27\% & 126 & 0 & 85.1\% & 94.79\% & 1.126 & +3.08 & +0.397 \\
+2025--26 & PurgedKF / Platt / linear & 0.2221 & +0.0045 & 1.34\% & 177 & 0 & 74.7\% & 92.71\% & 1.079 & +2.39 & +0.274 \\
+2025--26 & Fwd-Exp / Iso / linear & 0.2266 & -0.0159 & 5.88\% & 230 & 0 & 100.0\% & 100.00\% & 0.957 & -2.20 & -0.179 \\
+2025--26 & Fwd-Exp / Iso / higher & 0.2266 & -0.0159 & 5.88\% & 230 & 0 & 100.0\% & 100.00\% & 0.957 & -2.20 & -0.179 \\
+2025--26 & Fwd-Exp / Platt / linear & 0.2254 & -0.0104 & 4.97\% & 260 & 0 & 97.6\% & 100.00\% & 0.973 & -1.40 & -0.113 \\
+\midrule
+\multicolumn{12}{@{}l}{\textit{Panel B: Execution Spread-Timing Sensitivity on 2025--2026 Sealed Holdout-6 (126 Active Trades; 90.5\% Identical Entry vs.\ Signal Cost)}} \\
+\addlinespace[3pt]
+\midrule
+\multicolumn{4}{@{}l}{Spread Cost Rule} & \multicolumn{2}{r}{Act.} & \multicolumn{1}{r}{WR\%} & \multicolumn{1}{r}{PF} & \multicolumn{1}{r}{Tot.\ R} & \multicolumn{1}{r}{Sh.\ NY} & \multicolumn{1}{r}{MaxDD} & \multicolumn{1}{r}{Calmar} \\
+\midrule
+\multicolumn{4}{@{}l}{Entry-Bar Median $\max(\text{sp}_{\text{med},t+1}, \text{floor})$ [HS]} & \multicolumn{2}{r}{126} & \multicolumn{1}{r}{36.51\%} & \multicolumn{1}{r}{1.126} & \multicolumn{1}{r}{+3.08} & \multicolumn{1}{r}{+0.397} & \multicolumn{1}{r}{4.41} & \multicolumn{1}{r}{0.357} \\
+\multicolumn{4}{@{}l}{Pre-Entry Signal-Bar Median $\max(\text{sp}_{\text{med},t}, \text{floor})$} & \multicolumn{2}{r}{126} & \multicolumn{1}{r}{36.51\%} & \multicolumn{1}{r}{1.126} & \multicolumn{1}{r}{+3.08} & \multicolumn{1}{r}{+0.396} & \multicolumn{1}{r}{4.41} & \multicolumn{1}{r}{0.357} \\
+\multicolumn{4}{@{}l}{Entry-Bar P90 Stress $\max(\text{sp}_{\text{p90},t+1}, \text{floor})$} & \multicolumn{2}{r}{126} & \multicolumn{1}{r}{36.51\%} & \multicolumn{1}{r}{1.123} & \multicolumn{1}{r}{+3.00} & \multicolumn{1}{r}{+0.387} & \multicolumn{1}{r}{4.41} & \multicolumn{1}{r}{0.348} \\
+\multicolumn{4}{@{}l}{Pre-Entry Signal-Bar P90 Stress $\max(\text{sp}_{\text{p90},t}, \text{floor})$} & \multicolumn{2}{r}{126} & \multicolumn{1}{r}{36.51\%} & \multicolumn{1}{r}{1.122} & \multicolumn{1}{r}{+2.99} & \multicolumn{1}{r}{+0.385} & \multicolumn{1}{r}{4.41} & \multicolumn{1}{r}{0.347} \\
+\bottomrule
+\end{tabular}
+\end{table*}

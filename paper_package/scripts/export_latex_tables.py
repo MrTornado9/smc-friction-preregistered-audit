@@ -93,6 +93,7 @@ def build_all() -> None:
     e4 = json.loads((DATA_DIR / "exp4_killzone_volbars_stats.json").read_text(encoding="utf-8"))
     e5 = json.loads((DATA_DIR / "exp5_smc_sensitivity_grid.json").read_text(encoding="utf-8"))
     e6 = json.loads((DATA_DIR / "exp6_limitations_cost_audit.json").read_text(encoding="utf-8"))
+    r3 = json.loads((DATA_DIR / "r3_reviewer_audits.json").read_text(encoding="utf-8"))
 
     # Table 1A: Exp 1 Conformal & Bet-Sizing Ablation
     v_labels = [
@@ -103,12 +104,12 @@ def build_all() -> None:
         ("M1_Conf90_00", "M1 + Conf 90\\% (0.0x)"),
     ]
     t1_rows = []
-    for per_tag, per_lbl in (("2022_2024", "2022--24 OOS"), ("2025_2026", "2025--26 Blind")):
+    for per_tag, per_lbl in (("2022_2024", "2022--24 OOS"), ("2025_2026", "2025--26 Sealed")):
         for vn, vl in v_labels:
             m1 = e1[f"virgin6_{per_tag}"]["metrics"]["1x"][vn]
             mr = e1[f"virgin6_{per_tag}"]["metrics"]["recorded"][vn]
             ms = e1[f"virgin6_{per_tag}"]["metrics"]["swap"][vn]
-            tag = "[PR]" if (per_tag == "2025_2026" and vn == "M1_Conf90_05") else "[PH]"
+            tag = "[HS]" if (per_tag == "2025_2026" and vn == "M1_Conf90_05") else "[PH]"
             t1_rows.append([
                 per_lbl, f"{vl} {tag}", str(m1["n_active"]),
                 f"{m1['pf']:.3f}", f"{mr['pf']:.3f}", f"{ms['pf']:.3f}",
@@ -118,10 +119,10 @@ def build_all() -> None:
     sa_rec = e1["virgin6_2025_2026"]["standalone_s3b"]["recorded"]["sharpe"]
     sa_sw = e1["virgin6_2025_2026"]["standalone_s3b"]["swap"]["sharpe"]
     _write("tab1_exp1_conformal_ablation.tex", _wrap_table(
-        "Conformal Prediction and Bet-Sizing Ablation on the Holdout-6 Portfolio (1/N EW). "
-        "All variants are aligned onto a common paired NY-session calendar within each period so Sharpe differences match Table~\\ref{tab:exp1_stats} exactly; "
-        f"the standalone pre-registered M1 + Conf 90\\% (0.5x) Sharpe in 2025--2026 is {sa_1x:+.3f} (1x), {sa_rec:+.3f} (recorded spread), and {sa_sw:+.3f} (swap). "
-        "Calmar uses exact calendar span years matching the pre-registered audit. [PR] = Pre-Registered Blind; [PH] = Post-Hoc Ablation (does not overturn NO-GO).",
+        "Cross-Fitted (OOF) Conformal Prediction and Bet-Sizing Ablation on the Holdout-6 Portfolio (1/N EW). "
+        "All variants are aligned onto a common paired NY-session calendar within each period (920 sessions in 2022--2024; 590 in 2025--2026) so Sharpe differences match Table~\\ref{tab:exp1_stats} exactly; "
+        f"the standalone hash-sealed M1 + Conf 90\\% (0.5x) Sharpe in 2025--2026 (566 active sessions) is {sa_1x:+.3f} (1x), {sa_rec:+.3f} (recorded spread), and {sa_sw:+.3f} (swap). "
+        "Calmar uses exact calendar span years matching the hash-sealed audit. [HS] = Locally Hash-Sealed Holdout; [PH] = Post-Hoc Ablation (does not overturn NO-GO).",
         "tab:exp1_ablation", "llrrrrrrrr",
         ["Period", "Variant", "Act.", "PF 1x", "PF Rec", "PF Sw.", "Total R", "Sharpe", "MaxDD", "Calmar"],
         t1_rows, wide=True,
@@ -138,7 +139,7 @@ def build_all() -> None:
             f"{mt['total_r']:+.2f}", f"{mt['sharpe']:+.3f}", f"{mt['max_dd_r']:.2f}",
         ])
     _write("tab1b_exp1_conformal_sweep.tex", _wrap_table(
-        "[POST-HOC SENSITIVITY] Split Conformal Nominal Coverage Sweep on Holdout-6 Blind Window (2025--2026, 0.5x Uncertain Throttle). Nominal 90\\% matches the pre-registered configuration.",
+        "[POST-HOC SENSITIVITY] Cross-Fitted (OOF) Conformal Nominal Coverage Sweep on Holdout-6 Sealed Holdout Window (2025--2026, 0.5x Uncertain Throttle; standalone NY-session Sharpe). Nominal 90\\% matches the hash-sealed configuration.",
         "tab:exp1_sweep", "rrrrrrrrrrr",
         ["Nom.", "Emp.", "\\{1\\}", "\\{0,1\\}", "\\{0\\}", "PF 1x", "PF Rec", "PF Sw.", "Tot. R", "Sharpe", "MaxDD"],
         sw_rows, wide=True,
@@ -290,6 +291,67 @@ def build_all() -> None:
         t6_rows, wide=True,
     ))
 
+    # Table 7: R3 Sensitivity — Strictly Forward-Only Expanding OOF, Quantile Order Statistic, & Spread Timing
+    aa = r3["audit_a_forward_oof_and_quantile"]
+    ab = r3["audit_b_spread_timing"]
+    t7_lines = [
+        "\\begin{table*}[t]",
+        "\\centering",
+        "\\caption{[POST-HOC SENSITIVITY] Causal OOF Splitting, Conformal Quantile Order-Statistic, and Spread-Timing Sensitivity on Holdout-6 (1/N EW, Standalone NY-Session Sharpe, 1.0x Base Cost). "
+        "Panel~A contrasts inner 4-fold PurgedKFold OOF (hash-sealed baseline) against strictly forward-only 5-block Expanding-Window OOF ($t_1 < \\min t_{0,\\text{val}} - 5$ BDays) across Isotonic and Platt calibration and both \\texttt{linear} and conservative \\texttt{higher} quantile order statistics. "
+        "Panel~B compares entry-bar median spread ($t+1$) against strictly pre-entry signal-bar median spread ($t$) and P90 spread stress on the 126 active sealed holdout trades.}",
+        "\\label{tab:r3_sensitivity}",
+        "\\begin{tabular}{llrrrrrrrrrr}",
+        "\\toprule",
+        "\\multicolumn{12}{@{}l}{\\textit{Panel A: Inner OOF Splitting (PurgedKFold vs.\\ Strictly Forward-Only Expanding) \\& Conformal Quantile Method}} \\\\",
+        "\\addlinespace[3pt]",
+        "\\midrule",
+        "Window & OOF / Calib. / Quantile & Brier & BSS & ECE & Act. & \\{1\\} & \\{0,1\\}\\% & Cov\\% & PF 1x & Tot.\\ R & Sh.\\ 1x \\\\",
+        "\\midrule",
+    ]
+    for win_k, win_lbl in (("summary_dev_2022_2024", "2022--24"), ("summary_blind", "2025--26")):
+        for mode_k, mode_lbl in (("PURGED_KFOLD", "PurgedKF"), ("FORWARD_EXPANDING", "Fwd-Exp")):
+            for cal_k, cal_lbl in (("ISOTONIC", "Iso"), ("PLATT", "Platt")):
+                cd = aa[win_k][mode_k]["calibrators"][cal_k]
+                qm_list = ("linear", "higher") if (win_k == "summary_blind" and cal_k == "ISOTONIC") else ("linear",)
+                for qm in qm_list:
+                    qd = cd["quantile_methods"][qm]
+                    m1 = qd["1x"]
+                    tag = " [HS]" if (win_k == "summary_blind" and mode_k == "PURGED_KFOLD" and cal_k == "ISOTONIC" and qm == "linear") else ""
+                    t7_lines.append(
+                        f"{win_lbl} & {mode_lbl} / {cal_lbl} / {qm}{tag} & {cd['brier']:.4f} & {cd['bss']:+.4f} & {cd['ece_pct']:.2f}\\% & "
+                        f"{m1['n_active']} & {qd['n_conf1']} & {qd['pct_unc01']:.1f}\\% & {qd['emp_cov_pct']:.2f}\\% & "
+                        f"{m1['pf']:.3f} & {m1['total_r']:+.2f} & {m1['sharpe']:+.3f} \\\\"
+                    )
+    t7_lines += [
+        "\\midrule",
+        "\\multicolumn{12}{@{}l}{\\textit{Panel B: Execution Spread-Timing Sensitivity on 2025--2026 Sealed Holdout-6 (126 Active Trades; 90.5\\% Identical Entry vs.\\ Signal Cost)}} \\\\",
+        "\\addlinespace[3pt]",
+        "\\midrule",
+        "\\multicolumn{4}{@{}l}{Spread Cost Rule} & \\multicolumn{2}{r}{Act.} & \\multicolumn{1}{r}{WR\\%} & \\multicolumn{1}{r}{PF} & \\multicolumn{1}{r}{Tot.\\ R} & \\multicolumn{1}{r}{Sh.\\ NY} & \\multicolumn{1}{r}{MaxDD} & \\multicolumn{1}{r}{Calmar} \\\\",
+        "\\midrule",
+    ]
+    for rk, rlbl in (
+        ("ENTRY_BAR_MED_FLOOR_LOCKED", "Entry-Bar Median $\\max(\\text{sp}_{\\text{med},t+1}, \\text{floor})$ [HS]"),
+        ("STRICT_PRE_ENTRY_SIG_MED_FLOOR", "Pre-Entry Signal-Bar Median $\\max(\\text{sp}_{\\text{med},t}, \\text{floor})$"),
+        ("ENTRY_BAR_P90_FLOOR", "Entry-Bar P90 Stress $\\max(\\text{sp}_{\\text{p90},t+1}, \\text{floor})$"),
+        ("STRICT_PRE_ENTRY_SIG_P90_FLOOR", "Pre-Entry Signal-Bar P90 Stress $\\max(\\text{sp}_{\\text{p90},t}, \\text{floor})$"),
+    ):
+        rm = ab["regimes_blind_m1_conf90"][rk]
+        t7_lines.append(
+            f"\\multicolumn{{4}}{{@{{}}l}}{{{rlbl}}} & \\multicolumn{{2}}{{r}}{{{rm['n_active']}}} & "
+            f"\\multicolumn{{1}}{{r}}{{{rm['wr_pct']:.2f}\\%}} & \\multicolumn{{1}}{{r}}{{{rm['pf']:.3f}}} & "
+            f"\\multicolumn{{1}}{{r}}{{{rm['total_r']:+.2f}}} & \\multicolumn{{1}}{{r}}{{{rm['sharpe']:+.3f}}} & "
+            f"\\multicolumn{{1}}{{r}}{{{rm['max_dd_r']:.2f}}} & \\multicolumn{{1}}{{r}}{{{rm['calmar']:.3f}}} \\\\"
+        )
+    t7_lines += [
+        "\\bottomrule",
+        "\\end{tabular}",
+        "\\end{table*}",
+        "",
+    ]
+    _write("tab7_r3_forward_oof_and_spread.tex", "\n".join(t7_lines))
+
     # Build PAPER_DATA_APPENDIX.md
     v25_1x = e1["virgin6_2025_2026"]["metrics"]["1x"]
     st25 = e1["virgin6_2025_2026"]["stat_tests"]["1x"]
@@ -302,13 +364,13 @@ def build_all() -> None:
         title_rec = '"When Smart-Money Concepts (SMC/ICT) Meet Market Friction: A Pre-Registered Multi-Asset Audit with Conformal Sizing"'
         title_reason = "Conformal sets emitted singleton `{1}` predictions and materially improved risk-adjusted metrics over `M1_NoConf`."
     else:
-        title_rec = '"When Smart-Money Concepts (SMC/ICT) Meet Market Friction: A Pre-Registered Multi-Asset Audit with Calibrated Meta-Labeling"'
+        title_rec = '"When Smart-Money Concepts Meet Market Friction: A Hash-Sealed Multi-Asset Audit with Calibrated Meta-Labeling"'
         title_reason = (
-            f"At pre-registered 90% coverage in blind 2025–2026, `{{1}}` singleton count = `{c90['n_conf1']}` "
+            f"At hash-sealed 90% coverage in 2025–2026, `{{1}}` singleton count = `{c90['n_conf1']}` "
             f"(ΔSharpe vs `M1_NoConf` = `{d_sr_conf:+.3f}`, ΔPF = `{d_pf_conf:+.3f}`, `p = {p_c_nc_25:.3f}`). "
-            "While Split Conformal Prediction validly preserved ≥90% empirical coverage and halved drawdown, "
+            "While Cross-Fitted (OOF) Conformal Prediction empirically maintained ≥90% coverage and halved drawdown, "
             "the alpha discrimination primarily comes from calibrated meta-labeling (`M1_BAGGED_RF + Isotonic`), "
-            "making **\"with Calibrated Meta-Labeling\"** the most scientifically exact, reviewer-proof title."
+            "making **\"A Hash-Sealed Multi-Asset Audit with Calibrated Meta-Labeling\"** the most scientifically exact, reviewer-proof title."
         )
 
     md = [
@@ -431,10 +493,18 @@ def build_all() -> None:
 
     md += [
         "",
+        "## Revision R3 — Reviewer #2 Sensitivity Audits & Trade-Level Export",
+        "",
+        f"- **Trade-Level CSV Export:** `{r3['trade_level_csv_summary']['path']}` (`{r3['trade_level_csv_summary']['total_rows']}` rows across 2020–2026; `{r3['trade_level_csv_summary']['blind_rows']}` holdout rows, `{r3['trade_level_csv_summary']['blind_active']}` active, `PF = {r3['trade_level_csv_summary']['blind_pf_1x']:.3f}`, `Total R = {r3['trade_level_csv_summary']['blind_total_r_1x']:+.4f}`, `SHA-256 = {r3['trade_level_csv_summary']['sha256']}`).",
+        f"- **Forward-Only Expanding OOF (2025–2026 Holdout, Isotonic):** `Brier = {aa['summary_blind']['FORWARD_EXPANDING']['calibrators']['ISOTONIC']['brier']:.4f}`, `BSS = {aa['summary_blind']['FORWARD_EXPANDING']['calibrators']['ISOTONIC']['bss']:+.4f}`, `ECE = {aa['summary_blind']['FORWARD_EXPANDING']['calibrators']['ISOTONIC']['ece_pct']:.2f}%`, `PF 1x = {aa['summary_blind']['FORWARD_EXPANDING']['calibrators']['ISOTONIC']['quantile_methods']['linear']['1x']['pf']:.3f}`, `Total R = {aa['summary_blind']['FORWARD_EXPANDING']['calibrators']['ISOTONIC']['quantile_methods']['linear']['1x']['total_r']:+.2f}`, `Sharpe = {aa['summary_blind']['FORWARD_EXPANDING']['calibrators']['ISOTONIC']['quantile_methods']['linear']['1x']['sharpe']:+.3f}`, `{{1}} = 0`, Verdict = `NO_GO`.",
+        f"- **Conformal Quantile Order Statistic (`higher` vs `linear`, Sealed Holdout):** Bit-for-bit identical (`Act=126`, `PF=1.126`, `R=+3.08`, `Sh=+0.397`, `{{1}}=0`, `cov=94.79%`).",
+        f"- **Pre-Entry Signal-Bar Spread Sensitivity:** `PF = {ab['regimes_blind_m1_conf90']['STRICT_PRE_ENTRY_SIG_MED_FLOOR']['pf']:.3f}` (`mean |diff| = {ab['mean_abs_cost_diff_r_ent_vs_sig']:.5f}R`, `{ab['pct_trades_identical_cost_ent_vs_sig']:.2f}%` identical costs); pre-entry P90 stress `PF = {ab['regimes_blind_m1_conf90']['STRICT_PRE_ENTRY_SIG_P90_FLOOR']['pf']:.3f}`.",
+        f"- **Holdout 95% Bootstrap CIs (`B=5,000, b=5`):** Brier `{r3['audit_c_blind_bootstrap_cis']['brier']['obs']} {r3['audit_c_blind_bootstrap_cis']['brier']['ci95']}`, BSS `{r3['audit_c_blind_bootstrap_cis']['bss']['obs']:+.4f} {r3['audit_c_blind_bootstrap_cis']['bss']['ci95']}`, ECE `{r3['audit_c_blind_bootstrap_cis']['ece_pct']['obs']}% {r3['audit_c_blind_bootstrap_cis']['ece_pct']['ci95']}`, PF 1x `{r3['audit_c_blind_bootstrap_cis']['pf_1x']['obs']} {r3['audit_c_blind_bootstrap_cis']['pf_1x']['ci95']}`, Win Rate `{r3['audit_c_blind_bootstrap_cis']['win_rate_pct_boot']['obs']}%` (Wilson `{r3['audit_c_blind_bootstrap_cis']['win_rate_pct_wilson95']}`).",
+        "",
         "## Generated Artifacts Manifest",
-        "- **LaTeX Tables (`paper_package/tables/`):** `tab1_exp1_conformal_ablation.tex`, `tab1b_exp1_conformal_sweep.tex`, `tab1c_exp1_stat_tests.tex`, `tab2_exp2_oukhouya_replication.tex`, `tab3_exp3_logo_feature_ablation.tex`, `tab4_exp4_killzone_volbars_stats.tex`, `tab5_exp5_smc_sensitivity_grid.tex`, `tab6_exp6_limitations_cost_audit.tex`.",
+        "- **LaTeX Tables (`paper_package/tables/`):** `tab1_exp1_conformal_ablation.tex`, `tab1b_exp1_conformal_sweep.tex`, `tab1c_exp1_stat_tests.tex`, `tab2_exp2_oukhouya_replication.tex`, `tab3_exp3_logo_feature_ablation.tex`, `tab4_exp4_killzone_volbars_stats.tex`, `tab5_exp5_smc_sensitivity_grid.tex`, `tab6_exp6_limitations_cost_audit.tex`, `tab7_r3_forward_oof_and_spread.tex`.",
         "- **Vector PDF + 300 DPI PNG Figures (`paper_package/figures/`):** `fig1_pipeline_architecture`, `fig2_killzone_and_volbars`, `fig3_oukhouya_2026_replication`, `fig4_equity_drawdown_ablation`, `fig5_calibration_reliability`, `fig6_conformal_coverage_sweep`, `fig7_feature_importance_logo`, `fig8_prop_twin_dual_clock`, `fig9_smc_sensitivity_heatmap`.",
-        "- **Raw JSON/CSV Data (`paper_package/data/`):** `exp1_conformal_ablation.json`, `exp1_equity_curves.csv`, `exp1_reliability_preds.csv`, `exp1_prop_twin_curves.csv`, `exp2_oukhouya_replication.json`, `exp2_cwxgb_preds.csv`, `exp3_logo_feature_ablation.json`, `exp4_killzone_volbars_stats.json`, `exp5_smc_sensitivity_grid.json`, `exp6_limitations_cost_audit.json`, `paper_experiments_meta.json`.",
+        "- **Raw JSON/CSV Data (`paper_package/data/`):** `exp1_conformal_ablation.json`, `exp1_equity_curves.csv`, `exp1_reliability_preds.csv`, `exp1_prop_twin_curves.csv`, `exp2_oukhouya_replication.json`, `exp2_cwxgb_preds.csv`, `exp3_logo_feature_ablation.json`, `exp4_killzone_volbars_stats.json`, `exp5_smc_sensitivity_grid.json`, `exp6_limitations_cost_audit.json`, `paper_experiments_meta.json`, `r3_reviewer_audits.json`, `trade_level_holdout6_2020_2026.csv`.",
     ]
     (PKG_ROOT / "PAPER_DATA_APPENDIX.md").write_text("\n".join(md) + "\n", encoding="utf-8")
     print("  Wrote PAPER_DATA_APPENDIX.md", flush=True)

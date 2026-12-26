@@ -105,7 +105,7 @@ def make_fig1() -> None:
     # Main schematic title
     ax.text(
         52.5, 44.6,
-        "Causal Multi-Asset Audit Framework: From Tick-Archived Data to Sealed Blind Holdout",
+        "Causal Multi-Asset Audit Framework: From Tick-Archived Data to Hash-Sealed Holdout",
         ha="center", va="center", fontsize=10.6, fontweight="bold", color=ARCH["ink"],
     )
 
@@ -129,7 +129,7 @@ def make_fig1() -> None:
     )
     _draw_bracket(
         xs[4], xs[4] + ws[4], 38.6, ARCH["crimson"],
-        "PART II: ONE-SHOT BLIND\nHOLDOUT (2025–2026)",
+        "PART II: HASH-SEALED\nHOLDOUT (2025–2026)",
         39.1, 6.2,
     )
 
@@ -172,7 +172,7 @@ def make_fig1() -> None:
             "items": [
                 ("Uniqueness-weighted Bagged\nRF / ENet (unweighted cls.)", False),
                 ("PurgedKFold OOF Isotonic\n& Platt calibration", True),
-                ("Split Conformal sets\n(1 − α = 0.90, q̂ ≈ 0.69)", True),
+                ("Cross-fitted OOF Conformal\n(1 − α = 0.90, q̂ ≈ 0.69)", True),
                 ("CPCV (N = 6, k = 2) audit\n(PBO & Deflated Sharpe)", False),
             ],
         },
@@ -192,13 +192,13 @@ def make_fig1() -> None:
         },
         {
             "num": "05",
-            "title": "Blind Holdout Audit",
+            "title": "Hash-Sealed Holdout",
             "accent": ARCH["crimson"],
             "border": ARCH["crimson"],
             "fill": ARCH["crimson_bg"],
             "sub_border": ARCH["crimson_bd"],
             "items": [
-                ("SHA-256 contract verified\nprior to unsealing 2025–2026", False),
+                ("Local SHA-256 verified\nprior to unsealing 2025–2026", False),
                 ("4× semi-annual causal refits\n(5-BDay embargo, zero leak)", False),
                 ("4 cost regimes evaluated\n(1×, 2×, Swap & Recorded)", False),
                 ("Official Verdict: NO-GO\nPF 1.126 | Sh +0.397 | 0/24", False),
@@ -275,7 +275,7 @@ def make_fig1() -> None:
     ax.plot([seal_x, seal_x], [9.5, 41.9], linestyle=(0, (3.2, 2.2)), color=ARCH["crimson"], lw=1.15, zorder=4)
     ax.text(
         seal_x, 8.25,
-        "SHA-256 SEAL (2025-01-01)  ·  22869ae3…2b0a3",
+        "LOCAL SHA-256 SEAL  ·  22869ae3…2b0a3",
         ha="center", va="center", fontsize=5.55, fontweight="bold", color=ARCH["crimson"],
         bbox=dict(boxstyle="round,pad=0.28", fc="white", ec=ARCH["crimson"], lw=0.8),
         zorder=7,
@@ -448,10 +448,10 @@ def make_fig4() -> None:
     ax1.set_ylim(ymin1 - 2.0, ymax1 + 11.5)
     ax1.text(pd.Timestamp("2023-06-15"), ymax1 + 8.5, "Development Sample OOS (2022–2024)",
              ha="center", va="top", fontsize=7.2, color="#374151", fontweight="bold")
-    ax1.text(pd.Timestamp("2025-12-15"), ymax1 + 8.5, "Blind Holdout (2025–2026) — [SHA-256 SEALED]",
-             ha="center", va="top", fontsize=7.0, color=OI["vermilion"], fontweight="bold")
+    ax1.text(pd.Timestamp("2025-12-15"), ymax1 + 8.5, "Hash-Sealed Holdout (2025–2026) — [LOCAL SHA-256]",
+             ha="center", va="top", fontsize=6.9, color=OI["vermilion"], fontweight="bold")
     ax1.set_ylabel("Cumulative Net R (1×)", labelpad=8)
-    ax1.set_title("Holdout-6 Portfolio (1/N EW) Equity & Drawdown: Pre-Seal OOS vs. Blind Holdout", pad=24)
+    ax1.set_title("Holdout-6 Portfolio (1/N EW) Equity & Drawdown: Dev OOS vs. Hash-Sealed Holdout", pad=24)
     ax1.legend(loc="lower center", bbox_to_anchor=(0.5, 1.01), ncol=4, fontsize=6.4,
                frameon=True, facecolor="white", edgecolor="#D1D5DB")
 
@@ -546,7 +546,7 @@ def make_fig5() -> None:
     )
     _plot_rel_panel(
         axes[1, 1], r25["y_meta"], r25["p_iso"], r25["base_rate"],
-        "(d) M1 + Isotonic [BLIND]\n(Holdout-6, 2025–2026; bins n<20 labeled)", OI["blue"],
+        "(d) M1 + Isotonic [HASH-SEALED]\n(Holdout-6, 2025–2026; bins n<20 labeled)", OI["blue"],
         annotate_sparse=True,
     )
 
@@ -703,7 +703,7 @@ def make_fig8() -> None:
     ax1.axhline(10800, color=OI["orange"], lw=0.9, ls="-.", label="Phase 1 Target (+8% / +10% FTMO)")
     ax1.set_ylabel("Account Equity (USD)")
     ax1.set_ylim(8800, 11050)
-    ax1.set_title("Blind Holdout (2025–2026) Dual-Clock Prop-Firm Twin — Normalized CPPI (1% Cap)")
+    ax1.set_title("Hash-Sealed Holdout (2025–2026) Dual-Clock Prop-Firm Twin — Normalized CPPI (1% Cap)")
     ax1.grid(True)
     ax1.legend(loc="lower left", ncol=2, fontsize=6.7, frameon=True, facecolor="white", edgecolor="#D1D5DB")
 
@@ -713,7 +713,7 @@ def make_fig8() -> None:
     ax2.axhline(5.0, color=OI["vermilion"], lw=1.1, ls="--", label="5% Daily Limit")
     ax2.axhline(10.0, color=OI["black"], lw=1.0, ls=":", label="10% Static Limit")
     ax2.set_ylabel("Intraday Worst DD (%)")
-    ax2.set_xlabel("Session Date (2025–2026 Blind Holdout — 0 / 24 Cells Breached)")
+    ax2.set_xlabel("Session Date (2025–2026 Hash-Sealed Holdout — 0 / 24 Cells Breached)")
     ax2.set_ylim(0, 11.2)
     ax2.grid(True)
     # Place legend cleanly BELOW ax2 so it never crosses the 10% reference line!

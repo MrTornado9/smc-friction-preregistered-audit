@@ -1,14 +1,14 @@
 # Causal Multi-Asset Audit Framework — Master Paper Data Appendix
 
-- **Generated (UTC):** `2026-12-26T17:22:52.532029+00:00`
+- **Generated (UTC):** `2026-12-26T19:07:01.289562+00:00`
 - **Original Stage 3B SHA-256 Seal Verified Unchanged:** `22869ae3bea4c8ad115fa3013ce62439179eb36c4c5da2e306d8f00c27a2b0a3`
 - **Official Blind Verdict (`[PRE-REGISTERED BLIND]`):** **`NO_GO`** (unchanged; post-hoc ablations do NOT overturn this verdict)
 - **Peak RAM:** `226.72 MB` (`< 1,024 MB`)
 
 ## Recommended Final Paper Title (Data-Driven Decision)
-> **"When Smart-Money Concepts (SMC/ICT) Meet Market Friction: A Pre-Registered Multi-Asset Audit with Calibrated Meta-Labeling"**
+> **"When Smart-Money Concepts Meet Market Friction: A Hash-Sealed Multi-Asset Audit with Calibrated Meta-Labeling"**
 
-*Rationale:* At pre-registered 90% coverage in blind 2025–2026, `{1}` singleton count = `0` (ΔSharpe vs `M1_NoConf` = `+0.000`, ΔPF = `+0.000`, `p = 1.000`). While Split Conformal Prediction validly preserved ≥90% empirical coverage and halved drawdown, the alpha discrimination primarily comes from calibrated meta-labeling (`M1_BAGGED_RF + Isotonic`), making **"with Calibrated Meta-Labeling"** the most scientifically exact, reviewer-proof title.
+*Rationale:* At hash-sealed 90% coverage in 2025–2026, `{1}` singleton count = `0` (ΔSharpe vs `M1_NoConf` = `+0.000`, ΔPF = `+0.000`, `p = 1.000`). While Cross-Fitted (OOF) Conformal Prediction empirically maintained ≥90% coverage and halved drawdown, the alpha discrimination primarily comes from calibrated meta-labeling (`M1_BAGGED_RF + Isotonic`), making **"A Hash-Sealed Multi-Asset Audit with Calibrated Meta-Labeling"** the most scientifically exact, reviewer-proof title.
 
 ## Experiment 1 — Conformal & Bet-Sizing Ablation (Holdout-6 Portfolio, 1/N EW)
 
@@ -126,7 +126,15 @@
 | GBPJPY | M30 (VB) | 3.17% | 100.0% | 505 | $2.47 | $3.71 | $63.04 | $3.09 | $7.00 |
 | XAUUSD | H1 | 1.45% | 100.0% | 0 | $3.70 | $10.00 | --- | $6.30 | $7.00 |
 
+## Revision R3 — Reviewer #2 Sensitivity Audits & Trade-Level Export
+
+- **Trade-Level CSV Export:** `paper_package/data/trade_level_holdout6_2020_2026.csv` (`1049` rows across 2020–2026; `288` holdout rows, `126` active, `PF = 1.126`, `Total R = +3.0777`, `SHA-256 = e074ebaaf3cbdadcb0e823aaddbe2eb3514bdf5bf3fb5f8493dc20cd900af775`).
+- **Forward-Only Expanding OOF (2025–2026 Holdout, Isotonic):** `Brier = 0.2266`, `BSS = -0.0159`, `ECE = 5.88%`, `PF 1x = 0.957`, `Total R = -2.20`, `Sharpe = -0.179`, `{1} = 0`, Verdict = `NO_GO`.
+- **Conformal Quantile Order Statistic (`higher` vs `linear`, Sealed Holdout):** Bit-for-bit identical (`Act=126`, `PF=1.126`, `R=+3.08`, `Sh=+0.397`, `{1}=0`, `cov=94.79%`).
+- **Pre-Entry Signal-Bar Spread Sensitivity:** `PF = 1.126` (`mean |diff| = 0.00022R`, `90.48%` identical costs); pre-entry P90 stress `PF = 1.122`.
+- **Holdout 95% Bootstrap CIs (`B=5,000, b=5`):** Brier `0.2213 [0.2041, 0.2399]`, BSS `+0.0083 [-0.0188, 0.0332]`, ECE `1.27% [1.34, 7.97]`, PF 1x `1.126 [0.724, 1.552]`, Win Rate `36.51%` (Wilson `[28.62, 45.2]`).
+
 ## Generated Artifacts Manifest
-- **LaTeX Tables (`paper_package/tables/`):** `tab1_exp1_conformal_ablation.tex`, `tab1b_exp1_conformal_sweep.tex`, `tab1c_exp1_stat_tests.tex`, `tab2_exp2_oukhouya_replication.tex`, `tab3_exp3_logo_feature_ablation.tex`, `tab4_exp4_killzone_volbars_stats.tex`, `tab5_exp5_smc_sensitivity_grid.tex`, `tab6_exp6_limitations_cost_audit.tex`.
+- **LaTeX Tables (`paper_package/tables/`):** `tab1_exp1_conformal_ablation.tex`, `tab1b_exp1_conformal_sweep.tex`, `tab1c_exp1_stat_tests.tex`, `tab2_exp2_oukhouya_replication.tex`, `tab3_exp3_logo_feature_ablation.tex`, `tab4_exp4_killzone_volbars_stats.tex`, `tab5_exp5_smc_sensitivity_grid.tex`, `tab6_exp6_limitations_cost_audit.tex`, `tab7_r3_forward_oof_and_spread.tex`.
 - **Vector PDF + 300 DPI PNG Figures (`paper_package/figures/`):** `fig1_pipeline_architecture`, `fig2_killzone_and_volbars`, `fig3_oukhouya_2026_replication`, `fig4_equity_drawdown_ablation`, `fig5_calibration_reliability`, `fig6_conformal_coverage_sweep`, `fig7_feature_importance_logo`, `fig8_prop_twin_dual_clock`, `fig9_smc_sensitivity_heatmap`.
-- **Raw JSON/CSV Data (`paper_package/data/`):** `exp1_conformal_ablation.json`, `exp1_equity_curves.csv`, `exp1_reliability_preds.csv`, `exp1_prop_twin_curves.csv`, `exp2_oukhouya_replication.json`, `exp2_cwxgb_preds.csv`, `exp3_logo_feature_ablation.json`, `exp4_killzone_volbars_stats.json`, `exp5_smc_sensitivity_grid.json`, `exp6_limitations_cost_audit.json`, `paper_experiments_meta.json`.
+- **Raw JSON/CSV Data (`paper_package/data/`):** `exp1_conformal_ablation.json`, `exp1_equity_curves.csv`, `exp1_reliability_preds.csv`, `exp1_prop_twin_curves.csv`, `exp2_oukhouya_replication.json`, `exp2_cwxgb_preds.csv`, `exp3_logo_feature_ablation.json`, `exp4_killzone_volbars_stats.json`, `exp5_smc_sensitivity_grid.json`, `exp6_limitations_cost_audit.json`, `paper_experiments_meta.json`, `r3_reviewer_audits.json`, `trade_level_holdout6_2020_2026.csv`.

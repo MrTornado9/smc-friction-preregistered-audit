@@ -1,6 +1,6 @@
 \begin{table*}[t]
 \centering
-\caption{Conformal Prediction and Bet-Sizing Ablation on the Holdout-6 Portfolio (1/N EW). All variants are aligned onto a common paired NY-session calendar within each period so Sharpe differences match Table~\ref{tab:exp1_stats} exactly; the standalone pre-registered M1 + Conf 90\% (0.5x) Sharpe in 2025--2026 is +0.397 (1x), +0.426 (recorded spread), and +0.173 (swap). Calmar uses exact calendar span years matching the pre-registered audit. [PR] = Pre-Registered Blind; [PH] = Post-Hoc Ablation (does not overturn NO-GO).}
+\caption{Cross-Fitted (OOF) Conformal Prediction and Bet-Sizing Ablation on the Holdout-6 Portfolio (1/N EW). All variants are aligned onto a common paired NY-session calendar within each period (920 sessions in 2022--2024; 590 in 2025--2026) so Sharpe differences match Table~\ref{tab:exp1_stats} exactly; the standalone hash-sealed M1 + Conf 90\% (0.5x) Sharpe in 2025--2026 (566 active sessions) is +0.397 (1x), +0.426 (recorded spread), and +0.173 (swap). Calmar uses exact calendar span years matching the hash-sealed audit. [HS] = Locally Hash-Sealed Holdout; [PH] = Post-Hoc Ablation (does not overturn NO-GO).}
 \label{tab:exp1_ablation}
 \begin{tabular}{llrrrrrrrr}
 \toprule
@@ -11,11 +11,11 @@ Period & Variant & Act. & PF 1x & PF Rec & PF Sw. & Total R & Sharpe & MaxDD & C
 2022--24 OOS & M1 No-Conformal [PH] & 201 & 1.535 & 1.548 & 1.467 & +32.81 & +1.209 & 8.11 & +1.348 \\
 2022--24 OOS & M1 + Conf 90\% (0.5x) [PH] & 201 & 1.535 & 1.548 & 1.467 & +16.40 & +1.209 & 4.06 & +1.348 \\
 2022--24 OOS & M1 + Conf 90\% (0.0x) [PH] & 0 & 0.000 & 0.000 & 0.000 & +0.00 & +0.000 & 0.00 & +0.000 \\
-2025--26 Blind & RAW 1.0x [PH] & 288 & 0.948 & 0.956 & 0.892 & -10.17 & -0.230 & 36.80 & -0.141 \\
-2025--26 Blind & RAW Matched-Vol [PH] & 288 & 0.948 & 0.956 & 0.892 & -1.82 & -0.230 & 6.59 & -0.141 \\
-2025--26 Blind & M1 No-Conformal [PH] & 126 & 1.126 & 1.136 & 1.053 & +6.16 & +0.388 & 8.82 & +0.357 \\
-2025--26 Blind & M1 + Conf 90\% (0.5x) [PR] & 126 & 1.126 & 1.136 & 1.053 & +3.08 & +0.388 & 4.41 & +0.357 \\
-2025--26 Blind & M1 + Conf 90\% (0.0x) [PH] & 0 & 0.000 & 0.000 & 0.000 & +0.00 & +0.000 & 0.00 & +0.000 \\
+2025--26 Sealed & RAW 1.0x [PH] & 288 & 0.948 & 0.956 & 0.892 & -10.17 & -0.230 & 36.80 & -0.141 \\
+2025--26 Sealed & RAW Matched-Vol [PH] & 288 & 0.948 & 0.956 & 0.892 & -1.82 & -0.230 & 6.59 & -0.141 \\
+2025--26 Sealed & M1 No-Conformal [PH] & 126 & 1.126 & 1.136 & 1.053 & +6.16 & +0.388 & 8.82 & +0.357 \\
+2025--26 Sealed & M1 + Conf 90\% (0.5x) [HS] & 126 & 1.126 & 1.136 & 1.053 & +3.08 & +0.388 & 4.41 & +0.357 \\
+2025--26 Sealed & M1 + Conf 90\% (0.0x) [PH] & 0 & 0.000 & 0.000 & 0.000 & +0.00 & +0.000 & 0.00 & +0.000 \\
 \bottomrule
 \end{tabular}
 \end{table*}
