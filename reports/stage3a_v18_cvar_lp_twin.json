@@ -1,0 +1,1649 @@
+{
+  "generated_utc": "2026-12-25T17:36:52.071597+00:00",
+  "peak_ram_mb": 159.05,
+  "max_telescoping_err": 8.881784197001252e-15,
+  "trial_ledger": {
+    "trials_used": 13,
+    "max_trial_budget": 40
+  },
+  "portfolios": {
+    "P_VIRGIN6_M1_CONF": {
+      "portfolio_id": "P_VIRGIN6_M1_CONF",
+      "track_id": "TRACK_V_MSS_FVG_KZ_POOLED",
+      "virgin_group": "STRICTLY_VIRGIN",
+      "assets": [
+        "UK100",
+        "EU50",
+        "AUDNZD",
+        "EURCHF",
+        "NZDCAD",
+        "CADCHF"
+      ],
+      "n_active_trades_22_24": 201,
+      "mtm_telescoping_errors": {
+        "NY_1700_1x": 0.0,
+        "NY_1700_2x": 0.0,
+        "NY_1700_swap": 0.0,
+        "PRAGUE_0000_1x": 0.0,
+        "PRAGUE_0000_2x": 0.0,
+        "PRAGUE_0000_swap": 0.0
+      },
+      "best_allocator": "EW",
+      "allocators_ny_1x": {
+        "latest_weights": {
+          "EW": {
+            "UK100": 0.1667,
+            "EU50": 0.1667,
+            "AUDNZD": 0.1667,
+            "EURCHF": 0.1667,
+            "NZDCAD": 0.1667,
+            "CADCHF": 0.1667
+          },
+          "INV_VOL": {
+            "UK100": 0.1681,
+            "EU50": 0.1143,
+            "AUDNZD": 0.2687,
+            "EURCHF": 0.174,
+            "NZDCAD": 0.1208,
+            "CADCHF": 0.154
+          },
+          "DENOISED_HRP": {
+            "UK100": 0.1595,
+            "EU50": 0.0656,
+            "AUDNZD": 0.4073,
+            "EURCHF": 0.1649,
+            "NZDCAD": 0.0836,
+            "CADCHF": 0.1192
+          },
+          "CVAR_LP_CONFORMAL": {
+            "UK100": 0.1509,
+            "EU50": 0.1491,
+            "AUDNZD": 0.1475,
+            "EURCHF": 0.2025,
+            "NZDCAD": 0.2025,
+            "CADCHF": 0.1475
+          }
+        },
+        "mp_denoise": {
+          "e_max": 1.1919,
+          "n_noisy_eigenvalues": 5,
+          "n_assets": 6
+        },
+        "cvar_lp_latest": {
+          "mode": "CONSTRAINED_MAX_RETURN",
+          "ew_cvar95": 0.07207,
+          "gamma": 0.06846,
+          "achieved_cvar95": 0.06765,
+          "turnover": 0.3502
+        },
+        "allocators": {
+          "EW": {
+            "oos_23_24": {
+              "total_r": 17.74,
+              "sharpe": 1.711,
+              "sortino": 2.013,
+              "max_dd_r": 2.95,
+              "calmar": 2.535,
+              "es_095": 0.5185
+            },
+            "full_22_24": {
+              "total_r": 17.05,
+              "sharpe": 1.303,
+              "sortino": 1.321,
+              "max_dd_r": 4.06,
+              "calmar": 1.225,
+              "es_095": 0.4753
+            },
+            "dsr_13_trials": 0.9949
+          },
+          "INV_VOL": {
+            "oos_23_24": {
+              "total_r": 21.57,
+              "sharpe": 1.553,
+              "sortino": 2.188,
+              "max_dd_r": 3.97,
+              "calmar": 2.295,
+              "es_095": 0.5789
+            },
+            "full_22_24": {
+              "total_r": 20.87,
+              "sharpe": 1.215,
+              "sortino": 1.466,
+              "max_dd_r": 6.23,
+              "calmar": 0.976,
+              "es_095": 0.5179
+            },
+            "dsr_13_trials": 0.9983
+          },
+          "DENOISED_HRP": {
+            "oos_23_24": {
+              "total_r": 20.52,
+              "sharpe": 1.471,
+              "sortino": 1.983,
+              "max_dd_r": 3.97,
+              "calmar": 2.18,
+              "es_095": 0.623
+            },
+            "full_22_24": {
+              "total_r": 19.82,
+              "sharpe": 1.149,
+              "sortino": 1.334,
+              "max_dd_r": 6.23,
+              "calmar": 0.927,
+              "es_095": 0.5478
+            },
+            "dsr_13_trials": 0.9965
+          },
+          "CVAR_LP_CONFORMAL": {
+            "oos_23_24": {
+              "total_r": 17.08,
+              "sharpe": 1.626,
+              "sortino": 1.909,
+              "max_dd_r": 3.03,
+              "calmar": 2.377,
+              "es_095": 0.526
+            },
+            "full_22_24": {
+              "total_r": 16.38,
+              "sharpe": 1.238,
+              "sortino": 1.253,
+              "max_dd_r": 4.04,
+              "calmar": 1.181,
+              "es_095": 0.4841
+            },
+            "dsr_13_trials": 0.9926
+          }
+        },
+        "cscv_pbo_23_24": 0.8
+      },
+      "allocators_prague_swap": {
+        "latest_weights": {
+          "EW": {
+            "UK100": 0.1667,
+            "EU50": 0.1667,
+            "AUDNZD": 0.1667,
+            "EURCHF": 0.1667,
+            "NZDCAD": 0.1667,
+            "CADCHF": 0.1667
+          },
+          "INV_VOL": {
+            "UK100": 0.1683,
+            "EU50": 0.1145,
+            "AUDNZD": 0.2677,
+            "EURCHF": 0.1742,
+            "NZDCAD": 0.1211,
+            "CADCHF": 0.1541
+          },
+          "DENOISED_HRP": {
+            "UK100": 0.1601,
+            "EU50": 0.066,
+            "AUDNZD": 0.4051,
+            "EURCHF": 0.1653,
+            "NZDCAD": 0.084,
+            "CADCHF": 0.1194
+          },
+          "CVAR_LP_CONFORMAL": {
+            "UK100": 0.1494,
+            "EU50": 0.1506,
+            "AUDNZD": 0.1459,
+            "EURCHF": 0.2041,
+            "NZDCAD": 0.2041,
+            "CADCHF": 0.1459
+          }
+        },
+        "mp_denoise": {
+          "e_max": 1.1919,
+          "n_noisy_eigenvalues": 5,
+          "n_assets": 6
+        },
+        "cvar_lp_latest": {
+          "mode": "CONSTRAINED_MAX_RETURN",
+          "ew_cvar95": 0.07293,
+          "gamma": 0.06929,
+          "achieved_cvar95": 0.06846,
+          "turnover": 0.3597
+        },
+        "allocators": {
+          "EW": {
+            "oos_23_24": {
+              "total_r": 16.1,
+              "sharpe": 1.557,
+              "sortino": 1.819,
+              "max_dd_r": 2.98,
+              "calmar": 2.278,
+              "es_095": 0.5226
+            },
+            "full_22_24": {
+              "total_r": 15.29,
+              "sharpe": 1.172,
+              "sortino": 1.18,
+              "max_dd_r": 4.15,
+              "calmar": 1.073,
+              "es_095": 0.4793
+            },
+            "dsr_13_trials": 0.9914
+          },
+          "INV_VOL": {
+            "oos_23_24": {
+              "total_r": 20.26,
+              "sharpe": 1.46,
+              "sortino": 2.056,
+              "max_dd_r": 3.97,
+              "calmar": 2.156,
+              "es_095": 0.582
+            },
+            "full_22_24": {
+              "total_r": 19.45,
+              "sharpe": 1.133,
+              "sortino": 1.365,
+              "max_dd_r": 6.28,
+              "calmar": 0.903,
+              "es_095": 0.5208
+            },
+            "dsr_13_trials": 0.9976
+          },
+          "DENOISED_HRP": {
+            "oos_23_24": {
+              "total_r": 19.29,
+              "sharpe": 1.384,
+              "sortino": 1.878,
+              "max_dd_r": 4.03,
+              "calmar": 2.021,
+              "es_095": 0.6259
+            },
+            "full_22_24": {
+              "total_r": 18.48,
+              "sharpe": 1.072,
+              "sortino": 1.25,
+              "max_dd_r": 6.28,
+              "calmar": 0.858,
+              "es_095": 0.5511
+            },
+            "dsr_13_trials": 0.9955
+          },
+          "CVAR_LP_CONFORMAL": {
+            "oos_23_24": {
+              "total_r": 15.38,
+              "sharpe": 1.468,
+              "sortino": 1.714,
+              "max_dd_r": 3.07,
+              "calmar": 2.113,
+              "es_095": 0.5302
+            },
+            "full_22_24": {
+              "total_r": 14.57,
+              "sharpe": 1.104,
+              "sortino": 1.111,
+              "max_dd_r": 4.13,
+              "calmar": 1.027,
+              "es_095": 0.4881
+            },
+            "dsr_13_trials": 0.9876
+          }
+        },
+        "cscv_pbo_23_24": 0.7333
+      },
+      "digital_twin": [
+        {
+          "account": "FTMO_SWING_10K",
+          "clock": "PRAGUE_0000",
+          "leverage": "1:30",
+          "cppi": "CPPI_100",
+          "regime": "1x",
+          "allocator": "EW",
+          "chrono": {
+            "status": "PHASE_2",
+            "breach": false,
+            "p1_days": 412,
+            "p2_days": null,
+            "payouts_usd": 0.0,
+            "n_payouts": 0,
+            "end_balance": 10470.92,
+            "max_day_dd_pct": 1.25,
+            "max_stat_dd_pct": 2.61,
+            "min_lot_skips": 2,
+            "soft_hits": 0,
+            "hard_hits": 0
+          },
+          "rolling_weekly": {
+            "n_starts": 34,
+            "pass_pct": 0.0,
+            "breach_pct": 0.0,
+            "median_days": null
+          },
+          "mc_2000": {
+            "pass_pct": 6.15,
+            "ci95": [
+              5.18,
+              7.29
+            ],
+            "breach_pct": 0.0,
+            "median_days": 317,
+            "mean_90d_payout_usd": 0.33,
+            "net_ev_usd": -154.67
+          }
+        },
+        {
+          "account": "FTMO_SWING_10K",
+          "clock": "PRAGUE_0000",
+          "leverage": "1:30",
+          "cppi": "CPPI_100",
+          "regime": "2x",
+          "allocator": "EW",
+          "chrono": {
+            "status": "PHASE_2",
+            "breach": false,
+            "p1_days": 432,
+            "p2_days": null,
+            "payouts_usd": 0.0,
+            "n_payouts": 0,
+            "end_balance": 10364.87,
+            "max_day_dd_pct": 1.32,
+            "max_stat_dd_pct": 2.89,
+            "min_lot_skips": 0,
+            "soft_hits": 0,
+            "hard_hits": 0
+          },
+          "rolling_weekly": {
+            "n_starts": 34,
+            "pass_pct": 0.0,
+            "breach_pct": 0.0,
+            "median_days": null
+          },
+          "mc_2000": {
+            "pass_pct": 3.75,
+            "ci95": [
+              3.0,
+              4.68
+            ],
+            "breach_pct": 0.0,
+            "median_days": 319,
+            "mean_90d_payout_usd": 0.22,
+            "net_ev_usd": -154.78
+          }
+        },
+        {
+          "account": "FTMO_SWING_10K",
+          "clock": "PRAGUE_0000",
+          "leverage": "1:30",
+          "cppi": "CPPI_100",
+          "regime": "swap",
+          "allocator": "EW",
+          "chrono": {
+            "status": "PHASE_2",
+            "breach": false,
+            "p1_days": 432,
+            "p2_days": null,
+            "payouts_usd": 0.0,
+            "n_payouts": 0,
+            "end_balance": 10370.33,
+            "max_day_dd_pct": 1.27,
+            "max_stat_dd_pct": 2.76,
+            "min_lot_skips": 0,
+            "soft_hits": 0,
+            "hard_hits": 0
+          },
+          "rolling_weekly": {
+            "n_starts": 34,
+            "pass_pct": 0.0,
+            "breach_pct": 0.0,
+            "median_days": null
+          },
+          "mc_2000": {
+            "pass_pct": 4.45,
+            "ci95": [
+              3.63,
+              5.44
+            ],
+            "breach_pct": 0.0,
+            "median_days": 321,
+            "mean_90d_payout_usd": 0.3,
+            "net_ev_usd": -154.7
+          }
+        },
+        {
+          "account": "FTMO_SWING_10K",
+          "clock": "PRAGUE_0000",
+          "leverage": "1:30",
+          "cppi": "CPPI_075",
+          "regime": "1x",
+          "allocator": "EW",
+          "chrono": {
+            "status": "PHASE_1",
+            "breach": false,
+            "p1_days": null,
+            "p2_days": null,
+            "payouts_usd": 0.0,
+            "n_payouts": 0,
+            "end_balance": 10994.5,
+            "max_day_dd_pct": 0.94,
+            "max_stat_dd_pct": 1.9,
+            "min_lot_skips": 25,
+            "soft_hits": 0,
+            "hard_hits": 0
+          },
+          "rolling_weekly": {
+            "n_starts": 34,
+            "pass_pct": 0.0,
+            "breach_pct": 0.0,
+            "median_days": null
+          },
+          "mc_2000": {
+            "pass_pct": 0.65,
+            "ci95": [
+              0.38,
+              1.11
+            ],
+            "breach_pct": 0.0,
+            "median_days": 332,
+            "mean_90d_payout_usd": 0.01,
+            "net_ev_usd": -154.99
+          }
+        },
+        {
+          "account": "FTMO_SWING_10K",
+          "clock": "PRAGUE_0000",
+          "leverage": "1:30",
+          "cppi": "CPPI_075",
+          "regime": "2x",
+          "allocator": "EW",
+          "chrono": {
+            "status": "PHASE_1",
+            "breach": false,
+            "p1_days": null,
+            "p2_days": null,
+            "payouts_usd": 0.0,
+            "n_payouts": 0,
+            "end_balance": 10983.81,
+            "max_day_dd_pct": 0.99,
+            "max_stat_dd_pct": 2.11,
+            "min_lot_skips": 6,
+            "soft_hits": 0,
+            "hard_hits": 0
+          },
+          "rolling_weekly": {
+            "n_starts": 34,
+            "pass_pct": 0.0,
+            "breach_pct": 0.0,
+            "median_days": null
+          },
+          "mc_2000": {
+            "pass_pct": 0.4,
+            "ci95": [
+              0.2,
+              0.79
+            ],
+            "breach_pct": 0.0,
+            "median_days": 324,
+            "mean_90d_payout_usd": 0.0,
+            "net_ev_usd": -155.0
+          }
+        },
+        {
+          "account": "FTMO_SWING_10K",
+          "clock": "PRAGUE_0000",
+          "leverage": "1:30",
+          "cppi": "CPPI_075",
+          "regime": "swap",
+          "allocator": "EW",
+          "chrono": {
+            "status": "PHASE_1",
+            "breach": false,
+            "p1_days": null,
+            "p2_days": null,
+            "payouts_usd": 0.0,
+            "n_payouts": 0,
+            "end_balance": 10985.52,
+            "max_day_dd_pct": 0.95,
+            "max_stat_dd_pct": 2.01,
+            "min_lot_skips": 9,
+            "soft_hits": 0,
+            "hard_hits": 0
+          },
+          "rolling_weekly": {
+            "n_starts": 34,
+            "pass_pct": 0.0,
+            "breach_pct": 0.0,
+            "median_days": null
+          },
+          "mc_2000": {
+            "pass_pct": 0.5,
+            "ci95": [
+              0.27,
+              0.92
+            ],
+            "breach_pct": 0.0,
+            "median_days": 334,
+            "mean_90d_payout_usd": 0.0,
+            "net_ev_usd": -155.0
+          }
+        },
+        {
+          "account": "PROP_SWAPFREE_10K",
+          "clock": "NY_1700",
+          "leverage": "1:100",
+          "cppi": "CPPI_100",
+          "regime": "1x",
+          "allocator": "EW",
+          "chrono": {
+            "status": "PHASE_2",
+            "breach": false,
+            "p1_days": 412,
+            "p2_days": null,
+            "payouts_usd": 0.0,
+            "n_payouts": 0,
+            "end_balance": 10470.92,
+            "max_day_dd_pct": 1.25,
+            "max_stat_dd_pct": 2.61,
+            "min_lot_skips": 2,
+            "soft_hits": 0,
+            "hard_hits": 0
+          },
+          "rolling_weekly": {
+            "n_starts": 34,
+            "pass_pct": 0.0,
+            "breach_pct": 0.0,
+            "median_days": null
+          },
+          "mc_2000": {
+            "pass_pct": 11.65,
+            "ci95": [
+              10.32,
+              13.13
+            ],
+            "breach_pct": 0.0,
+            "median_days": 298,
+            "mean_90d_payout_usd": 0.57,
+            "net_ev_usd": -58.43
+          }
+        },
+        {
+          "account": "PROP_SWAPFREE_10K",
+          "clock": "NY_1700",
+          "leverage": "1:100",
+          "cppi": "CPPI_100",
+          "regime": "swap",
+          "allocator": "EW",
+          "chrono": {
+            "status": "PHASE_2",
+            "breach": false,
+            "p1_days": 412,
+            "p2_days": null,
+            "payouts_usd": 0.0,
+            "n_payouts": 0,
+            "end_balance": 10465.34,
+            "max_day_dd_pct": 1.27,
+            "max_stat_dd_pct": 2.76,
+            "min_lot_skips": 1,
+            "soft_hits": 0,
+            "hard_hits": 0
+          },
+          "rolling_weekly": {
+            "n_starts": 34,
+            "pass_pct": 0.0,
+            "breach_pct": 0.0,
+            "median_days": null
+          },
+          "mc_2000": {
+            "pass_pct": 9.45,
+            "ci95": [
+              8.24,
+              10.81
+            ],
+            "breach_pct": 0.0,
+            "median_days": 303,
+            "mean_90d_payout_usd": 0.36,
+            "net_ev_usd": -58.64
+          }
+        },
+        {
+          "account": "PROP_SWAPFREE_10K",
+          "clock": "NY_1700",
+          "leverage": "1:100",
+          "cppi": "CPPI_075",
+          "regime": "1x",
+          "allocator": "EW",
+          "chrono": {
+            "status": "PHASE_2",
+            "breach": false,
+            "p1_days": 412,
+            "p2_days": null,
+            "payouts_usd": 0.0,
+            "n_payouts": 0,
+            "end_balance": 10406.93,
+            "max_day_dd_pct": 0.94,
+            "max_stat_dd_pct": 1.9,
+            "min_lot_skips": 0,
+            "soft_hits": 0,
+            "hard_hits": 0
+          },
+          "rolling_weekly": {
+            "n_starts": 34,
+            "pass_pct": 0.0,
+            "breach_pct": 0.0,
+            "median_days": null
+          },
+          "mc_2000": {
+            "pass_pct": 2.15,
+            "ci95": [
+              1.6,
+              2.88
+            ],
+            "breach_pct": 0.0,
+            "median_days": 320,
+            "mean_90d_payout_usd": 0.0,
+            "net_ev_usd": -59.0
+          }
+        },
+        {
+          "account": "PROP_SWAPFREE_10K",
+          "clock": "NY_1700",
+          "leverage": "1:100",
+          "cppi": "CPPI_075",
+          "regime": "swap",
+          "allocator": "EW",
+          "chrono": {
+            "status": "PHASE_2",
+            "breach": false,
+            "p1_days": 432,
+            "p2_days": null,
+            "payouts_usd": 0.0,
+            "n_payouts": 0,
+            "end_balance": 10272.49,
+            "max_day_dd_pct": 0.95,
+            "max_stat_dd_pct": 2.01,
+            "min_lot_skips": 0,
+            "soft_hits": 0,
+            "hard_hits": 0
+          },
+          "rolling_weekly": {
+            "n_starts": 34,
+            "pass_pct": 0.0,
+            "breach_pct": 0.0,
+            "median_days": null
+          },
+          "mc_2000": {
+            "pass_pct": 1.4,
+            "ci95": [
+              0.97,
+              2.02
+            ],
+            "breach_pct": 0.0,
+            "median_days": 319,
+            "mean_90d_payout_usd": 0.0,
+            "net_ev_usd": -59.0
+          }
+        },
+        {
+          "account": "PROP_SWAPFREE_5K",
+          "clock": "NY_1700",
+          "leverage": "1:100",
+          "cppi": "CPPI_100",
+          "regime": "1x",
+          "allocator": "EW",
+          "chrono": {
+            "status": "PHASE_2",
+            "breach": false,
+            "p1_days": 412,
+            "p2_days": null,
+            "payouts_usd": 0.0,
+            "n_payouts": 0,
+            "end_balance": 5221.83,
+            "max_day_dd_pct": 1.24,
+            "max_stat_dd_pct": 2.52,
+            "min_lot_skips": 8,
+            "soft_hits": 0,
+            "hard_hits": 0
+          },
+          "rolling_weekly": {
+            "n_starts": 34,
+            "pass_pct": 0.0,
+            "breach_pct": 0.0,
+            "median_days": null
+          },
+          "mc_2000": {
+            "pass_pct": 11.65,
+            "ci95": [
+              10.32,
+              13.13
+            ],
+            "breach_pct": 0.0,
+            "median_days": 298,
+            "mean_90d_payout_usd": 0.28,
+            "net_ev_usd": -31.72
+          }
+        },
+        {
+          "account": "PROP_SWAPFREE_5K",
+          "clock": "NY_1700",
+          "leverage": "1:100",
+          "cppi": "CPPI_100",
+          "regime": "swap",
+          "allocator": "EW",
+          "chrono": {
+            "status": "PHASE_2",
+            "breach": false,
+            "p1_days": 412,
+            "p2_days": null,
+            "payouts_usd": 0.0,
+            "n_payouts": 0,
+            "end_balance": 5221.17,
+            "max_day_dd_pct": 1.27,
+            "max_stat_dd_pct": 2.66,
+            "min_lot_skips": 6,
+            "soft_hits": 0,
+            "hard_hits": 0
+          },
+          "rolling_weekly": {
+            "n_starts": 34,
+            "pass_pct": 0.0,
+            "breach_pct": 0.0,
+            "median_days": null
+          },
+          "mc_2000": {
+            "pass_pct": 9.45,
+            "ci95": [
+              8.24,
+              10.81
+            ],
+            "breach_pct": 0.0,
+            "median_days": 303,
+            "mean_90d_payout_usd": 0.18,
+            "net_ev_usd": -31.82
+          }
+        },
+        {
+          "account": "PROP_SWAPFREE_5K",
+          "clock": "NY_1700",
+          "leverage": "1:100",
+          "cppi": "CPPI_075",
+          "regime": "1x",
+          "allocator": "EW",
+          "chrono": {
+            "status": "PHASE_1",
+            "breach": false,
+            "p1_days": null,
+            "p2_days": null,
+            "payouts_usd": 0.0,
+            "n_payouts": 0,
+            "end_balance": 5397.53,
+            "max_day_dd_pct": 0.96,
+            "max_stat_dd_pct": 1.9,
+            "min_lot_skips": 53,
+            "soft_hits": 0,
+            "hard_hits": 0
+          },
+          "rolling_weekly": {
+            "n_starts": 34,
+            "pass_pct": 0.0,
+            "breach_pct": 0.0,
+            "median_days": null
+          },
+          "mc_2000": {
+            "pass_pct": 2.15,
+            "ci95": [
+              1.6,
+              2.88
+            ],
+            "breach_pct": 0.0,
+            "median_days": 320,
+            "mean_90d_payout_usd": 0.0,
+            "net_ev_usd": -32.0
+          }
+        },
+        {
+          "account": "PROP_SWAPFREE_5K",
+          "clock": "NY_1700",
+          "leverage": "1:100",
+          "cppi": "CPPI_075",
+          "regime": "swap",
+          "allocator": "EW",
+          "chrono": {
+            "status": "PHASE_2",
+            "breach": false,
+            "p1_days": 432,
+            "p2_days": null,
+            "payouts_usd": 0.0,
+            "n_payouts": 0,
+            "end_balance": 5129.96,
+            "max_day_dd_pct": 0.98,
+            "max_stat_dd_pct": 2.0,
+            "min_lot_skips": 6,
+            "soft_hits": 0,
+            "hard_hits": 0
+          },
+          "rolling_weekly": {
+            "n_starts": 34,
+            "pass_pct": 0.0,
+            "breach_pct": 0.0,
+            "median_days": null
+          },
+          "mc_2000": {
+            "pass_pct": 1.4,
+            "ci95": [
+              0.97,
+              2.02
+            ],
+            "breach_pct": 0.0,
+            "median_days": 319,
+            "mean_90d_payout_usd": 0.0,
+            "net_ev_usd": -32.0
+          }
+        }
+      ],
+      "ew_weights": {
+        "UK100": 0.1667,
+        "EU50": 0.1667,
+        "AUDNZD": 0.1667,
+        "EURCHF": 0.1667,
+        "NZDCAD": 0.1667,
+        "CADCHF": 0.1667
+      },
+      "winning_weights": {
+        "UK100": 0.1667,
+        "EU50": 0.1667,
+        "AUDNZD": 0.1667,
+        "EURCHF": 0.1667,
+        "NZDCAD": 0.1667,
+        "CADCHF": 0.1667
+      }
+    },
+    "P_BENCH_JPY_M2_CONF": {
+      "portfolio_id": "P_BENCH_JPY_M2_CONF",
+      "track_id": "TRACK_B_JPY_VB_SWEEP_KZ",
+      "virgin_group": "EXPOSED_BENCHMARK",
+      "assets": [
+        "USDJPY",
+        "GBPJPY"
+      ],
+      "n_active_trades_22_24": 231,
+      "mtm_telescoping_errors": {
+        "NY_1700_1x": 0.0,
+        "NY_1700_2x": 1e-14,
+        "NY_1700_swap": 1e-14,
+        "PRAGUE_0000_1x": 0.0,
+        "PRAGUE_0000_2x": 1e-14,
+        "PRAGUE_0000_swap": 1e-14
+      },
+      "best_allocator": "DENOISED_HRP",
+      "allocators_ny_1x": {
+        "latest_weights": {
+          "EW": {
+            "USDJPY": 0.5,
+            "GBPJPY": 0.5
+          },
+          "INV_VOL": {
+            "USDJPY": 0.5064,
+            "GBPJPY": 0.4936
+          },
+          "DENOISED_HRP": {
+            "USDJPY": 0.5128,
+            "GBPJPY": 0.4872
+          },
+          "CVAR_LP_CONFORMAL": {
+            "USDJPY": 0.4921,
+            "GBPJPY": 0.5079
+          }
+        },
+        "mp_denoise": {
+          "e_max": 1.114,
+          "n_noisy_eigenvalues": 2,
+          "n_assets": 2
+        },
+        "cvar_lp_latest": {
+          "mode": "MIN_CVAR_FALLBACK",
+          "ew_cvar95": 0.18403,
+          "gamma": 0.17482,
+          "achieved_cvar95": 0.17618,
+          "turnover": 0.1846
+        },
+        "allocators": {
+          "EW": {
+            "oos_23_24": {
+              "total_r": 2.88,
+              "sharpe": 0.399,
+              "sortino": 0.349,
+              "max_dd_r": 3.63,
+              "calmar": 0.382,
+              "es_095": 0.514
+            },
+            "full_22_24": {
+              "total_r": 9.31,
+              "sharpe": 0.749,
+              "sortino": 0.674,
+              "max_dd_r": 3.63,
+              "calmar": 0.826,
+              "es_095": 0.5535
+            },
+            "dsr_13_trials": 0.6865
+          },
+          "INV_VOL": {
+            "oos_23_24": {
+              "total_r": 3.22,
+              "sharpe": 0.443,
+              "sortino": 0.386,
+              "max_dd_r": 3.62,
+              "calmar": 0.43,
+              "es_095": 0.5202
+            },
+            "full_22_24": {
+              "total_r": 9.65,
+              "sharpe": 0.773,
+              "sortino": 0.695,
+              "max_dd_r": 3.62,
+              "calmar": 0.86,
+              "es_095": 0.5573
+            },
+            "dsr_13_trials": 0.7089
+          },
+          "DENOISED_HRP": {
+            "oos_23_24": {
+              "total_r": 3.56,
+              "sharpe": 0.486,
+              "sortino": 0.427,
+              "max_dd_r": 3.6,
+              "calmar": 0.477,
+              "es_095": 0.5263
+            },
+            "full_22_24": {
+              "total_r": 9.99,
+              "sharpe": 0.797,
+              "sortino": 0.721,
+              "max_dd_r": 3.6,
+              "calmar": 0.894,
+              "es_095": 0.5619
+            },
+            "dsr_13_trials": 0.7297
+          },
+          "CVAR_LP_CONFORMAL": {
+            "oos_23_24": {
+              "total_r": 3.09,
+              "sharpe": 0.421,
+              "sortino": 0.37,
+              "max_dd_r": 3.8,
+              "calmar": 0.392,
+              "es_095": 0.5283
+            },
+            "full_22_24": {
+              "total_r": 9.52,
+              "sharpe": 0.759,
+              "sortino": 0.686,
+              "max_dd_r": 3.8,
+              "calmar": 0.807,
+              "es_095": 0.5637
+            },
+            "dsr_13_trials": 0.6975
+          }
+        },
+        "cscv_pbo_23_24": 0.2667
+      },
+      "allocators_prague_swap": {
+        "latest_weights": {
+          "EW": {
+            "USDJPY": 0.5,
+            "GBPJPY": 0.5
+          },
+          "INV_VOL": {
+            "USDJPY": 0.5033,
+            "GBPJPY": 0.4967
+          },
+          "DENOISED_HRP": {
+            "USDJPY": 0.5065,
+            "GBPJPY": 0.4935
+          },
+          "CVAR_LP_CONFORMAL": {
+            "USDJPY": 0.4919,
+            "GBPJPY": 0.5081
+          }
+        },
+        "mp_denoise": {
+          "e_max": 1.1136,
+          "n_noisy_eigenvalues": 2,
+          "n_assets": 2
+        },
+        "cvar_lp_latest": {
+          "mode": "MIN_CVAR_FALLBACK",
+          "ew_cvar95": 0.18438,
+          "gamma": 0.17516,
+          "achieved_cvar95": 0.17761,
+          "turnover": 0.155
+        },
+        "allocators": {
+          "EW": {
+            "oos_23_24": {
+              "total_r": 2.08,
+              "sharpe": 0.288,
+              "sortino": 0.252,
+              "max_dd_r": 3.77,
+              "calmar": 0.265,
+              "es_095": 0.5178
+            },
+            "full_22_24": {
+              "total_r": 7.86,
+              "sharpe": 0.635,
+              "sortino": 0.572,
+              "max_dd_r": 3.77,
+              "calmar": 0.668,
+              "es_095": 0.554
+            },
+            "dsr_13_trials": 0.6354
+          },
+          "INV_VOL": {
+            "oos_23_24": {
+              "total_r": 2.35,
+              "sharpe": 0.324,
+              "sortino": 0.283,
+              "max_dd_r": 3.74,
+              "calmar": 0.302,
+              "es_095": 0.5232
+            },
+            "full_22_24": {
+              "total_r": 8.13,
+              "sharpe": 0.654,
+              "sortino": 0.591,
+              "max_dd_r": 3.74,
+              "calmar": 0.697,
+              "es_095": 0.5576
+            },
+            "dsr_13_trials": 0.6545
+          },
+          "DENOISED_HRP": {
+            "oos_23_24": {
+              "total_r": 2.62,
+              "sharpe": 0.358,
+              "sortino": 0.314,
+              "max_dd_r": 3.73,
+              "calmar": 0.337,
+              "es_095": 0.5287
+            },
+            "full_22_24": {
+              "total_r": 8.4,
+              "sharpe": 0.674,
+              "sortino": 0.609,
+              "max_dd_r": 3.73,
+              "calmar": 0.722,
+              "es_095": 0.5615
+            },
+            "dsr_13_trials": 0.6727
+          },
+          "CVAR_LP_CONFORMAL": {
+            "oos_23_24": {
+              "total_r": 2.28,
+              "sharpe": 0.312,
+              "sortino": 0.274,
+              "max_dd_r": 4.07,
+              "calmar": 0.269,
+              "es_095": 0.5303
+            },
+            "full_22_24": {
+              "total_r": 8.06,
+              "sharpe": 0.646,
+              "sortino": 0.585,
+              "max_dd_r": 4.07,
+              "calmar": 0.635,
+              "es_095": 0.5628
+            },
+            "dsr_13_trials": 0.6479
+          }
+        },
+        "cscv_pbo_23_24": 0.4
+      },
+      "digital_twin": [
+        {
+          "account": "FTMO_SWING_10K",
+          "clock": "PRAGUE_0000",
+          "leverage": "1:30",
+          "cppi": "CPPI_100",
+          "regime": "1x",
+          "allocator": "DENOISED_HRP",
+          "chrono": {
+            "status": "PHASE_1",
+            "breach": false,
+            "p1_days": null,
+            "p2_days": null,
+            "payouts_usd": 0.0,
+            "n_payouts": 0,
+            "end_balance": 10980.06,
+            "max_day_dd_pct": 0.99,
+            "max_stat_dd_pct": 0.94,
+            "min_lot_skips": 61,
+            "soft_hits": 0,
+            "hard_hits": 0
+          },
+          "rolling_weekly": {
+            "n_starts": 42,
+            "pass_pct": 0.0,
+            "breach_pct": 0.0,
+            "median_days": null
+          },
+          "mc_2000": {
+            "pass_pct": 2.4,
+            "ci95": [
+              1.81,
+              3.17
+            ],
+            "breach_pct": 0.0,
+            "median_days": 318,
+            "mean_90d_payout_usd": 0.01,
+            "net_ev_usd": -154.99
+          }
+        },
+        {
+          "account": "FTMO_SWING_10K",
+          "clock": "PRAGUE_0000",
+          "leverage": "1:30",
+          "cppi": "CPPI_100",
+          "regime": "2x",
+          "allocator": "DENOISED_HRP",
+          "chrono": {
+            "status": "PHASE_1",
+            "breach": false,
+            "p1_days": null,
+            "p2_days": null,
+            "payouts_usd": 0.0,
+            "n_payouts": 0,
+            "end_balance": 10896.07,
+            "max_day_dd_pct": 1.09,
+            "max_stat_dd_pct": 1.06,
+            "min_lot_skips": 0,
+            "soft_hits": 0,
+            "hard_hits": 0
+          },
+          "rolling_weekly": {
+            "n_starts": 42,
+            "pass_pct": 0.0,
+            "breach_pct": 0.0,
+            "median_days": null
+          },
+          "mc_2000": {
+            "pass_pct": 1.7,
+            "ci95": [
+              1.22,
+              2.37
+            ],
+            "breach_pct": 0.0,
+            "median_days": 319,
+            "mean_90d_payout_usd": 0.0,
+            "net_ev_usd": -155.0
+          }
+        },
+        {
+          "account": "FTMO_SWING_10K",
+          "clock": "PRAGUE_0000",
+          "leverage": "1:30",
+          "cppi": "CPPI_100",
+          "regime": "swap",
+          "allocator": "DENOISED_HRP",
+          "chrono": {
+            "status": "PHASE_1",
+            "breach": false,
+            "p1_days": null,
+            "p2_days": null,
+            "payouts_usd": 0.0,
+            "n_payouts": 0,
+            "end_balance": 10969.3,
+            "max_day_dd_pct": 1.0,
+            "max_stat_dd_pct": 0.98,
+            "min_lot_skips": 15,
+            "soft_hits": 0,
+            "hard_hits": 0
+          },
+          "rolling_weekly": {
+            "n_starts": 42,
+            "pass_pct": 0.0,
+            "breach_pct": 0.0,
+            "median_days": null
+          },
+          "mc_2000": {
+            "pass_pct": 2.0,
+            "ci95": [
+              1.47,
+              2.71
+            ],
+            "breach_pct": 0.0,
+            "median_days": 315,
+            "mean_90d_payout_usd": 0.0,
+            "net_ev_usd": -155.0
+          }
+        },
+        {
+          "account": "FTMO_SWING_10K",
+          "clock": "PRAGUE_0000",
+          "leverage": "1:30",
+          "cppi": "CPPI_075",
+          "regime": "1x",
+          "allocator": "DENOISED_HRP",
+          "chrono": {
+            "status": "PHASE_1",
+            "breach": false,
+            "p1_days": null,
+            "p2_days": null,
+            "payouts_usd": 0.0,
+            "n_payouts": 0,
+            "end_balance": 10661.32,
+            "max_day_dd_pct": 0.85,
+            "max_stat_dd_pct": 0.6,
+            "min_lot_skips": 0,
+            "soft_hits": 0,
+            "hard_hits": 0
+          },
+          "rolling_weekly": {
+            "n_starts": 42,
+            "pass_pct": 0.0,
+            "breach_pct": 0.0,
+            "median_days": null
+          },
+          "mc_2000": {
+            "pass_pct": 0.25,
+            "ci95": [
+              0.11,
+              0.58
+            ],
+            "breach_pct": 0.0,
+            "median_days": 335,
+            "mean_90d_payout_usd": 0.0,
+            "net_ev_usd": -155.0
+          }
+        },
+        {
+          "account": "FTMO_SWING_10K",
+          "clock": "PRAGUE_0000",
+          "leverage": "1:30",
+          "cppi": "CPPI_075",
+          "regime": "2x",
+          "allocator": "DENOISED_HRP",
+          "chrono": {
+            "status": "PHASE_1",
+            "breach": false,
+            "p1_days": null,
+            "p2_days": null,
+            "payouts_usd": 0.0,
+            "n_payouts": 0,
+            "end_balance": 10578.2,
+            "max_day_dd_pct": 0.87,
+            "max_stat_dd_pct": 0.69,
+            "min_lot_skips": 0,
+            "soft_hits": 0,
+            "hard_hits": 0
+          },
+          "rolling_weekly": {
+            "n_starts": 42,
+            "pass_pct": 0.0,
+            "breach_pct": 0.0,
+            "median_days": null
+          },
+          "mc_2000": {
+            "pass_pct": 0.1,
+            "ci95": [
+              0.03,
+              0.36
+            ],
+            "breach_pct": 0.0,
+            "median_days": 311,
+            "mean_90d_payout_usd": 0.0,
+            "net_ev_usd": -155.0
+          }
+        },
+        {
+          "account": "FTMO_SWING_10K",
+          "clock": "PRAGUE_0000",
+          "leverage": "1:30",
+          "cppi": "CPPI_075",
+          "regime": "swap",
+          "allocator": "DENOISED_HRP",
+          "chrono": {
+            "status": "PHASE_1",
+            "breach": false,
+            "p1_days": null,
+            "p2_days": null,
+            "payouts_usd": 0.0,
+            "n_payouts": 0,
+            "end_balance": 10564.68,
+            "max_day_dd_pct": 0.86,
+            "max_stat_dd_pct": 0.68,
+            "min_lot_skips": 0,
+            "soft_hits": 0,
+            "hard_hits": 0
+          },
+          "rolling_weekly": {
+            "n_starts": 42,
+            "pass_pct": 0.0,
+            "breach_pct": 0.0,
+            "median_days": null
+          },
+          "mc_2000": {
+            "pass_pct": 0.2,
+            "ci95": [
+              0.08,
+              0.51
+            ],
+            "breach_pct": 0.0,
+            "median_days": 333,
+            "mean_90d_payout_usd": 0.0,
+            "net_ev_usd": -155.0
+          }
+        },
+        {
+          "account": "PROP_SWAPFREE_10K",
+          "clock": "NY_1700",
+          "leverage": "1:100",
+          "cppi": "CPPI_100",
+          "regime": "1x",
+          "allocator": "DENOISED_HRP",
+          "chrono": {
+            "status": "PHASE_1",
+            "breach": false,
+            "p1_days": null,
+            "p2_days": null,
+            "payouts_usd": 0.0,
+            "n_payouts": 0,
+            "end_balance": 10775.74,
+            "max_day_dd_pct": 0.93,
+            "max_stat_dd_pct": 0.94,
+            "min_lot_skips": 120,
+            "soft_hits": 0,
+            "hard_hits": 0
+          },
+          "rolling_weekly": {
+            "n_starts": 42,
+            "pass_pct": 0.0,
+            "breach_pct": 0.0,
+            "median_days": null
+          },
+          "mc_2000": {
+            "pass_pct": 7.2,
+            "ci95": [
+              6.15,
+              8.42
+            ],
+            "breach_pct": 0.0,
+            "median_days": 284,
+            "mean_90d_payout_usd": 0.09,
+            "net_ev_usd": -58.91
+          }
+        },
+        {
+          "account": "PROP_SWAPFREE_10K",
+          "clock": "NY_1700",
+          "leverage": "1:100",
+          "cppi": "CPPI_100",
+          "regime": "swap",
+          "allocator": "DENOISED_HRP",
+          "chrono": {
+            "status": "PHASE_1",
+            "breach": false,
+            "p1_days": null,
+            "p2_days": null,
+            "payouts_usd": 0.0,
+            "n_payouts": 0,
+            "end_balance": 10779.9,
+            "max_day_dd_pct": 0.95,
+            "max_stat_dd_pct": 0.98,
+            "min_lot_skips": 80,
+            "soft_hits": 0,
+            "hard_hits": 0
+          },
+          "rolling_weekly": {
+            "n_starts": 42,
+            "pass_pct": 0.0,
+            "breach_pct": 0.0,
+            "median_days": null
+          },
+          "mc_2000": {
+            "pass_pct": 4.9,
+            "ci95": [
+              4.04,
+              5.94
+            ],
+            "breach_pct": 0.0,
+            "median_days": 298,
+            "mean_90d_payout_usd": 0.0,
+            "net_ev_usd": -59.0
+          }
+        },
+        {
+          "account": "PROP_SWAPFREE_10K",
+          "clock": "NY_1700",
+          "leverage": "1:100",
+          "cppi": "CPPI_075",
+          "regime": "1x",
+          "allocator": "DENOISED_HRP",
+          "chrono": {
+            "status": "PHASE_1",
+            "breach": false,
+            "p1_days": null,
+            "p2_days": null,
+            "payouts_usd": 0.0,
+            "n_payouts": 0,
+            "end_balance": 10757.57,
+            "max_day_dd_pct": 0.72,
+            "max_stat_dd_pct": 0.6,
+            "min_lot_skips": 14,
+            "soft_hits": 0,
+            "hard_hits": 0
+          },
+          "rolling_weekly": {
+            "n_starts": 42,
+            "pass_pct": 0.0,
+            "breach_pct": 0.0,
+            "median_days": null
+          },
+          "mc_2000": {
+            "pass_pct": 0.95,
+            "ci95": [
+              0.61,
+              1.48
+            ],
+            "breach_pct": 0.0,
+            "median_days": 333,
+            "mean_90d_payout_usd": 0.0,
+            "net_ev_usd": -59.0
+          }
+        },
+        {
+          "account": "PROP_SWAPFREE_10K",
+          "clock": "NY_1700",
+          "leverage": "1:100",
+          "cppi": "CPPI_075",
+          "regime": "swap",
+          "allocator": "DENOISED_HRP",
+          "chrono": {
+            "status": "PHASE_1",
+            "breach": false,
+            "p1_days": null,
+            "p2_days": null,
+            "payouts_usd": 0.0,
+            "n_payouts": 0,
+            "end_balance": 10564.68,
+            "max_day_dd_pct": 0.86,
+            "max_stat_dd_pct": 0.68,
+            "min_lot_skips": 0,
+            "soft_hits": 0,
+            "hard_hits": 0
+          },
+          "rolling_weekly": {
+            "n_starts": 42,
+            "pass_pct": 0.0,
+            "breach_pct": 0.0,
+            "median_days": null
+          },
+          "mc_2000": {
+            "pass_pct": 0.35,
+            "ci95": [
+              0.17,
+              0.72
+            ],
+            "breach_pct": 0.0,
+            "median_days": 317,
+            "mean_90d_payout_usd": 0.0,
+            "net_ev_usd": -59.0
+          }
+        },
+        {
+          "account": "PROP_SWAPFREE_5K",
+          "clock": "NY_1700",
+          "leverage": "1:100",
+          "cppi": "CPPI_100",
+          "regime": "1x",
+          "allocator": "DENOISED_HRP",
+          "chrono": {
+            "status": "PHASE_1",
+            "breach": false,
+            "p1_days": null,
+            "p2_days": null,
+            "payouts_usd": 0.0,
+            "n_payouts": 0,
+            "end_balance": 5380.63,
+            "max_day_dd_pct": 0.93,
+            "max_stat_dd_pct": 0.93,
+            "min_lot_skips": 103,
+            "soft_hits": 0,
+            "hard_hits": 0
+          },
+          "rolling_weekly": {
+            "n_starts": 42,
+            "pass_pct": 0.0,
+            "breach_pct": 0.0,
+            "median_days": null
+          },
+          "mc_2000": {
+            "pass_pct": 7.2,
+            "ci95": [
+              6.15,
+              8.42
+            ],
+            "breach_pct": 0.0,
+            "median_days": 284,
+            "mean_90d_payout_usd": 0.05,
+            "net_ev_usd": -31.95
+          }
+        },
+        {
+          "account": "PROP_SWAPFREE_5K",
+          "clock": "NY_1700",
+          "leverage": "1:100",
+          "cppi": "CPPI_100",
+          "regime": "swap",
+          "allocator": "DENOISED_HRP",
+          "chrono": {
+            "status": "PHASE_1",
+            "breach": false,
+            "p1_days": null,
+            "p2_days": null,
+            "payouts_usd": 0.0,
+            "n_payouts": 0,
+            "end_balance": 5380.0,
+            "max_day_dd_pct": 0.93,
+            "max_stat_dd_pct": 1.02,
+            "min_lot_skips": 99,
+            "soft_hits": 0,
+            "hard_hits": 0
+          },
+          "rolling_weekly": {
+            "n_starts": 42,
+            "pass_pct": 0.0,
+            "breach_pct": 0.0,
+            "median_days": null
+          },
+          "mc_2000": {
+            "pass_pct": 4.9,
+            "ci95": [
+              4.04,
+              5.94
+            ],
+            "breach_pct": 0.0,
+            "median_days": 298,
+            "mean_90d_payout_usd": 0.0,
+            "net_ev_usd": -32.0
+          }
+        },
+        {
+          "account": "PROP_SWAPFREE_5K",
+          "clock": "NY_1700",
+          "leverage": "1:100",
+          "cppi": "CPPI_075",
+          "regime": "1x",
+          "allocator": "DENOISED_HRP",
+          "chrono": {
+            "status": "PHASE_1",
+            "breach": false,
+            "p1_days": null,
+            "p2_days": null,
+            "payouts_usd": 0.0,
+            "n_payouts": 0,
+            "end_balance": 5263.93,
+            "max_day_dd_pct": 0.75,
+            "max_stat_dd_pct": 0.6,
+            "min_lot_skips": 28,
+            "soft_hits": 0,
+            "hard_hits": 0
+          },
+          "rolling_weekly": {
+            "n_starts": 42,
+            "pass_pct": 0.0,
+            "breach_pct": 0.0,
+            "median_days": null
+          },
+          "mc_2000": {
+            "pass_pct": 0.95,
+            "ci95": [
+              0.61,
+              1.48
+            ],
+            "breach_pct": 0.0,
+            "median_days": 333,
+            "mean_90d_payout_usd": 0.0,
+            "net_ev_usd": -32.0
+          }
+        },
+        {
+          "account": "PROP_SWAPFREE_5K",
+          "clock": "NY_1700",
+          "leverage": "1:100",
+          "cppi": "CPPI_075",
+          "regime": "swap",
+          "allocator": "DENOISED_HRP",
+          "chrono": {
+            "status": "PHASE_1",
+            "breach": false,
+            "p1_days": null,
+            "p2_days": null,
+            "payouts_usd": 0.0,
+            "n_payouts": 0,
+            "end_balance": 5223.64,
+            "max_day_dd_pct": 0.75,
+            "max_stat_dd_pct": 0.66,
+            "min_lot_skips": 28,
+            "soft_hits": 0,
+            "hard_hits": 0
+          },
+          "rolling_weekly": {
+            "n_starts": 42,
+            "pass_pct": 0.0,
+            "breach_pct": 0.0,
+            "median_days": null
+          },
+          "mc_2000": {
+            "pass_pct": 0.35,
+            "ci95": [
+              0.17,
+              0.72
+            ],
+            "breach_pct": 0.0,
+            "median_days": 317,
+            "mean_90d_payout_usd": 0.0,
+            "net_ev_usd": -32.0
+          }
+        }
+      ],
+      "ew_weights": {
+        "USDJPY": 0.5,
+        "GBPJPY": 0.5
+      },
+      "winning_weights": {
+        "USDJPY": 0.5128,
+        "GBPJPY": 0.4872
+      }
+    }
+  }
+}

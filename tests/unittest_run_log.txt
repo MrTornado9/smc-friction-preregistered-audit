@@ -1,0 +1,27 @@
+test_01_original_seal_intact_and_ast_clean (test_v18_paper_package.TestV18PaperPackage) ... ok
+test_02_parity_ram_and_exp_outputs (test_v18_paper_package.TestV18PaperPackage) ... ok
+test_03_all_9_figures_8_tables_and_appendix (test_v18_paper_package.TestV18PaperPackage) ... ok
+test_01_ast_zero_leakage_and_governance (test_v18_stage0_integrity.TestV18Stage0Integrity) ... ok
+test_02_altdata_publication_lag_and_unit_scaling (test_v18_stage0_integrity.TestV18Stage0Integrity) ... ok
+test_03_causal_truncation_invariance (test_v18_stage0_integrity.TestV18Stage0Integrity) ... ok
+test_04_dst_killzones_and_ftmo_prague_reset (test_v18_stage0_integrity.TestV18Stage0Integrity) ... ok
+test_05_virgin_tagging_eurusd_exclusion_and_reports (test_v18_stage0_integrity.TestV18Stage0Integrity) ... ok
+test_01_ast_stage2_zero_leakage_and_governance (test_v18_stage2_integrity.TestV18Stage2Integrity) ... ok
+test_02_causal_truncation_hmm_ffd_vpin_sadf (test_v18_stage2_integrity.TestV18Stage2Integrity) ... ok
+test_03_purged_kfold_cpcv_zero_overlap_and_embargo (test_v18_stage2_integrity.TestV18Stage2Integrity) ... ok
+test_04_fold_local_scaling_and_conformal_coverage (test_v18_stage2_integrity.TestV18Stage2Integrity) ... ok
+test_05_stage2_ledger_ram_virgin_separation_and_report (test_v18_stage2_integrity.TestV18Stage2Integrity) ... ok
+test_01_ast_stage3a_zero_leakage_and_zone3_lock (test_v18_stage3a_integrity.TestV18Stage3AIntegrity) ... ok
+test_02_cvar_lp_feasibility_and_cluster_caps (test_v18_stage3a_integrity.TestV18Stage3AIntegrity) ... ok
+test_03_dual_clock_mtm_telescoping (test_v18_stage3a_integrity.TestV18Stage3AIntegrity) ... ok
+test_04_sod_hwm_zero_lookahead_and_prague_reset (test_v18_stage3a_integrity.TestV18Stage3AIntegrity) ... ok
+test_05_stage3a_ledger_ram_draft_and_report (test_v18_stage3a_integrity.TestV18Stage3AIntegrity) ... ok
+test_01_sha256_seal_match_and_ast_zero_leakage (test_v18_stage3b_integrity.TestV18Stage3BIntegrity) ... ok
+test_02_rolling_refit_zero_future_leakage_and_no_raw_levels (test_v18_stage3b_integrity.TestV18Stage3BIntegrity) ... ok
+test_03_dual_clock_mtm_telescoping_and_volbar_parity (test_v18_stage3b_integrity.TestV18Stage3BIntegrity) ... ok
+test_04_stage3b_ram_ledger_gates_and_verdict_report (test_v18_stage3b_integrity.TestV18Stage3BIntegrity) ... ok
+
+----------------------------------------------------------------------
+Ran 22 tests in 30.563s
+
+OK

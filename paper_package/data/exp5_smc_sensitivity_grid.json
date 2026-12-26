@@ -1,0 +1,114 @@
+{
+  "provenance": "[POST-HOC SENSITIVITY] Strictly vault_dev (2020-2024, zero Zone 3 access) on VIRGIN 6 H4 MSS/FVG Kill-Zone RAW.",
+  "lr_grid": [
+    2,
+    3,
+    5
+  ],
+  "gap_grid": [
+    0.15,
+    0.25,
+    0.4
+  ],
+  "cells": [
+    {
+      "pivot_lr": 2,
+      "fvg_min_atr": 0.15,
+      "is_default": false,
+      "n": 800,
+      "wr_pct": 34.1,
+      "pf_1x": 1.01,
+      "total_r_1x": 5.31,
+      "pf_swap": 0.959,
+      "total_r_swap": -22.44
+    },
+    {
+      "pivot_lr": 2,
+      "fvg_min_atr": 0.25,
+      "is_default": false,
+      "n": 730,
+      "wr_pct": 34.9,
+      "pf_1x": 1.046,
+      "total_r_1x": 22.37,
+      "pf_swap": 0.991,
+      "total_r_swap": -4.39
+    },
+    {
+      "pivot_lr": 2,
+      "fvg_min_atr": 0.4,
+      "is_default": false,
+      "n": 618,
+      "wr_pct": 35.9,
+      "pf_1x": 1.09,
+      "total_r_1x": 36.1,
+      "pf_swap": 1.029,
+      "total_r_swap": 12.06
+    },
+    {
+      "pivot_lr": 3,
+      "fvg_min_atr": 0.15,
+      "is_default": false,
+      "n": 826,
+      "wr_pct": 34.0,
+      "pf_1x": 1.023,
+      "total_r_1x": 12.85,
+      "pf_swap": 0.974,
+      "total_r_swap": -14.7
+    },
+    {
+      "pivot_lr": 3,
+      "fvg_min_atr": 0.25,
+      "is_default": true,
+      "n": 761,
+      "wr_pct": 35.1,
+      "pf_1x": 1.072,
+      "total_r_1x": 36.22,
+      "pf_swap": 1.018,
+      "total_r_swap": 9.43
+    },
+    {
+      "pivot_lr": 3,
+      "fvg_min_atr": 0.4,
+      "is_default": false,
+      "n": 639,
+      "wr_pct": 36.0,
+      "pf_1x": 1.108,
+      "total_r_1x": 44.18,
+      "pf_swap": 1.048,
+      "total_r_swap": 20.22
+    },
+    {
+      "pivot_lr": 5,
+      "fvg_min_atr": 0.15,
+      "is_default": false,
+      "n": 809,
+      "wr_pct": 34.0,
+      "pf_1x": 1.024,
+      "total_r_1x": 12.87,
+      "pf_swap": 0.973,
+      "total_r_swap": -14.93
+    },
+    {
+      "pivot_lr": 5,
+      "fvg_min_atr": 0.25,
+      "is_default": false,
+      "n": 745,
+      "wr_pct": 35.0,
+      "pf_1x": 1.072,
+      "total_r_1x": 35.05,
+      "pf_swap": 1.016,
+      "total_r_swap": 8.02
+    },
+    {
+      "pivot_lr": 5,
+      "fvg_min_atr": 0.4,
+      "is_default": false,
+      "n": 620,
+      "wr_pct": 35.3,
+      "pf_1x": 1.074,
+      "total_r_1x": 29.8,
+      "pf_swap": 1.015,
+      "total_r_swap": 6.2
+    }
+  ]
+}

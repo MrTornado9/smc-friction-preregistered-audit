@@ -1,0 +1,55 @@
+{
+  "policy": "v18_strict_stationarity_governance",
+  "forbidden_tag": "META_FEATURE_FORBIDDEN_RAW_LEVEL",
+  "allowed_tag": "STATIONARY_ML_ALLOWED",
+  "datasets": {
+    "cboe_vol_daily": {
+      "vix1d": "META_FEATURE_FORBIDDEN_RAW_LEVEL",
+      "vix9d": "META_FEATURE_FORBIDDEN_RAW_LEVEL",
+      "vix": "META_FEATURE_FORBIDDEN_RAW_LEVEL",
+      "vix3m": "META_FEATURE_FORBIDDEN_RAW_LEVEL",
+      "vix6m": "META_FEATURE_FORBIDDEN_RAW_LEVEL",
+      "vvix": "META_FEATURE_FORBIDDEN_RAW_LEVEL",
+      "skew": "META_FEATURE_FORBIDDEN_RAW_LEVEL",
+      "vxn": "META_FEATURE_FORBIDDEN_RAW_LEVEL",
+      "gvz": "META_FEATURE_FORBIDDEN_RAW_LEVEL",
+      "vix9d_vix_ratio": "STATIONARY_ML_ALLOWED",
+      "vix_vix3m_ratio": "STATIONARY_ML_ALLOWED",
+      "vix3m_vix6m_ratio": "STATIONARY_ML_ALLOWED",
+      "vix1d_vix_ratio": "STATIONARY_ML_ALLOWED",
+      "vvix_z60": "STATIONARY_ML_ALLOWED",
+      "skew_z60": "STATIONARY_ML_ALLOWED",
+      "vxn_vix_spread_z60": "STATIONARY_ML_ALLOWED",
+      "gvz_z60": "STATIONARY_ML_ALLOWED",
+      "gvz_chg_5d": "STATIONARY_ML_ALLOWED"
+    },
+    "fed_liquidity_daily": {
+      "walcl_bn": "META_FEATURE_FORBIDDEN_RAW_LEVEL",
+      "wtregen_bn": "META_FEATURE_FORBIDDEN_RAW_LEVEL",
+      "rrp_bn": "META_FEATURE_FORBIDDEN_RAW_LEVEL",
+      "wresbal_bn": "META_FEATURE_FORBIDDEN_RAW_LEVEL",
+      "fed_net_liquidity_bn": "META_FEATURE_FORBIDDEN_RAW_LEVEL",
+      "fed_net_liq_chg_4w_pct": "STATIONARY_ML_ALLOWED",
+      "fed_net_liq_chg_13w_pct": "STATIONARY_ML_ALLOWED",
+      "fed_net_liq_z52w": "STATIONARY_ML_ALLOWED",
+      "wresbal_chg_4w_pct": "STATIONARY_ML_ALLOWED",
+      "rrp_chg_20d_bn": "STATIONARY_ML_ALLOWED"
+    },
+    "nyfed_funding_daily": {
+      "sofr": "META_FEATURE_FORBIDDEN_RAW_LEVEL",
+      "effr": "META_FEATURE_FORBIDDEN_RAW_LEVEL",
+      "srf_accepted_bn": "META_FEATURE_FORBIDDEN_RAW_LEVEL",
+      "sofr_effr_spread_bp": "STATIONARY_ML_ALLOWED",
+      "sofr_effr_spread_z60": "STATIONARY_ML_ALLOWED",
+      "sofr_chg_5d_bp": "STATIONARY_ML_ALLOWED"
+    },
+    "fred_credit_daily": {
+      "baa10y": "META_FEATURE_FORBIDDEN_RAW_LEVEL",
+      "aaa10y": "META_FEATURE_FORBIDDEN_RAW_LEVEL",
+      "credit_spread_baa_aaa": "META_FEATURE_FORBIDDEN_RAW_LEVEL",
+      "baa10y_chg_20d": "STATIONARY_ML_ALLOWED",
+      "baa10y_z120": "STATIONARY_ML_ALLOWED",
+      "credit_spread_z120": "STATIONARY_ML_ALLOWED"
+    }
+  }
+}

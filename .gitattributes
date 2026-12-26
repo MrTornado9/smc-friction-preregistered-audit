@@ -1,0 +1,5 @@
+*.json -text
+*.sha256 -text
+*.parquet binary
+*.pdf binary
+*.png binary

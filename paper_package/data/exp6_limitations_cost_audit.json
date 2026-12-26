@@ -1,0 +1,219 @@
+{
+  "provenance": "[AUDIT SUMMARY] Transparent cost, spread-coverage, and parameter provenance disclosure.",
+  "assets": [
+    {
+      "asset": "UK100",
+      "virgin_status": "STRICTLY_VIRGIN",
+      "selected_tf": "H4",
+      "c2a_h1_pct": 9.8,
+      "c2a_h4_pct": 4.91,
+      "cost_flag": "OK_H4_LE_6PCT",
+      "spread_audit_tf": "H4",
+      "z3_bars": 3012,
+      "n_roll_bars_z3": 0,
+      "pct_nonzero_z3": 80.78,
+      "med_norm_usd": 2.331,
+      "p90_norm_usd": 4.712,
+      "med_roll_usd": null,
+      "p90_roll_usd": null,
+      "floor_sp_usd": 2.133,
+      "comm_rt_usd": 0.0
+    },
+    {
+      "asset": "EU50",
+      "virgin_status": "STRICTLY_VIRGIN",
+      "selected_tf": "H4",
+      "c2a_h1_pct": 13.36,
+      "c2a_h4_pct": 6.6,
+      "cost_flag": "HIGH_COST_GT_6PCT",
+      "spread_audit_tf": "H4",
+      "z3_bars": 3021,
+      "n_roll_bars_z3": 0,
+      "pct_nonzero_z3": 69.05,
+      "med_norm_usd": 0.683,
+      "p90_norm_usd": 3.844,
+      "med_roll_usd": null,
+      "p90_roll_usd": null,
+      "floor_sp_usd": 1.6,
+      "comm_rt_usd": 0.0
+    },
+    {
+      "asset": "AUDNZD",
+      "virgin_status": "STRICTLY_VIRGIN",
+      "selected_tf": "H4",
+      "c2a_h1_pct": 16.47,
+      "c2a_h4_pct": 8.35,
+      "cost_flag": "HIGH_COST_GT_6PCT",
+      "spread_audit_tf": "H4",
+      "z3_bars": 3164,
+      "n_roll_bars_z3": 0,
+      "pct_nonzero_z3": 78.35,
+      "med_norm_usd": 1.071,
+      "p90_norm_usd": 4.551,
+      "med_roll_usd": null,
+      "p90_roll_usd": null,
+      "floor_sp_usd": 2.14,
+      "comm_rt_usd": 7.0
+    },
+    {
+      "asset": "EURCHF",
+      "virgin_status": "STRICTLY_VIRGIN",
+      "selected_tf": "H4",
+      "c2a_h1_pct": 16.71,
+      "c2a_h4_pct": 8.44,
+      "cost_flag": "HIGH_COST_GT_6PCT",
+      "spread_audit_tf": "H4",
+      "z3_bars": 3164,
+      "n_roll_bars_z3": 0,
+      "pct_nonzero_z3": 100.0,
+      "med_norm_usd": 9.202,
+      "p90_norm_usd": 9.202,
+      "med_roll_usd": null,
+      "p90_roll_usd": null,
+      "floor_sp_usd": 10.35,
+      "comm_rt_usd": 7.0
+    },
+    {
+      "asset": "NZDCAD",
+      "virgin_status": "STRICTLY_VIRGIN",
+      "selected_tf": "H4",
+      "c2a_h1_pct": 12.41,
+      "c2a_h4_pct": 6.05,
+      "cost_flag": "HIGH_COST_GT_6PCT",
+      "spread_audit_tf": "H4",
+      "z3_bars": 3164,
+      "n_roll_bars_z3": 0,
+      "pct_nonzero_z3": 80.34,
+      "med_norm_usd": 1.386,
+      "p90_norm_usd": 6.932,
+      "med_roll_usd": null,
+      "p90_roll_usd": null,
+      "floor_sp_usd": 2.77,
+      "comm_rt_usd": 7.0
+    },
+    {
+      "asset": "CADCHF",
+      "virgin_status": "STRICTLY_VIRGIN",
+      "selected_tf": "H4",
+      "c2a_h1_pct": 8.78,
+      "c2a_h4_pct": 4.29,
+      "cost_flag": "OK_H4_LE_6PCT",
+      "spread_audit_tf": "H4",
+      "z3_bars": 3164,
+      "n_roll_bars_z3": 0,
+      "pct_nonzero_z3": 36.44,
+      "med_norm_usd": 2.301,
+      "p90_norm_usd": 11.503,
+      "med_roll_usd": null,
+      "p90_roll_usd": null,
+      "floor_sp_usd": 1.15,
+      "comm_rt_usd": 7.0
+    },
+    {
+      "asset": "USDJPY",
+      "virgin_status": "EXPOSED_BENCHMARK",
+      "selected_tf": "H4",
+      "c2a_h1_pct": 7.99,
+      "c2a_h4_pct": 3.81,
+      "cost_flag": "OK_H4_LE_6PCT",
+      "spread_audit_tf": "M30 (VB)",
+      "z3_bars": 24469,
+      "n_roll_bars_z3": 508,
+      "pct_nonzero_z3": 12.3,
+      "med_norm_usd": 1.236,
+      "p90_norm_usd": 17.305,
+      "med_roll_usd": 22.867,
+      "p90_roll_usd": 61.989,
+      "floor_sp_usd": 1.0,
+      "comm_rt_usd": 7.0
+    },
+    {
+      "asset": "GBPJPY",
+      "virgin_status": "EXPOSED_BENCHMARK",
+      "selected_tf": "H4",
+      "c2a_h1_pct": 6.42,
+      "c2a_h4_pct": 3.17,
+      "cost_flag": "OK_H4_LE_6PCT",
+      "spread_audit_tf": "M30 (VB)",
+      "z3_bars": 24465,
+      "n_roll_bars_z3": 505,
+      "pct_nonzero_z3": 100.0,
+      "med_norm_usd": 2.472,
+      "p90_norm_usd": 3.708,
+      "med_roll_usd": 63.04,
+      "p90_roll_usd": 88.997,
+      "floor_sp_usd": 3.09,
+      "comm_rt_usd": 7.0
+    },
+    {
+      "asset": "XAUUSD",
+      "virgin_status": "EXPOSED_BENCHMARK",
+      "selected_tf": "H1",
+      "c2a_h1_pct": 2.86,
+      "c2a_h4_pct": 1.45,
+      "cost_flag": "OK_LE_6PCT",
+      "spread_audit_tf": "H1",
+      "z3_bars": 11640,
+      "n_roll_bars_z3": 0,
+      "pct_nonzero_z3": 100.0,
+      "med_norm_usd": 3.7,
+      "p90_norm_usd": 10.0,
+      "med_roll_usd": null,
+      "p90_roll_usd": null,
+      "floor_sp_usd": 6.3,
+      "comm_rt_usd": 7.0
+    }
+  ],
+  "parameters": [
+    {
+      "param": "Liquidity Sweep rule",
+      "value": "H_t>S^hi & C_t<S^hi (sym. bull)",
+      "badge": "VERIFIED_FROM_PAPER"
+    },
+    {
+      "param": "BOS/CHoCH confirmation lag",
+      "value": "1 bar (I_{BOS,t+1} <- I_{BOS,t})",
+      "badge": "VERIFIED_FROM_PAPER"
+    },
+    {
+      "param": "FVG 3-bar rule & decay eq.",
+      "value": "exp(-la*a_t)*exp(-ld*d_t)",
+      "badge": "VERIFIED_FROM_PAPER"
+    },
+    {
+      "param": "OTE retracement zone",
+      "value": "[0.62, 0.79] of dealing range",
+      "badge": "VERIFIED_FROM_PAPER"
+    },
+    {
+      "param": "CVaR confidence & turnover",
+      "value": "alpha=0.95, T_max=0.75",
+      "badge": "VERIFIED_FROM_PAPER"
+    },
+    {
+      "param": "Swing pivot window (L, R)",
+      "value": "L=3, R=3 (swept in Exp 5)",
+      "badge": "CONFIGURABLE_DEFAULT"
+    },
+    {
+      "param": "FVG minimum gap size",
+      "value": "0.25 * ATR_14 (swept in Exp 5)",
+      "badge": "CONFIGURABLE_DEFAULT"
+    },
+    {
+      "param": "OB displacement tau / lookback",
+      "value": "tau=1.0, lookback=6 bars",
+      "badge": "CONFIGURABLE_DEFAULT"
+    },
+    {
+      "param": "Freshness decay (la, ld, eta)",
+      "value": "1/24 per hr, 0.50 per ATR",
+      "badge": "CONFIGURABLE_DEFAULT"
+    },
+    {
+      "param": "EURUSD volbar inclusion",
+      "value": "Excluded (v14 tick_volume=0)",
+      "badge": "DATA_LIMITATION"
+    }
+  ]
+}

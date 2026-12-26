@@ -1,0 +1,115 @@
+{
+  "status": "DRAFT_UNSEALED_AWAITING_USER_APPROVAL",
+  "created_utc": "2026-12-25T17:36:52.077460+00:00",
+  "zone3_window": [
+    "2025-01-01",
+    "2026-12-31"
+  ],
+  "rolling_6m_causal_refit_schedule": [
+    {
+      "block": "2025-H1",
+      "test_start": "2025-01-01",
+      "test_end": "2025-06-30",
+      "embargo_bdays": 5
+    },
+    {
+      "block": "2025-H2",
+      "test_start": "2025-07-01",
+      "test_end": "2025-12-31",
+      "embargo_bdays": 5
+    },
+    {
+      "block": "2026-H1",
+      "test_start": "2026-01-01",
+      "test_end": "2026-06-30",
+      "embargo_bdays": 5
+    },
+    {
+      "block": "2026-H2",
+      "test_start": "2026-07-01",
+      "test_end": "2026-12-31",
+      "embargo_bdays": 5
+    }
+  ],
+  "pre_unseal_override_log": "Explicit user-authorized override prior to touching Zone 3: TRACK_V_MSS_FVG_KZ_POOLED M1_BAGGED_RF+Isotonic+Conformal_0.5x had CPCV PBO=0.267 (4/15 splits) vs strict 0.250 threshold (1 split), while delivering 6/6 profitable virgin assets, PF=1.561, Sh=+1.370, BSS=+0.0145.",
+  "primary_strictly_virgin": {
+    "portfolio_id": "P_VIRGIN6_M1_CONF",
+    "assets": [
+      "UK100",
+      "EU50",
+      "AUDNZD",
+      "EURCHF",
+      "NZDCAD",
+      "CADCHF"
+    ],
+    "bar_clock": "H4",
+    "strategy": "SMC_MSS_FVG_RETEST",
+    "use_killzone": true,
+    "model": "M1_BAGGED_RF",
+    "calibrator": "ISOTONIC",
+    "conformal_uncertain_mult": 0.5,
+    "locked_top8_features": [
+      "cftc_net_oi_z52",
+      "sweep_depth_atr",
+      "vix9d_vix_ratio",
+      "dtwex_lret_10d",
+      "in_ote_62_79",
+      "bis_rate_chg_60d",
+      "hmm_p_trend",
+      "spread_ratio"
+    ],
+    "allocator": "EW",
+    "frozen_weights_reference": {
+      "UK100": 0.1667,
+      "EU50": 0.1667,
+      "AUDNZD": 0.1667,
+      "EURCHF": 0.1667,
+      "NZDCAD": 0.1667,
+      "CADCHF": 0.1667
+    },
+    "cluster_caps": {
+      "EU_Indices": 0.35,
+      "CHF": 0.35,
+      "CAD": 0.35,
+      "NZD": 0.35,
+      "AUD": 0.35,
+      "EUR_FX": 0.35,
+      "single_max": 0.25,
+      "single_min": 0.05
+    },
+    "cppi_primary": "CPPI_100",
+    "cppi_secondary": "CPPI_075"
+  },
+  "secondary_exposed_benchmark": {
+    "portfolio_id": "P_BENCH_JPY_M2_CONF",
+    "assets": [
+      "USDJPY",
+      "GBPJPY"
+    ],
+    "bar_clock": "VOLBARS",
+    "strategy": "SMC_SWEEP_DISPLACEMENT",
+    "use_killzone": true,
+    "model": "M2_BAGGED_ELASTICNET",
+    "calibrator": "PLATT",
+    "conformal_uncertain_mult": 0.5,
+    "locked_top8_features": [
+      "sweep_depth_atr",
+      "fed_net_liq_chg_13w_pct",
+      "spread_ratio",
+      "cs_spread",
+      "hmm_p_trend",
+      "killzone_id",
+      "displacement_ratio",
+      "ob_freshness_score"
+    ],
+    "allocator": "DENOISED_HRP",
+    "note": "EXPOSED_BENCHMARK ONLY \u2014 excluded from primary STRICTLY_VIRGIN GO/NO_GO decision."
+  },
+  "go_no_go_gates_primary_virgin_only": {
+    "min_pf_1x_and_recorded_spread": 1.15,
+    "min_pf_full_swap": 1.05,
+    "min_sharpe_1x": 0.7,
+    "max_breach_pct_ftmo_prague": 0.0,
+    "max_breach_pct_ny_1700": 0.0
+  }
+}

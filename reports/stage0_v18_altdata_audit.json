@@ -1,0 +1,318 @@
+{
+  "generated_utc": "2026-12-25T15:49:13.180366+00:00",
+  "zone3_lock_utc": "2025-01-01 00:00:00",
+  "peak_ram_mb": 98.3,
+  "feeds": {
+    "cboe_vol_daily": {
+      "status": "OK",
+      "source": {
+        "VIX1D": "CBOE CDN CSV (https://cdn.cboe.com/api/global/us_indices/daily_prices/VIX1D_History.csv)",
+        "VIX9D": "CBOE CDN CSV (https://cdn.cboe.com/api/global/us_indices/daily_prices/VIX9D_History.csv)",
+        "VIX": "CBOE CDN CSV (https://cdn.cboe.com/api/global/us_indices/daily_prices/VIX_History.csv)",
+        "VIX3M": "CBOE CDN CSV (https://cdn.cboe.com/api/global/us_indices/daily_prices/VIX3M_History.csv)",
+        "VIX6M": "CBOE CDN CSV (https://cdn.cboe.com/api/global/us_indices/daily_prices/VIX6M_History.csv)",
+        "VVIX": "CBOE CDN CSV (https://cdn.cboe.com/api/global/us_indices/daily_prices/VVIX_History.csv)",
+        "SKEW": "CBOE CDN CSV (https://cdn.cboe.com/api/global/us_indices/daily_prices/SKEW_History.csv)",
+        "VXN": "CBOE CDN CSV (https://cdn.cboe.com/api/global/us_indices/daily_prices/VXN_History.csv)",
+        "GVZ": "CBOE CDN CSV (https://cdn.cboe.com/api/global/us_indices/daily_prices/GVZ_History.csv)"
+      },
+      "publication_lag_rule": "+1 BDay (available_date = obs_date + 1 BDay)",
+      "dev_rows": 2607,
+      "dev_obs_start": "2015-01-02",
+      "dev_obs_end": "2024-12-30",
+      "dev_avail_end": "2024-12-31",
+      "zone3_locked_rows": 518,
+      "lag_violations": 0,
+      "coverage": {
+        "vix1d": {
+          "dev_non_null": 687,
+          "dev_missing_pct": 73.65,
+          "first_valid_obs": "2022-05-13"
+        },
+        "vix9d": {
+          "dev_non_null": 2607,
+          "dev_missing_pct": 0.0,
+          "first_valid_obs": "2015-01-02"
+        },
+        "vix": {
+          "dev_non_null": 2607,
+          "dev_missing_pct": 0.0,
+          "first_valid_obs": "2015-01-02"
+        },
+        "vix3m": {
+          "dev_non_null": 2607,
+          "dev_missing_pct": 0.0,
+          "first_valid_obs": "2015-01-02"
+        },
+        "vix6m": {
+          "dev_non_null": 2607,
+          "dev_missing_pct": 0.0,
+          "first_valid_obs": "2015-01-02"
+        },
+        "vvix": {
+          "dev_non_null": 2607,
+          "dev_missing_pct": 0.0,
+          "first_valid_obs": "2015-01-02"
+        },
+        "skew": {
+          "dev_non_null": 2607,
+          "dev_missing_pct": 0.0,
+          "first_valid_obs": "2015-01-02"
+        },
+        "vxn": {
+          "dev_non_null": 2607,
+          "dev_missing_pct": 0.0,
+          "first_valid_obs": "2015-01-02"
+        },
+        "gvz": {
+          "dev_non_null": 2607,
+          "dev_missing_pct": 0.0,
+          "first_valid_obs": "2015-01-02"
+        },
+        "vix9d_vix_ratio": {
+          "dev_non_null": 2607,
+          "dev_missing_pct": 0.0,
+          "first_valid_obs": "2015-01-02"
+        },
+        "vix_vix3m_ratio": {
+          "dev_non_null": 2607,
+          "dev_missing_pct": 0.0,
+          "first_valid_obs": "2015-01-02"
+        },
+        "vix3m_vix6m_ratio": {
+          "dev_non_null": 2607,
+          "dev_missing_pct": 0.0,
+          "first_valid_obs": "2015-01-02"
+        },
+        "vix1d_vix_ratio": {
+          "dev_non_null": 687,
+          "dev_missing_pct": 73.65,
+          "first_valid_obs": "2022-05-13"
+        },
+        "vvix_z60": {
+          "dev_non_null": 2578,
+          "dev_missing_pct": 1.11,
+          "first_valid_obs": "2015-02-12"
+        },
+        "skew_z60": {
+          "dev_non_null": 2578,
+          "dev_missing_pct": 1.11,
+          "first_valid_obs": "2015-02-12"
+        },
+        "vxn_vix_spread_z60": {
+          "dev_non_null": 2578,
+          "dev_missing_pct": 1.11,
+          "first_valid_obs": "2015-02-12"
+        },
+        "gvz_z60": {
+          "dev_non_null": 2578,
+          "dev_missing_pct": 1.11,
+          "first_valid_obs": "2015-02-12"
+        },
+        "gvz_chg_5d": {
+          "dev_non_null": 2602,
+          "dev_missing_pct": 0.19,
+          "first_valid_obs": "2015-01-09"
+        }
+      }
+    },
+    "fed_liquidity_daily": {
+      "status": "OK",
+      "source": "FRED CSV Direct (WALCL/WTREGEN/WRESBAL in Mil -> /1000 Bn; RRPONTSYD already Bn)",
+      "publication_lag_rule": "Weekly H.4.1 (WALCL/WTREGEN/WRESBAL): +2 BDays (Wed->Fri); Daily RRPONTSYD: +1 BDay",
+      "dev_rows": 2603,
+      "dev_obs_start": "2015-01-08",
+      "dev_obs_end": "2024-12-30",
+      "dev_avail_end": "2024-12-31",
+      "zone3_locked_rows": 518,
+      "lag_violations": 0,
+      "coverage": {
+        "walcl_bn": {
+          "dev_non_null": 2603,
+          "dev_missing_pct": 0.0,
+          "first_valid_obs": "2015-01-08"
+        },
+        "wtregen_bn": {
+          "dev_non_null": 2603,
+          "dev_missing_pct": 0.0,
+          "first_valid_obs": "2015-01-08"
+        },
+        "rrp_bn": {
+          "dev_non_null": 2603,
+          "dev_missing_pct": 0.0,
+          "first_valid_obs": "2015-01-08"
+        },
+        "wresbal_bn": {
+          "dev_non_null": 2603,
+          "dev_missing_pct": 0.0,
+          "first_valid_obs": "2015-01-08"
+        },
+        "fed_net_liquidity_bn": {
+          "dev_non_null": 2603,
+          "dev_missing_pct": 0.0,
+          "first_valid_obs": "2015-01-08"
+        },
+        "fed_net_liq_chg_4w_pct": {
+          "dev_non_null": 2583,
+          "dev_missing_pct": 0.77,
+          "first_valid_obs": "2015-02-05"
+        },
+        "fed_net_liq_chg_13w_pct": {
+          "dev_non_null": 2538,
+          "dev_missing_pct": 2.5,
+          "first_valid_obs": "2015-04-09"
+        },
+        "fed_net_liq_z52w": {
+          "dev_non_null": 2478,
+          "dev_missing_pct": 4.8,
+          "first_valid_obs": "2015-07-02"
+        },
+        "wresbal_chg_4w_pct": {
+          "dev_non_null": 2583,
+          "dev_missing_pct": 0.77,
+          "first_valid_obs": "2015-02-05"
+        },
+        "rrp_chg_20d_bn": {
+          "dev_non_null": 2583,
+          "dev_missing_pct": 0.77,
+          "first_valid_obs": "2015-02-05"
+        }
+      },
+      "unit_check_dev_range_bn": [
+        3488.23,
+        7127.76
+      ],
+      "unit_check_post_qe_range_bn": [
+        4656.2,
+        7127.76
+      ]
+    },
+    "nyfed_funding_daily": {
+      "status": "OK",
+      "source": {
+        "SOFR": "NY Fed Markets JSON API",
+        "EFFR": "NY Fed Markets JSON API",
+        "SRF": "NY Fed SRF unavailable (HTTP fetch failed after 3 attempts for https://markets.newyo); degraded gracefully"
+      },
+      "publication_lag_rule": "+1 BDay (available_date = obs_date + 1 BDay)",
+      "dev_rows": 2607,
+      "dev_obs_start": "2015-01-02",
+      "dev_obs_end": "2024-12-30",
+      "dev_avail_end": "2024-12-31",
+      "zone3_locked_rows": 517,
+      "lag_violations": 0,
+      "coverage": {
+        "sofr": {
+          "dev_non_null": 1761,
+          "dev_missing_pct": 32.45,
+          "first_valid_obs": "2018-04-02"
+        },
+        "effr": {
+          "dev_non_null": 2607,
+          "dev_missing_pct": 0.0,
+          "first_valid_obs": "2015-01-02"
+        },
+        "srf_accepted_bn": {
+          "dev_non_null": 0,
+          "dev_missing_pct": 100.0,
+          "first_valid_obs": null
+        },
+        "sofr_effr_spread_bp": {
+          "dev_non_null": 1761,
+          "dev_missing_pct": 32.45,
+          "first_valid_obs": "2018-04-02"
+        },
+        "sofr_effr_spread_z60": {
+          "dev_non_null": 1732,
+          "dev_missing_pct": 33.56,
+          "first_valid_obs": "2018-05-11"
+        },
+        "sofr_chg_5d_bp": {
+          "dev_non_null": 1756,
+          "dev_missing_pct": 32.64,
+          "first_valid_obs": "2018-04-09"
+        }
+      }
+    },
+    "fred_credit_daily": {
+      "status": "OK",
+      "source": "FRED CSV Direct (BAA10Y, AAA10Y)",
+      "publication_lag_rule": "+1 BDay (available_date = obs_date + 1 BDay)",
+      "dev_rows": 2607,
+      "dev_obs_start": "2015-01-02",
+      "dev_obs_end": "2024-12-30",
+      "dev_avail_end": "2024-12-31",
+      "zone3_locked_rows": 517,
+      "lag_violations": 0,
+      "coverage": {
+        "baa10y": {
+          "dev_non_null": 2607,
+          "dev_missing_pct": 0.0,
+          "first_valid_obs": "2015-01-02"
+        },
+        "aaa10y": {
+          "dev_non_null": 2607,
+          "dev_missing_pct": 0.0,
+          "first_valid_obs": "2015-01-02"
+        },
+        "credit_spread_baa_aaa": {
+          "dev_non_null": 2607,
+          "dev_missing_pct": 0.0,
+          "first_valid_obs": "2015-01-02"
+        },
+        "baa10y_chg_20d": {
+          "dev_non_null": 2587,
+          "dev_missing_pct": 0.77,
+          "first_valid_obs": "2015-01-30"
+        },
+        "baa10y_z120": {
+          "dev_non_null": 2548,
+          "dev_missing_pct": 2.26,
+          "first_valid_obs": "2015-03-26"
+        },
+        "credit_spread_z120": {
+          "dev_non_null": 2548,
+          "dev_missing_pct": 2.26,
+          "first_valid_obs": "2015-03-26"
+        }
+      }
+    }
+  },
+  "copied_v15_macro_dev": {
+    "status": "OK",
+    "source": "C:\\Users\\hp\\Desktop\\Aurion_v15_MultiAssetLab\\vault_dev\\macro",
+    "files": {
+      "bis_cbpol_daily.parquet": {
+        "rows": 3391,
+        "obs_start": "2012-01-02",
+        "obs_end": "2024-12-30"
+      },
+      "bis_reer_monthly.parquet": {
+        "rows": 155,
+        "obs_start": "2012-01-31",
+        "obs_end": "2024-11-30"
+      },
+      "cftc_gold.parquet": {
+        "rows": 678,
+        "obs_start": "2012-01-03",
+        "obs_end": "2024-12-24"
+      },
+      "cftc_tff_fx.parquet": {
+        "rows": 3843,
+        "obs_start": "2012-01-03",
+        "obs_end": "2024-12-24"
+      },
+      "fred_daily.parquet": {
+        "rows": 3391,
+        "obs_start": "2012-01-02",
+        "obs_end": "2024-12-30"
+      }
+    }
+  },
+  "optional_stage4_nlp": {
+    "torch_installed": true,
+    "transformers_installed": true,
+    "weights_downloaded": false,
+    "note": "No FinBERT/LLM weights downloaded in Stage 0 to keep laptop RAM < 1 GB."
+  }
+}

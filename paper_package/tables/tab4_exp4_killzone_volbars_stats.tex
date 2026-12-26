@@ -1,0 +1,15 @@
+\begin{table*}[t]
+\centering
+\caption{[POST-HOC STAT AUDIT] Paired Moving Block-Bootstrap (B=5,000, block=5), Holm--Bonferroni (1979) FWER-Adjusted $p_{\text{Holm}}$ Across the Four-Test Family, and Memmel (2003) Tests on the 2020--2024 Development Sample. All NY-rollover trading sessions (including Saturday/Sunday rollover exits) are preserved via union indexing so cumulative R totals match Stage~0 exactly. EURUSD excluded from Tick-Volume Bars (zero recorded tick volume).}
+\label{tab:exp4_stats}
+\begin{tabular}{lrrrrrrr}
+\toprule
+Test & Treat. & Ctrl. & $\Delta$R & 95\% CI ($\Delta$R) & $p$ ($\Delta$R) & $p_{\text{Holm}}$ & $p$ (Memmel) \\
+\midrule
+KZ vs 24h: MSS/FVG (Holdout-6) & +36.22R & -69.25R & +105.46R & [+19.6, +195.1] & 0.0156 & 0.0624 & 0.0218 \\
+KZ vs 24h: Sweep (Holdout-6) & -139.91R & -279.42R & +139.52R & [+16.4, +257.3] & 0.0284 & 0.0852 & 0.0780 \\
+VB vs TB: 10 Assets (KZ) & -197.17R & -371.07R & +173.90R & [-41.3, +402.6] & 0.1056 & 0.1056 & 0.2026 \\
+VB vs TB: 10 Assets (24h) & -188.45R & -453.49R & +265.04R & [+14.7, +511.5] & 0.0396 & 0.0852 & 0.0676 \\
+\bottomrule
+\end{tabular}
+\end{table*}

@@ -1,0 +1,327 @@
+{
+  "provenance": "[POST-HOC REPLICATION] Ceteris Paribus matched-N replication of the fixed h=6h binary target and probability-forecasting layer from Oukhouya et al. (Informatica, May 2026) on XAUUSD H1 under direct calibrated EV sizing (demonstrating coin-flip forecast skill: Brier ~ 0.250, BSS ~ 0.000). Both PAPER_PROXY and EXNESS_REAL filter identically to (in_static_utc == 1 & in_rollover == 0); EXNESS_REAL_23H (in_rollover == 0 only) is stored separately for audit completeness.",
+  "n_total_raw_events": 4676,
+  "results": {
+    "PAPER_PROXY": {
+      "paper_dev_23_01_25_05": {
+        "CW_XGB_ISO": {
+          "n": 1023,
+          "n_active": 474,
+          "ret_pct": 0.12,
+          "sharpe": 0.074,
+          "max_dd_pct": 0.76,
+          "brier": 0.25,
+          "bss": 0.0007,
+          "ece_pct": 1.6,
+          "es_095_pct": 0.106
+        },
+        "UNW_XGB_PLATT": {
+          "n": 1023,
+          "n_active": 386,
+          "ret_pct": -0.15,
+          "sharpe": -0.158,
+          "max_dd_pct": 0.4,
+          "brier": 0.2505,
+          "bss": -0.0012,
+          "ece_pct": 2.03,
+          "es_095_pct": 0.068
+        },
+        "BAGGED_RF_CAL": {
+          "n": 1023,
+          "n_active": 606,
+          "ret_pct": -0.67,
+          "sharpe": -0.591,
+          "max_dd_pct": 0.89,
+          "brier": 0.25,
+          "bss": 0.0008,
+          "ece_pct": 1.79,
+          "es_095_pct": 0.079
+        }
+      },
+      "paper_ho_25_06_25_12": {
+        "CW_XGB_ISO": {
+          "n": 238,
+          "n_active": 161,
+          "ret_pct": -0.02,
+          "sharpe": -0.106,
+          "max_dd_pct": 0.21,
+          "brier": 0.2487,
+          "bss": 0.0029,
+          "ece_pct": 3.11,
+          "es_095_pct": 0.057
+        },
+        "UNW_XGB_PLATT": {
+          "n": 238,
+          "n_active": 6,
+          "ret_pct": -0.0,
+          "sharpe": -0.446,
+          "max_dd_pct": 0.01,
+          "brier": 0.2497,
+          "bss": -0.0009,
+          "ece_pct": 3.41,
+          "es_095_pct": 0.0
+        },
+        "BAGGED_RF_CAL": {
+          "n": 238,
+          "n_active": 17,
+          "ret_pct": -0.49,
+          "sharpe": -1.309,
+          "max_dd_pct": 0.51,
+          "brier": 0.2501,
+          "bss": -0.0024,
+          "ece_pct": 4.04,
+          "es_095_pct": 0.064
+        }
+      },
+      "full_20_07_26_12": {
+        "CW_XGB_ISO": {
+          "n": 2766,
+          "n_active": 1345,
+          "ret_pct": -1.78,
+          "sharpe": -0.311,
+          "max_dd_pct": 2.48,
+          "brier": 0.2504,
+          "bss": -0.0014,
+          "ece_pct": 0.92,
+          "es_095_pct": 0.117
+        },
+        "UNW_XGB_PLATT": {
+          "n": 2766,
+          "n_active": 950,
+          "ret_pct": -0.57,
+          "sharpe": -0.159,
+          "max_dd_pct": 1.39,
+          "brier": 0.2503,
+          "bss": -0.0013,
+          "ece_pct": 1.59,
+          "es_095_pct": 0.081
+        },
+        "BAGGED_RF_CAL": {
+          "n": 2766,
+          "n_active": 1211,
+          "ret_pct": -1.89,
+          "sharpe": -0.473,
+          "max_dd_pct": 2.15,
+          "brier": 0.2506,
+          "bss": -0.0024,
+          "ece_pct": 1.04,
+          "es_095_pct": 0.094
+        }
+      }
+    },
+    "EXNESS_REAL": {
+      "paper_dev_23_01_25_05": {
+        "CW_XGB_ISO": {
+          "n": 1023,
+          "n_active": 210,
+          "ret_pct": -1.45,
+          "sharpe": -0.964,
+          "max_dd_pct": 1.51,
+          "brier": 0.251,
+          "bss": -0.0023,
+          "ece_pct": 2.17,
+          "es_095_pct": 0.08
+        },
+        "UNW_XGB_PLATT": {
+          "n": 1023,
+          "n_active": 111,
+          "ret_pct": -0.21,
+          "sharpe": -0.485,
+          "max_dd_pct": 0.3,
+          "brier": 0.2506,
+          "bss": -0.0006,
+          "ece_pct": 1.5,
+          "es_095_pct": 0.029
+        },
+        "BAGGED_RF_CAL": {
+          "n": 1023,
+          "n_active": 166,
+          "ret_pct": -0.45,
+          "sharpe": -0.911,
+          "max_dd_pct": 0.61,
+          "brier": 0.2502,
+          "bss": 0.0008,
+          "ece_pct": 1.77,
+          "es_095_pct": 0.031
+        }
+      },
+      "paper_ho_25_06_25_12": {
+        "CW_XGB_ISO": {
+          "n": 238,
+          "n_active": 143,
+          "ret_pct": -0.01,
+          "sharpe": -0.187,
+          "max_dd_pct": 0.06,
+          "brier": 0.2498,
+          "bss": 0.003,
+          "ece_pct": 4.44,
+          "es_095_pct": 0.012
+        },
+        "UNW_XGB_PLATT": {
+          "n": 238,
+          "n_active": 1,
+          "ret_pct": -0.0,
+          "sharpe": -1.283,
+          "max_dd_pct": 0.0,
+          "brier": 0.2508,
+          "bss": -0.0011,
+          "ece_pct": 4.74,
+          "es_095_pct": 0.0
+        },
+        "BAGGED_RF_CAL": {
+          "n": 238,
+          "n_active": 3,
+          "ret_pct": -0.11,
+          "sharpe": -0.553,
+          "max_dd_pct": 0.22,
+          "brier": 0.2511,
+          "bss": -0.0023,
+          "ece_pct": 4.44,
+          "es_095_pct": 0.002
+        }
+      },
+      "full_20_07_26_12": {
+        "CW_XGB_ISO": {
+          "n": 2766,
+          "n_active": 497,
+          "ret_pct": -2.42,
+          "sharpe": -0.685,
+          "max_dd_pct": 2.74,
+          "brier": 0.2516,
+          "bss": -0.0054,
+          "ece_pct": 2.65,
+          "es_095_pct": 0.08
+        },
+        "UNW_XGB_PLATT": {
+          "n": 2766,
+          "n_active": 308,
+          "ret_pct": -0.35,
+          "sharpe": -0.112,
+          "max_dd_pct": 1.24,
+          "brier": 0.2504,
+          "bss": -0.0008,
+          "ece_pct": 1.54,
+          "es_095_pct": 0.049
+        },
+        "BAGGED_RF_CAL": {
+          "n": 2766,
+          "n_active": 374,
+          "ret_pct": -1.53,
+          "sharpe": -0.565,
+          "max_dd_pct": 1.91,
+          "brier": 0.251,
+          "bss": -0.0033,
+          "ece_pct": 2.68,
+          "es_095_pct": 0.055
+        }
+      }
+    },
+    "EXNESS_REAL_23H": {
+      "paper_dev_23_01_25_05": {
+        "CW_XGB_ISO": {
+          "n": 1616,
+          "n_active": 59,
+          "ret_pct": 1.06,
+          "sharpe": 0.504,
+          "max_dd_pct": 0.3,
+          "brier": 0.2506,
+          "bss": -0.0007,
+          "ece_pct": 2.23,
+          "es_095_pct": 0.001
+        },
+        "UNW_XGB_PLATT": {
+          "n": 1616,
+          "n_active": 5,
+          "ret_pct": 0.01,
+          "sharpe": 0.726,
+          "max_dd_pct": 0.0,
+          "brier": 0.2502,
+          "bss": 0.0006,
+          "ece_pct": 1.74,
+          "es_095_pct": 0.0
+        },
+        "BAGGED_RF_CAL": {
+          "n": 1616,
+          "n_active": 11,
+          "ret_pct": 0.0,
+          "sharpe": 0.176,
+          "max_dd_pct": 0.01,
+          "brier": 0.2499,
+          "bss": 0.002,
+          "ece_pct": 1.57,
+          "es_095_pct": 0.0
+        }
+      },
+      "paper_ho_25_06_25_12": {
+        "CW_XGB_ISO": {
+          "n": 398,
+          "n_active": 16,
+          "ret_pct": 0.03,
+          "sharpe": 0.793,
+          "max_dd_pct": 0.03,
+          "brier": 0.2512,
+          "bss": -0.0017,
+          "ece_pct": 3.25,
+          "es_095_pct": 0.0
+        },
+        "UNW_XGB_PLATT": {
+          "n": 398,
+          "n_active": 0,
+          "ret_pct": 0.0,
+          "sharpe": 0.0,
+          "max_dd_pct": 0.0,
+          "brier": 0.251,
+          "bss": -0.0007,
+          "ece_pct": 4.07,
+          "es_095_pct": 0.0
+        },
+        "BAGGED_RF_CAL": {
+          "n": 398,
+          "n_active": 4,
+          "ret_pct": -0.06,
+          "sharpe": -1.019,
+          "max_dd_pct": 0.1,
+          "brier": 0.2515,
+          "bss": -0.0029,
+          "ece_pct": 3.91,
+          "es_095_pct": 0.001
+        }
+      },
+      "full_20_07_26_12": {
+        "CW_XGB_ISO": {
+          "n": 4386,
+          "n_active": 337,
+          "ret_pct": 0.5,
+          "sharpe": 0.079,
+          "max_dd_pct": 2.45,
+          "brier": 0.2512,
+          "bss": -0.0036,
+          "ece_pct": 2.39,
+          "es_095_pct": 0.105
+        },
+        "UNW_XGB_PLATT": {
+          "n": 4386,
+          "n_active": 251,
+          "ret_pct": 0.51,
+          "sharpe": 0.247,
+          "max_dd_pct": 0.67,
+          "brier": 0.2503,
+          "bss": -0.0002,
+          "ece_pct": 1.75,
+          "es_095_pct": 0.001
+        },
+        "BAGGED_RF_CAL": {
+          "n": 4386,
+          "n_active": 309,
+          "ret_pct": 0.15,
+          "sharpe": 0.052,
+          "max_dd_pct": 0.84,
+          "brier": 0.2507,
+          "bss": -0.0016,
+          "ece_pct": 2.1,
+          "es_095_pct": 0.046
+        }
+      }
+    }
+  }
+}

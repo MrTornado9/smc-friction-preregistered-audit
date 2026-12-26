@@ -1,0 +1,29 @@
+\begin{table*}[t]
+\centering
+\caption{[POST-HOC REPLICATION] Partial Ceteris Paribus Matched-N Replication of the Fixed h=6h Binary Target and Probability-Forecasting Layer in Oukhouya et al. (Informatica, May 2026) on XAUUSD H1 under Direct Calibrated EV Sizing. Both cost regimes share the exact same event universe (07:00--20:59 UTC, rollover excluded; identical N across every window). Act.\ denotes active sized trades (note near-zero activity can yield inflated Sharpe ratios on minimal return). Original paper reported 46.7\% return, 1.18 Sharpe (dev), and 6.1\% ECE (held-out).}
+\label{tab:exp2_oukhouya}
+\begin{tabular}{lllrrrrrrrrr}
+\toprule
+Cost & Window & Model & N & Act. & Ret. & Sharpe & MaxDD & Brier & BSS & ECE & $\mathrm{ES}_{0.95}$ \\
+\midrule
+Paper \$6/L & Jan23--May25 & CW-XGB+Iso & 1023 & 474 & +0.12\% & +0.074 & 0.76\% & 0.2500 & +0.0007 & 1.60\% & 0.106\% \\
+Paper \$6/L & Jan23--May25 & UnwXGB+Platt & 1023 & 386 & -0.15\% & -0.158 & 0.40\% & 0.2505 & -0.0012 & 2.03\% & 0.068\% \\
+Paper \$6/L & Jan23--May25 & BagRF+Cal & 1023 & 606 & -0.67\% & -0.591 & 0.89\% & 0.2500 & +0.0008 & 1.79\% & 0.079\% \\
+Paper \$6/L & Jun--Dec25 & CW-XGB+Iso & 238 & 161 & -0.02\% & -0.106 & 0.21\% & 0.2487 & +0.0029 & 3.11\% & 0.057\% \\
+Paper \$6/L & Jun--Dec25 & UnwXGB+Platt & 238 & 6 & -0.00\% & -0.446 & 0.01\% & 0.2497 & -0.0009 & 3.41\% & 0.000\% \\
+Paper \$6/L & Jun--Dec25 & BagRF+Cal & 238 & 17 & -0.49\% & -1.309 & 0.51\% & 0.2501 & -0.0024 & 4.04\% & 0.064\% \\
+Paper \$6/L & Jul20--Dec26 & CW-XGB+Iso & 2766 & 1345 & -1.78\% & -0.311 & 2.48\% & 0.2504 & -0.0014 & 0.92\% & 0.117\% \\
+Paper \$6/L & Jul20--Dec26 & UnwXGB+Platt & 2766 & 950 & -0.57\% & -0.159 & 1.39\% & 0.2503 & -0.0013 & 1.59\% & 0.081\% \\
+Paper \$6/L & Jul20--Dec26 & BagRF+Cal & 2766 & 1211 & -1.89\% & -0.473 & 2.15\% & 0.2506 & -0.0024 & 1.04\% & 0.094\% \\
+Real Cost+Swap & Jan23--May25 & CW-XGB+Iso & 1023 & 210 & -1.45\% & -0.964 & 1.51\% & 0.2510 & -0.0023 & 2.17\% & 0.080\% \\
+Real Cost+Swap & Jan23--May25 & UnwXGB+Platt & 1023 & 111 & -0.21\% & -0.485 & 0.30\% & 0.2506 & -0.0006 & 1.50\% & 0.029\% \\
+Real Cost+Swap & Jan23--May25 & BagRF+Cal & 1023 & 166 & -0.45\% & -0.911 & 0.61\% & 0.2502 & +0.0008 & 1.77\% & 0.031\% \\
+Real Cost+Swap & Jun--Dec25 & CW-XGB+Iso & 238 & 143 & -0.01\% & -0.187 & 0.06\% & 0.2498 & +0.0030 & 4.44\% & 0.012\% \\
+Real Cost+Swap & Jun--Dec25 & UnwXGB+Platt & 238 & 1 & -0.00\% & -1.283 & 0.00\% & 0.2508 & -0.0011 & 4.74\% & 0.000\% \\
+Real Cost+Swap & Jun--Dec25 & BagRF+Cal & 238 & 3 & -0.11\% & -0.553 & 0.22\% & 0.2511 & -0.0023 & 4.44\% & 0.002\% \\
+Real Cost+Swap & Jul20--Dec26 & CW-XGB+Iso & 2766 & 497 & -2.42\% & -0.685 & 2.74\% & 0.2516 & -0.0054 & 2.65\% & 0.080\% \\
+Real Cost+Swap & Jul20--Dec26 & UnwXGB+Platt & 2766 & 308 & -0.35\% & -0.112 & 1.24\% & 0.2504 & -0.0008 & 1.54\% & 0.049\% \\
+Real Cost+Swap & Jul20--Dec26 & BagRF+Cal & 2766 & 374 & -1.53\% & -0.565 & 1.91\% & 0.2510 & -0.0033 & 2.68\% & 0.055\% \\
+\bottomrule
+\end{tabular}
+\end{table*}

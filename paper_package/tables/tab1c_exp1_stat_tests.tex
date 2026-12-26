@@ -1,0 +1,19 @@
+\begin{table*}[t]
+\centering
+\caption{[POST-HOC / EXPLORATORY] Paired Moving Block-Bootstrap (B=5,000, block=5) and Jobson--Korkie/Memmel (2003) Equality Tests on Holdout-6 (1/N EW, 1.0x Base Cost). RAW-MV applies ex-post within-period volatility-matching constants (0.2084 in 2022--2024; 0.1792 in 2025--2026) on the exact same common session calendar solely to compare Total R and MaxDD at matched daily volatility; positive scaling leaves Sharpe and PF mathematically invariant. Because M1 + Conf 90\% (0.5x) scales all active trades uniformly by 0.50x, its $\Delta$MaxDD ($-4.06$R / $-4.41$R, $p < 0.001$) vs.\ M1 NoConf reflects mechanical position-size halving rather than selective uncertainty filtering ($\Delta$Sharpe $= 0.000$, $\Delta$PF $= 0.000$). Empirical bootstrap p-values below 0.001 are reported as $<$0.001 following Phipson \& Smyth (2010).}
+\label{tab:exp1_stats}
+\begin{tabular}{llllll}
+\toprule
+Period & Comparison & $\Delta$Sharpe (Boot) & Memmel $z$ ($p$) & $\Delta$PF (Boot) & $\Delta$MaxDD R \\
+\midrule
+2022--24 & M1 NoConf vs RAW & +0.797 (p=0.066) & +1.78 (p=0.075) & +0.448 (p=0.010) & -24.98 (p$<$0.001) \\
+2022--24 & M1 Conf90 vs NoConf & +0.000 (p=1.000) & +0.00 (p=1.000) & +0.000 (p=1.000) & -4.06 (p$<$0.001) \\
+2022--24 & M1 NoConf vs RAW-MV & +0.797 (p=0.066) & +1.78 (p=0.075) & +0.448 (p=0.010) & +1.21 (p=0.562) \\
+2022--24 & M1 Conf90 vs RAW-MV & +0.797 (p=0.066) & +1.78 (p=0.075) & +0.448 (p=0.010) & -2.84 (p=0.175) \\
+2025--26 & M1 NoConf vs RAW & +0.619 (p=0.303) & +1.08 (p=0.280) & +0.178 (p=0.296) & -27.98 (p$<$0.001) \\
+2025--26 & M1 Conf90 vs NoConf & +0.000 (p=1.000) & +0.00 (p=1.000) & +0.000 (p=1.000) & -4.41 (p$<$0.001) \\
+2025--26 & M1 NoConf vs RAW-MV & +0.619 (p=0.303) & +1.08 (p=0.280) & +0.178 (p=0.296) & +2.22 (p=0.266) \\
+2025--26 & M1 Conf90 vs RAW-MV & +0.619 (p=0.303) & +1.08 (p=0.280) & +0.178 (p=0.296) & -2.19 (p=0.511) \\
+\bottomrule
+\end{tabular}
+\end{table*}

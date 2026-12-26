@@ -1,0 +1,481 @@
+{
+  "framework": "Aurion_v18_AltData_SMC_AI",
+  "max_trial_budget": 40,
+  "trials_used": 14,
+  "trials": [
+    {
+      "trial_id": "T1_SMC_SWEEP_DISP_KZ",
+      "stage": "v18_stage0_raw_smc_diagnostic",
+      "hypothesis": "Raw deterministic SMC_SWEEP_DISPLACEMENT (DST Kill-Zones)",
+      "n_sub_legs": 16,
+      "metrics": {
+        "all_16_1x": {
+          "n": 8028,
+          "tr_mo": 133.8,
+          "wr_pct": 33.1,
+          "pf": 0.891,
+          "total_r": -598.71,
+          "sharpe": -2.176,
+          "max_dd_r": 637.31,
+          "worst_day_ny_r": -11.54,
+          "worst_day_prg_r": -11.54
+        },
+        "virgin_6_1x": {
+          "n": 2040,
+          "tr_mo": 34.0,
+          "wr_pct": 33.5,
+          "pf": 0.901,
+          "total_r": -139.91,
+          "sharpe": -1.001,
+          "max_dd_r": 173.76,
+          "worst_day_ny_r": -7.26,
+          "worst_day_prg_r": -7.26
+        }
+      },
+      "recorded_utc": "2026-12-25T15:51:00.825061+00:00"
+    },
+    {
+      "trial_id": "T2_SMC_SWEEP_DISP_24H",
+      "stage": "v18_stage0_raw_smc_diagnostic",
+      "hypothesis": "Raw deterministic SMC_SWEEP_DISPLACEMENT (24h unfiltered)",
+      "n_sub_legs": 16,
+      "metrics": {
+        "all_16_1x": {
+          "n": 10772,
+          "tr_mo": 179.53,
+          "wr_pct": 33.8,
+          "pf": 0.921,
+          "total_r": -582.93,
+          "sharpe": -1.813,
+          "max_dd_r": 642.74,
+          "worst_day_ny_r": -13.61,
+          "worst_day_prg_r": -13.61
+        },
+        "virgin_6_1x": {
+          "n": 2687,
+          "tr_mo": 44.78,
+          "wr_pct": 32.6,
+          "pf": 0.853,
+          "total_r": -279.42,
+          "sharpe": -1.747,
+          "max_dd_r": 318.9,
+          "worst_day_ny_r": -5.55,
+          "worst_day_prg_r": -5.55
+        }
+      },
+      "recorded_utc": "2026-12-25T15:51:03.305539+00:00"
+    },
+    {
+      "trial_id": "T3_SMC_MSS_FVG_KZ",
+      "stage": "v18_stage0_raw_smc_diagnostic",
+      "hypothesis": "Raw deterministic SMC_MSS_FVG_RETEST (DST Kill-Zones)",
+      "n_sub_legs": 16,
+      "metrics": {
+        "all_16_1x": {
+          "n": 3384,
+          "tr_mo": 56.4,
+          "wr_pct": 31.7,
+          "pf": 0.933,
+          "total_r": -155.22,
+          "sharpe": -0.806,
+          "max_dd_r": 238.84,
+          "worst_day_ny_r": -7.14,
+          "worst_day_prg_r": -7.14
+        },
+        "virgin_6_1x": {
+          "n": 761,
+          "tr_mo": 12.68,
+          "wr_pct": 35.1,
+          "pf": 1.072,
+          "total_r": 36.22,
+          "sharpe": 0.389,
+          "max_dd_r": 43.31,
+          "worst_day_ny_r": -3.19,
+          "worst_day_prg_r": -3.19
+        }
+      },
+      "recorded_utc": "2026-12-25T15:51:04.138287+00:00"
+    },
+    {
+      "trial_id": "T4_SMC_MSS_FVG_24H",
+      "stage": "v18_stage0_raw_smc_diagnostic",
+      "hypothesis": "Raw deterministic SMC_MSS_FVG_RETEST (24h unfiltered)",
+      "n_sub_legs": 16,
+      "metrics": {
+        "all_16_1x": {
+          "n": 5822,
+          "tr_mo": 97.03,
+          "wr_pct": 31.8,
+          "pf": 0.963,
+          "total_r": -151.24,
+          "sharpe": -0.587,
+          "max_dd_r": 277.37,
+          "worst_day_ny_r": -9.53,
+          "worst_day_prg_r": -9.53
+        },
+        "virgin_6_1x": {
+          "n": 1314,
+          "tr_mo": 21.9,
+          "wr_pct": 31.4,
+          "pf": 0.926,
+          "total_r": -69.25,
+          "sharpe": -0.567,
+          "max_dd_r": 121.9,
+          "worst_day_ny_r": -4.22,
+          "worst_day_prg_r": -4.22
+        }
+      },
+      "recorded_utc": "2026-12-25T15:51:05.504051+00:00"
+    },
+    {
+      "trial_id": "T5_V18_S2_VIRGIN_MSS_FVG_KZ",
+      "stage": "v18_stage2_meta_conformal_cpcv",
+      "hypothesis": "VIRGIN 6 Pooled (H4 MSS/FVG Kill-Zone)",
+      "n_sub_legs": 6,
+      "metrics": {
+        "raw": {
+          "n_events": 471,
+          "n_active": 471,
+          "tr_mo": 13.09,
+          "avg_sz": 1.0,
+          "wr_pct": 36.1,
+          "pf_1x": 1.102,
+          "pf_2x": 1.034,
+          "pf_swap": 1.05,
+          "total_r_1x": 31.02,
+          "total_r_swap": 15.51,
+          "sharpe_1x": 0.641,
+          "max_dd_r": 32.45,
+          "calmar_1x": 0.319,
+          "log_loss": null,
+          "base_ll": null,
+          "bss": null,
+          "ece_pct": null
+        },
+        "m1": {
+          "n_events": 471,
+          "n_active": 201,
+          "tr_mo": 5.59,
+          "avg_sz": 0.237,
+          "wr_pct": 43.3,
+          "pf_1x": 1.561,
+          "pf_2x": 1.459,
+          "pf_swap": 1.492,
+          "total_r_1x": 34.09,
+          "total_r_swap": 30.59,
+          "sharpe_1x": 1.37,
+          "max_dd_r": 7.91,
+          "calmar_1x": 1.438,
+          "log_loss": 0.6484,
+          "base_ll": 0.6558,
+          "bss": 0.0145,
+          "ece_pct": 4.21
+        },
+        "pbo": 0.2667,
+        "verdict": "HOLD_NO_PROMOTE"
+      },
+      "recorded_utc": "2026-12-25T16:45:22.154018+00:00"
+    },
+    {
+      "trial_id": "T6_V18_S2_VIRGIN_VB_SWEEP_KZ",
+      "stage": "v18_stage2_meta_conformal_cpcv",
+      "hypothesis": "VIRGIN 4 FX Crosses (Real Tick-Volume Bars Sweep KZ)",
+      "n_sub_legs": 4,
+      "metrics": {
+        "raw": {
+          "n_events": 771,
+          "n_active": 771,
+          "tr_mo": 21.43,
+          "avg_sz": 1.0,
+          "wr_pct": 34.4,
+          "pf_1x": 0.949,
+          "pf_2x": 0.881,
+          "pf_swap": 0.912,
+          "total_r_1x": -27.07,
+          "total_r_swap": -47.41,
+          "sharpe_1x": -0.394,
+          "max_dd_r": 50.49,
+          "calmar_1x": -0.179,
+          "log_loss": null,
+          "base_ll": null,
+          "bss": null,
+          "ece_pct": null
+        },
+        "m1": {
+          "n_events": 771,
+          "n_active": 118,
+          "tr_mo": 3.28,
+          "avg_sz": 0.077,
+          "wr_pct": 28.8,
+          "pf_1x": 0.714,
+          "pf_2x": 0.665,
+          "pf_swap": 0.69,
+          "total_r_1x": -12.7,
+          "total_r_swap": -14.01,
+          "sharpe_1x": -0.821,
+          "max_dd_r": 12.7,
+          "calmar_1x": -0.334,
+          "log_loss": 0.6464,
+          "base_ll": 0.6442,
+          "bss": -0.0049,
+          "ece_pct": 2.32
+        },
+        "pbo": 0.4667,
+        "verdict": "HOLD_NO_PROMOTE"
+      },
+      "recorded_utc": "2026-12-25T16:48:49.910158+00:00"
+    },
+    {
+      "trial_id": "T7_V18_S2_BENCH_XAU_H1_FVG_24H",
+      "stage": "v18_stage2_meta_conformal_cpcv",
+      "hypothesis": "XAUUSD H1 Paper Replication (MSS/FVG 24H)",
+      "n_sub_legs": 1,
+      "metrics": {
+        "raw": {
+          "n_events": 457,
+          "n_active": 457,
+          "tr_mo": 12.7,
+          "avg_sz": 1.0,
+          "wr_pct": 32.4,
+          "pf_1x": 1.015,
+          "pf_2x": 0.983,
+          "pf_swap": 0.978,
+          "total_r_1x": 4.77,
+          "total_r_swap": -6.96,
+          "sharpe_1x": 0.124,
+          "max_dd_r": 24.6,
+          "calmar_1x": 0.065,
+          "log_loss": null,
+          "base_ll": null,
+          "bss": null,
+          "ece_pct": null
+        },
+        "m1": {
+          "n_events": 457,
+          "n_active": 122,
+          "tr_mo": 3.39,
+          "avg_sz": 0.114,
+          "wr_pct": 32.0,
+          "pf_1x": 0.852,
+          "pf_2x": 0.833,
+          "pf_swap": 0.81,
+          "total_r_1x": -5.01,
+          "total_r_swap": -6.56,
+          "sharpe_1x": -0.371,
+          "max_dd_r": 10.4,
+          "calmar_1x": -0.161,
+          "log_loss": 0.6425,
+          "base_ll": 0.6327,
+          "bss": -0.0176,
+          "ece_pct": 6.21
+        },
+        "pbo": 0.2667,
+        "verdict": "BENCHMARK_INFO"
+      },
+      "recorded_utc": "2026-12-25T16:51:34.204275+00:00"
+    },
+    {
+      "trial_id": "T8_V18_S2_BENCH_XAU_VB_SWEEP_24H",
+      "stage": "v18_stage2_meta_conformal_cpcv",
+      "hypothesis": "XAUUSD Real Tick-Volume Bars (Sweep 24H)",
+      "n_sub_legs": 1,
+      "metrics": {
+        "raw": {
+          "n_events": 239,
+          "n_active": 239,
+          "tr_mo": 6.64,
+          "avg_sz": 1.0,
+          "wr_pct": 35.1,
+          "pf_1x": 1.062,
+          "pf_2x": 1.046,
+          "pf_swap": 1.011,
+          "total_r_1x": 9.51,
+          "total_r_swap": 1.72,
+          "sharpe_1x": 0.22,
+          "max_dd_r": 19.04,
+          "calmar_1x": 0.167,
+          "log_loss": null,
+          "base_ll": null,
+          "bss": null,
+          "ece_pct": null
+        },
+        "m1": {
+          "n_events": 239,
+          "n_active": 169,
+          "tr_mo": 4.7,
+          "avg_sz": 0.351,
+          "wr_pct": 36.1,
+          "pf_1x": 1.094,
+          "pf_2x": 1.077,
+          "pf_swap": 1.03,
+          "total_r_1x": 5.05,
+          "total_r_swap": 1.67,
+          "sharpe_1x": 0.225,
+          "max_dd_r": 8.47,
+          "calmar_1x": 0.199,
+          "log_loss": 0.6884,
+          "base_ll": 0.652,
+          "bss": -0.016,
+          "ece_pct": 4.2
+        },
+        "pbo": 0.4,
+        "verdict": "BENCHMARK_INFO"
+      },
+      "recorded_utc": "2026-12-25T16:54:00.290153+00:00"
+    },
+    {
+      "trial_id": "T9_V18_S2_BENCH_JPY_VB_SWEEP_KZ",
+      "stage": "v18_stage2_meta_conformal_cpcv",
+      "hypothesis": "JPY Trend FX (Real Tick-Volume Bars Sweep KZ)",
+      "n_sub_legs": 2,
+      "metrics": {
+        "raw": {
+          "n_events": 353,
+          "n_active": 353,
+          "tr_mo": 9.81,
+          "avg_sz": 1.0,
+          "wr_pct": 35.7,
+          "pf_1x": 1.041,
+          "pf_2x": 1.007,
+          "pf_swap": 1.01,
+          "total_r_1x": 9.42,
+          "total_r_swap": 2.39,
+          "sharpe_1x": 0.113,
+          "max_dd_r": 22.75,
+          "calmar_1x": 0.138,
+          "log_loss": null,
+          "base_ll": null,
+          "bss": null,
+          "ece_pct": null
+        },
+        "m1": {
+          "n_events": 353,
+          "n_active": 237,
+          "tr_mo": 6.59,
+          "avg_sz": 0.426,
+          "wr_pct": 39.7,
+          "pf_1x": 1.155,
+          "pf_2x": 1.123,
+          "pf_swap": 1.117,
+          "total_r_1x": 14.4,
+          "total_r_swap": 11.09,
+          "sharpe_1x": 0.5,
+          "max_dd_r": 10.83,
+          "calmar_1x": 0.444,
+          "log_loss": 0.6811,
+          "base_ll": 0.6529,
+          "bss": -0.0163,
+          "ece_pct": 4.37
+        },
+        "pbo": 0.0,
+        "verdict": "PROMOTE_ML_TO_STAGE3 (M2_BAGGED_ELASTICNET + CONF_05)"
+      },
+      "recorded_utc": "2026-12-25T16:56:50.391227+00:00"
+    },
+    {
+      "trial_id": "T10_S3A_EW",
+      "stage": "v18_stage3a_cvar_lp_twin",
+      "hypothesis": "Stage 3A allocator EW on P_VIRGIN6_M1_CONF (strictly <2025)",
+      "n_sub_legs": 6,
+      "metrics": {
+        "total_r": 17.74,
+        "sharpe": 1.711,
+        "sortino": 2.013,
+        "max_dd_r": 2.95,
+        "calmar": 2.535,
+        "es_095": 0.5185
+      },
+      "recorded_utc": "2026-12-25T17:36:51.968375+00:00"
+    },
+    {
+      "trial_id": "T11_S3A_INV_VOL",
+      "stage": "v18_stage3a_cvar_lp_twin",
+      "hypothesis": "Stage 3A allocator INV_VOL on P_VIRGIN6_M1_CONF (strictly <2025)",
+      "n_sub_legs": 6,
+      "metrics": {
+        "total_r": 21.57,
+        "sharpe": 1.553,
+        "sortino": 2.188,
+        "max_dd_r": 3.97,
+        "calmar": 2.295,
+        "es_095": 0.5789
+      },
+      "recorded_utc": "2026-12-25T17:36:51.991359+00:00"
+    },
+    {
+      "trial_id": "T12_S3A_DENOISED_HRP",
+      "stage": "v18_stage3a_cvar_lp_twin",
+      "hypothesis": "Stage 3A allocator DENOISED_HRP on P_VIRGIN6_M1_CONF (strictly <2025)",
+      "n_sub_legs": 6,
+      "metrics": {
+        "total_r": 20.52,
+        "sharpe": 1.471,
+        "sortino": 1.983,
+        "max_dd_r": 3.97,
+        "calmar": 2.18,
+        "es_095": 0.623
+      },
+      "recorded_utc": "2026-12-25T17:36:52.023091+00:00"
+    },
+    {
+      "trial_id": "T13_S3A_CVAR_LP_CONFORMAL",
+      "stage": "v18_stage3a_cvar_lp_twin",
+      "hypothesis": "Stage 3A allocator CVAR_LP_CONFORMAL on P_VIRGIN6_M1_CONF (strictly <2025)",
+      "n_sub_legs": 6,
+      "metrics": {
+        "total_r": 17.08,
+        "sharpe": 1.626,
+        "sortino": 1.909,
+        "max_dd_r": 3.03,
+        "calmar": 2.377,
+        "es_095": 0.526
+      },
+      "recorded_utc": "2026-12-25T17:36:52.039693+00:00"
+    },
+    {
+      "trial_id": "T14_V18_S3B_BLIND_ZONE3_HOLDOUT",
+      "stage": "v18_stage3b_blind_zone3",
+      "hypothesis": "ONE-SHOT SHA-256-sealed blind Zone 3 (2025-2026) holdout: P_VIRGIN6_M1_CONF + EW (4-block rolling 6M causal refit)",
+      "n_sub_legs": 6,
+      "metrics": {
+        "verdict": "NO_GO",
+        "virgin6_1x": {
+          "n": 288,
+          "n_active": 126,
+          "tr_mo": 5.37,
+          "wr_pct": 36.51,
+          "pf": 1.126,
+          "total_r": 3.08,
+          "sharpe": 0.397,
+          "max_dd_r": 4.41,
+          "calmar": 0.357
+        },
+        "virgin6_recorded": {
+          "n": 288,
+          "n_active": 126,
+          "tr_mo": 5.37,
+          "wr_pct": 36.51,
+          "pf": 1.136,
+          "total_r": 3.31,
+          "sharpe": 0.426,
+          "max_dd_r": 4.29,
+          "calmar": 0.395
+        },
+        "virgin6_swap": {
+          "n": 288,
+          "n_active": 126,
+          "tr_mo": 5.37,
+          "wr_pct": 36.51,
+          "pf": 1.053,
+          "total_r": 1.34,
+          "sharpe": 0.173,
+          "max_dd_r": 4.76,
+          "calmar": 0.144
+        },
+        "sha256": "22869ae3bea4c8ad115fa3013ce62439179eb36c4c5da2e306d8f00c27a2b0a3"
+      },
+      "recorded_utc": "2026-12-25T18:04:20.833120+00:00"
+    }
+  ],
+  "updated_utc": "2026-12-25T18:04:20.833120+00:00"
+}

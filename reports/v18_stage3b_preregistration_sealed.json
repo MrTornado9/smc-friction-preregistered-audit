@@ -1,0 +1,320 @@
+{
+  "status": "SEALED_FOR_ONE_SHOT_BLIND_ZONE3",
+  "sealed_utc": "2026-12-25T17:52:50.127453+00:00",
+  "draft_created_utc": "2026-12-25T17:36:52.077460+00:00",
+  "authorization_note": "User explicitly authorized Stage 3B SHA-256 pre-registration seal and one-shot blind Zone 3 (2025-2026) holdout.",
+  "zone3_window": [
+    "2025-01-01",
+    "2026-12-31"
+  ],
+  "rolling_6m_causal_refit_schedule": [
+    {
+      "block": "2025-H1",
+      "test_start": "2025-01-01",
+      "test_end": "2025-06-30",
+      "embargo_bdays": 5,
+      "refit_components": [
+        "SimpleImputer(strategy='median')",
+        "StandardScaler",
+        "Causal_3State_Gaussian_HMM (bar_times < test_start - 7 days)",
+        "Locked_Model_Estimator (sample_weight = uniqueness * time_decay(c=0.50))",
+        "Inner_PurgedKFold(4)_OOF_Locked_Calibrator",
+        "Causal_p_be",
+        "Split_Conformal_q_hat (alpha=0.10)"
+      ],
+      "train_rule": "strictly closed trades with t1 < test_start - 5 BDays"
+    },
+    {
+      "block": "2025-H2",
+      "test_start": "2025-07-01",
+      "test_end": "2025-12-31",
+      "embargo_bdays": 5,
+      "refit_components": [
+        "SimpleImputer(strategy='median')",
+        "StandardScaler",
+        "Causal_3State_Gaussian_HMM (bar_times < test_start - 7 days)",
+        "Locked_Model_Estimator (sample_weight = uniqueness * time_decay(c=0.50))",
+        "Inner_PurgedKFold(4)_OOF_Locked_Calibrator",
+        "Causal_p_be",
+        "Split_Conformal_q_hat (alpha=0.10)"
+      ],
+      "train_rule": "strictly closed trades with t1 < test_start - 5 BDays"
+    },
+    {
+      "block": "2026-H1",
+      "test_start": "2026-01-01",
+      "test_end": "2026-06-30",
+      "embargo_bdays": 5,
+      "refit_components": [
+        "SimpleImputer(strategy='median')",
+        "StandardScaler",
+        "Causal_3State_Gaussian_HMM (bar_times < test_start - 7 days)",
+        "Locked_Model_Estimator (sample_weight = uniqueness * time_decay(c=0.50))",
+        "Inner_PurgedKFold(4)_OOF_Locked_Calibrator",
+        "Causal_p_be",
+        "Split_Conformal_q_hat (alpha=0.10)"
+      ],
+      "train_rule": "strictly closed trades with t1 < test_start - 5 BDays"
+    },
+    {
+      "block": "2026-H2",
+      "test_start": "2026-07-01",
+      "test_end": "2026-12-31",
+      "embargo_bdays": 5,
+      "refit_components": [
+        "SimpleImputer(strategy='median')",
+        "StandardScaler",
+        "Causal_3State_Gaussian_HMM (bar_times < test_start - 7 days)",
+        "Locked_Model_Estimator (sample_weight = uniqueness * time_decay(c=0.50))",
+        "Inner_PurgedKFold(4)_OOF_Locked_Calibrator",
+        "Causal_p_be",
+        "Split_Conformal_q_hat (alpha=0.10)"
+      ],
+      "train_rule": "strictly closed trades with t1 < test_start - 5 BDays"
+    }
+  ],
+  "pre_unseal_override_log": "Explicit user-authorized override prior to touching Zone 3: TRACK_V_MSS_FVG_KZ_POOLED M1_BAGGED_RF+Isotonic+Conformal_0.5x had CPCV PBO=0.267 (4/15 splits) vs strict 0.250 threshold (1 split), while delivering 6/6 profitable virgin assets, PF=1.561, Sh=+1.370, BSS=+0.0145.",
+  "primary_strictly_virgin": {
+    "portfolio_id": "P_VIRGIN6_M1_CONF",
+    "assets": [
+      "UK100",
+      "EU50",
+      "AUDNZD",
+      "EURCHF",
+      "NZDCAD",
+      "CADCHF"
+    ],
+    "bar_clock": "H4",
+    "strategy": "SMC_MSS_FVG_RETEST",
+    "use_killzone": true,
+    "model": "M1_BAGGED_RF",
+    "calibrator": "ISOTONIC",
+    "conformal_uncertain_mult": 0.5,
+    "locked_top8_features": [
+      "cftc_net_oi_z52",
+      "sweep_depth_atr",
+      "vix9d_vix_ratio",
+      "dtwex_lret_10d",
+      "in_ote_62_79",
+      "bis_rate_chg_60d",
+      "hmm_p_trend",
+      "spread_ratio"
+    ],
+    "allocator": "EW",
+    "frozen_weights_reference": {
+      "UK100": 0.1667,
+      "EU50": 0.1667,
+      "AUDNZD": 0.1667,
+      "EURCHF": 0.1667,
+      "NZDCAD": 0.1667,
+      "CADCHF": 0.1667
+    },
+    "cluster_caps": {
+      "EU_Indices": 0.35,
+      "CHF": 0.35,
+      "CAD": 0.35,
+      "NZD": 0.35,
+      "AUD": 0.35,
+      "EUR_FX": 0.35,
+      "single_max": 0.25,
+      "single_min": 0.05
+    },
+    "cppi_primary": "CPPI_100",
+    "cppi_secondary": "CPPI_075",
+    "model_hyperparams": {
+      "estimator": "RandomForestClassifier",
+      "n_estimators": 200,
+      "max_depth": 3,
+      "min_weight_fraction_leaf": 0.05,
+      "max_features": "sqrt",
+      "max_samples": "avgU_clipped_0.25_0.999",
+      "class_weight": null,
+      "n_jobs": 1,
+      "random_state": 42
+    },
+    "calibrator_spec": {
+      "method": "ISOTONIC",
+      "inner_cv": "PurgedKFold(n_splits=4, embargo_bdays=5)",
+      "out_of_bounds": "clip"
+    },
+    "conformal_alpha": 0.1,
+    "conformal_sizing_rule": {
+      "confident_pos_set_1": 1.0,
+      "uncertain_set_01": 0.5,
+      "confident_neg_set_0": 0.0
+    },
+    "frozen_weights": {
+      "UK100": 0.1666666667,
+      "EU50": 0.1666666667,
+      "AUDNZD": 0.1666666667,
+      "EURCHF": 0.1666666667,
+      "NZDCAD": 0.1666666667,
+      "CADCHF": 0.1666666667
+    }
+  },
+  "secondary_exposed_benchmark": {
+    "portfolio_id": "P_BENCH_JPY_M2_CONF",
+    "assets": [
+      "USDJPY",
+      "GBPJPY"
+    ],
+    "bar_clock": "VOLBARS",
+    "strategy": "SMC_SWEEP_DISPLACEMENT",
+    "use_killzone": true,
+    "model": "M2_BAGGED_ELASTICNET",
+    "calibrator": "PLATT",
+    "conformal_uncertain_mult": 0.5,
+    "locked_top8_features": [
+      "sweep_depth_atr",
+      "fed_net_liq_chg_13w_pct",
+      "spread_ratio",
+      "cs_spread",
+      "hmm_p_trend",
+      "killzone_id",
+      "displacement_ratio",
+      "ob_freshness_score"
+    ],
+    "allocator": "DENOISED_HRP",
+    "note": "EXPOSED_BENCHMARK ONLY \u2014 excluded from primary STRICTLY_VIRGIN GO/NO_GO decision.",
+    "model_hyperparams": {
+      "estimator": "BaggingClassifier(LogisticRegression)",
+      "n_estimators": 20,
+      "penalty": "elasticnet",
+      "solver": "saga",
+      "l1_ratio": 0.5,
+      "C": 0.25,
+      "tol": 0.001,
+      "max_iter": 2000,
+      "max_samples": "avgU_clipped_0.25_0.999",
+      "n_jobs": 1,
+      "random_state": 42
+    },
+    "calibrator_spec": {
+      "method": "PLATT",
+      "inner_cv": "PurgedKFold(n_splits=4, embargo_bdays=5)",
+      "C": 10.0
+    },
+    "conformal_alpha": 0.1,
+    "conformal_sizing_rule": {
+      "confident_pos_set_1": 1.0,
+      "uncertain_set_01": 0.5,
+      "confident_neg_set_0": 0.0
+    },
+    "allocator_schedule": "Causal expanding semi-annual DENOISED_HRP using strictly < block_start closed daily NY_1700 MtM history"
+  },
+  "cost_regimes": [
+    "1x",
+    "2x",
+    "swap",
+    "recorded"
+  ],
+  "recorded_spread_policy": "raw_sp if raw_sp > 0.0 else floor_px; plus comm_rt_usd_1lot ($7/L FX, $0 indices). Log % non-zero spread bars transparently.",
+  "digital_twin_spec": {
+    "cppi_primary": {
+      "engine_id": "CPPI_100",
+      "cap_pct": 0.01,
+      "k": 0.15
+    },
+    "retained_buffer_pct": 0.05,
+    "profit_split": 0.8,
+    "payout_cycle_days": 14,
+    "mc_paths": 2000,
+    "mc_block_size": 5,
+    "funded_ev_horizon_days": 90,
+    "shield_9_layer": {
+      "daily_dd_limit_pct": 0.05,
+      "soft_daily_dd_pct": 0.025,
+      "hard_daily_dd_pct": 0.04,
+      "static_dd_limit_pct": 0.1,
+      "static_guard_pct": 0.09,
+      "max_total_open_risk_pct": 0.035,
+      "max_total_cushion_mult": 0.4,
+      "max_margin_pct": 0.6,
+      "max_losses_per_asset_day": 1,
+      "finish_line_cap_mult": 0.5
+    },
+    "accounts": [
+      {
+        "account_id": "FTMO_SWING_10K",
+        "start_balance": 10000.0,
+        "p1_target": 11000.0,
+        "p2_target": 10500.0,
+        "static_floor": 9000.0,
+        "floor_guard": 9100.0,
+        "retained_buffer": 10500.0,
+        "min_trading_days": 4,
+        "leverage": 30.0,
+        "clock": "PRAGUE_0000",
+        "fee_usd": 155.0,
+        "default_regime": "swap"
+      },
+      {
+        "account_id": "PROP_SWAPFREE_10K",
+        "start_balance": 10000.0,
+        "p1_target": 10800.0,
+        "p2_target": 10500.0,
+        "static_floor": 9000.0,
+        "floor_guard": 9100.0,
+        "retained_buffer": 10500.0,
+        "min_trading_days": 3,
+        "leverage": 100.0,
+        "clock": "NY_1700",
+        "fee_usd": 59.0,
+        "default_regime": "1x"
+      },
+      {
+        "account_id": "PROP_SWAPFREE_5K",
+        "start_balance": 5000.0,
+        "p1_target": 5400.0,
+        "p2_target": 5250.0,
+        "static_floor": 4500.0,
+        "floor_guard": 4550.0,
+        "retained_buffer": 5250.0,
+        "min_trading_days": 3,
+        "leverage": 100.0,
+        "clock": "NY_1700",
+        "fee_usd": 32.0,
+        "default_regime": "1x"
+      }
+    ],
+    "dual_sizing_modes": {
+      "CONSERVATIVE_S3A": "Exact Stage 3A sizing: targ_risk * sz_base * conformal_mult (~0.15%-0.25% per trade).",
+      "NORMALIZED_CPPI_100": "Normalized CPPI_100 sizing: targ_risk * norm_mult where norm_mult = 1.0 for {1} (if sz_base>0), 0.50 for {0,1} (if sz_base>0), 0.0 for {0} or sz_base==0 (no double-cap)."
+    }
+  },
+  "go_no_go_gates_primary_virgin_only": {
+    "GATE_1_ALPHA": {
+      "min_pf_1x": 1.15,
+      "min_pf_recorded": 1.15,
+      "min_pf_swap": 1.05,
+      "require_total_r_1x_gt_0": true,
+      "require_total_r_recorded_gt_0": true
+    },
+    "GATE_2_SHARPE": {
+      "min_sharpe_1x": 0.7,
+      "min_sharpe_recorded": 0.7
+    },
+    "GATE_3_PROP_SURVIVAL": {
+      "max_breach_pct": 0.0,
+      "required_clocks": [
+        "PRAGUE_0000",
+        "NY_1700"
+      ],
+      "required_accounts": [
+        "FTMO_SWING_10K",
+        "PROP_SWAPFREE_10K",
+        "PROP_SWAPFREE_5K"
+      ],
+      "required_cost_regimes": [
+        "1x",
+        "2x",
+        "swap",
+        "recorded"
+      ],
+      "required_sizing_modes": [
+        "CONSERVATIVE_S3A",
+        "NORMALIZED_CPPI_100"
+      ]
+    }
+  }
+}

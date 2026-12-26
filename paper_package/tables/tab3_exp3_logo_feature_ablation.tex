@@ -1,0 +1,17 @@
+\begin{table*}[t]
+\centering
+\caption{[POST-HOC ABLATION] Leave-One-Group-Out Feature Ablation on Holdout-6 Pooled MSS/FVG Kill-Zone Events (M1 Bagged RF + Isotonic, 2022--2024 Development Sample Only; Zero Holdout Access).}
+\label{tab:exp3_logo}
+\begin{tabular}{lrrrrrrrrr}
+\toprule
+Feature Set & Cols & LL & BSS & $\Delta$BSS & ECE & PF 1x & Sharpe & $\Delta$Sh & MaxDD \\
+\midrule
+Full Feature Set & 47 & 0.6483 & +0.0132 & +0.0000 & 3.92\% & 1.376 & +0.720 & +0.000 & 7.74 \\
+$-$ Alt-Data (Vol/Liq/Credit) & 30 & 0.6649 & +0.0100 & -0.0032 & 3.58\% & 1.540 & +1.394 & +0.674 & 3.11 \\
+$-$ SMC/ICT Primitives & 39 & 0.6727 & -0.0047 & -0.0179 & 3.66\% & 1.394 & +0.992 & +0.272 & 7.76 \\
+$-$ Macro \& Positioning & 38 & 0.6927 & -0.0170 & -0.0301 & 5.64\% & 1.399 & +0.775 & +0.055 & 7.07 \\
+$-$ Microstructure (AFML) & 37 & 0.6596 & -0.0066 & -0.0198 & 3.56\% & 1.139 & +0.325 & -0.395 & 12.35 \\
+$-$ Causal HMM Regimes & 44 & 0.6910 & -0.0120 & -0.0252 & 4.02\% & 1.320 & +0.641 & -0.079 & 5.47 \\
+\bottomrule
+\end{tabular}
+\end{table*}
