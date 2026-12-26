@@ -11,6 +11,7 @@
 \usepackage[authoryear,round]{natbib}
 \usepackage{xcolor}
 \usepackage{float}
+\usepackage[section]{placeins}
 \usepackage{caption}
 \usepackage{tcolorbox}
 \usepackage{setspace}
@@ -20,6 +21,10 @@
 
 \linespread{1.05}
 \captionsetup{font=small,labelfont=bf,skip=4pt}
+\widowpenalty=10000
+\clubpenalty=10000
+\displaywidowpenalty=10000
+\raggedbottom
 
 \theoremstyle{remark}
 \newtheorem{remark}{Remark}
@@ -59,7 +64,7 @@ Kareem Said Ahmed Esa\\[1pt]
 
 \begin{abstract}
 \footnotesize
-Retail and semi-institutional market-structure rules grouped under Smart-Money Concepts and Inner Circle Trader heuristics (SMC/ICT) have recently entered the quantitative machine-learning literature, yet published backtests rely on single instruments, stylized transaction costs, and unsealed splits. We conduct a locally hash-sealed (\texttt{SHA-256}) retrospective holdout audit of deterministic, zero-repaint SMC/ICT primitives across 16 foreign-exchange, equity-index, and precious-metal instruments (2020--2026) using tick-archived indicative bid-ask spreads, broker commissions, audited overnight swaps, publication-lagged alternative data, and calibrated meta-labeling. Six previously observed instruments isolated from prior benchmark studies (\emph{Holdout-6}) had their 2025--2026 archive sealed locally until a \texttt{SHA-256} contract locked all features, estimators, cross-fitted out-of-fold (OOF) conformal sizing rules, and objective deployment gates. In the one-shot \emph{[Hash-Sealed Holdout]} 2025--2026 evaluation, our locked \emph{Holdout-6} equal-weight portfolio (\texttt{M1} Bagged Random Forest with inner \texttt{PurgedKFold} OOF Isotonic calibration and 90\% cross-fitted conformal throttling) earns modest positive returns across all four friction regimes (\texttt{PF} $1.126$, 95\% CI $[0.724, 1.552]$ base; $1.136$ recorded spread; $1.053$ full swap; standalone Sharpe $+0.397$, 95\% CI $[-0.974, +1.604]$) with zero simulated policy breaches yet zero Phase~1 passes across 24 historical-bar risk-twin scenarios, missing our locked alpha (\texttt{PF} $\ge 1.15$) and Sharpe ($\ge 0.70$) gates and producing an official \textbf{NO-GO} verdict. \emph{[Post-Hoc Sensitivity]} further shows that replacing bidirectional inner \texttt{PurgedKFold} OOF with strictly forward-only expanding-window OOF degrades holdout calibration ($\text{BSS}: +0.0083 \to -0.0159$; $\text{ECE}: 1.27\% \to 5.88\%$) and flips holdout returns negative (\texttt{PF} $0.957$, $-2.20\text{R}$, Sharpe $-0.179$), reinforcing \textbf{NO-GO}. Across both OOF designs, marginal 90\% cross-fitted conformal sets empirically collapse to zero positive singletons under asymmetric $2.5\text{R}$ payoffs (with $94.79\%$ holdout coverage driven by $85.1\%$ non-selective $\{0,1\}$ sets), acting purely as a uniform $0.50\times$ drawdown brake ($\Delta\text{Sharpe} = 0.000$), whereas drawdown reduction relative to volatility-matched unfiltered signals is statistically insignificant ($p = 0.266$--$0.511$). A partial ceteris paribus matched-$N$ \emph{[Post-Hoc Replication]} of the fixed $h = 6\text{h}$ target and probability-forecasting layer of \citet{oukhouya2026} on \texttt{XAUUSD} H1 yields coin-flip probability skill ($\text{Brier} \approx 0.250$) and negative returns under realistic friction.
+Retail market-structure rules grouped under Smart-Money Concepts and Inner Circle Trader heuristics (SMC/ICT) have recently entered financial machine learning, yet published backtests rely on single assets, stylized costs, and unsealed splits. We conduct a locally hash-sealed (\texttt{SHA-256}) retrospective holdout audit of deterministic, zero-repaint SMC/ICT primitives across 16 FX, equity-index, and gold instruments (2020--2026) using tick-archived indicative spreads, commissions, audited overnight swaps, publication-lagged alternative data, and calibrated meta-labeling. Six previously observed instruments isolated from prior benchmark studies (\emph{Holdout-6}) had their 2025--2026 archive sealed locally until a \texttt{SHA-256} contract locked all features, estimators, cross-fitted out-of-fold (OOF) conformal sizing rules, and deployment gates. In the one-shot \emph{[Hash-Sealed Holdout]} 2025--2026 test, our locked \emph{Holdout-6} equal-weight portfolio (\texttt{M1} Bagged Random Forest with inner \texttt{PurgedKFold} OOF Isotonic calibration and 90\% cross-fitted conformal throttling) earns modest positive returns across all four friction regimes (\texttt{PF} $1.126$, 95\% CI $[0.724, 1.552]$ base; $1.136$ recorded; $1.053$ full swap; standalone Sharpe $+0.397$, 95\% CI $[-0.974, +1.604]$) with zero simulated breaches yet zero Phase~1 passes across 24 risk-twin scenarios, missing our alpha ($\text{PF} \ge 1.15$) and Sharpe ($\ge 0.70$) gates for an official \textbf{NO-GO} verdict. \emph{[Post-Hoc Sensitivity]} shows that strictly forward-only expanding OOF degrades calibration ($\text{BSS}: +0.0083 \to -0.0159$; $\text{ECE}: 1.27\% \to 5.88\%$) and flips holdout returns negative (\texttt{PF} $0.957$, $-2.20\text{R}$, Sharpe $-0.179$), reinforcing \textbf{NO-GO}. Across both OOF designs, 90\% cross-fitted conformal sets empirically emit zero positive singletons under asymmetric $2.5\text{R}$ payoffs ($94.79\%$ coverage driven by $85.1\%$ $\{0,1\}$ sets), acting purely as a $0.50\times$ brake ($\Delta\text{Sharpe} = 0.000$), while matched-volatility drawdown gains are insignificant ($p = 0.266$--$0.511$). A partial matched-$N$ \emph{[Post-Hoc Replication]} of \citet{oukhouya2026} on \texttt{XAUUSD} H1 ($h = 6\text{h}$) yields coin-flip skill ($\text{Brier} \approx 0.250$) and negative returns under realistic friction.
 \end{abstract}
 
 \vspace{1pt}
@@ -99,7 +104,7 @@ This paper makes five specific contributions to financial data science and empir
 \item \textbf{Partial Ceteris Paribus Friction Audit of Prior Work:} Replicating the fixed $h = 6\text{h}$ binary target and probability-forecasting layer of \citet{oukhouya2026} on \texttt{XAUUSD} H1 under direct calibrated expected-value sizing across an identical matched-$N$ session universe ($N = 1{,}023$ dev, $238$ held-out, $2{,}766$ full) confirms coin-flip probability skill ($\text{Brier} \approx 0.250$, $\text{BSS} \approx 0.000$) and negative returns across every tested estimator once real spreads, commissions, and overnight swaps are imposed.
 \end{enumerate}
 
-The remainder of the paper proceeds as follows. Section~\ref{sec:lit} reviews multiple-testing governance, post-2024 reporting and conformal finance literature, and our structured audit of \citet{oukhouya2026}. Section~\ref{sec:data} documents the 16-asset tick archive, friction model, alternative-data publication lags, and anti-leakage controls. Section~\ref{sec:method} specifies the causal SMC/ICT primitives, stationary feature panel, calibrated meta-labeling, conformal collapse analysis, portfolio allocators, and dual-clock risk twin. Section~\ref{sec:dev} presents pre-seal 2020--2024 development results. Section~\ref{sec:blind} reports the sealed 2025--2026 blind holdout verdict alongside post-hoc ablations and the \texttt{XAUUSD} replication. Section~\ref{sec:disc} evaluates finite-sample power, limitations, and threats to validity, and Section~\ref{sec:conc} concludes.
+The remainder of the paper proceeds as follows. Section~\ref{sec:lit} reviews multiple-testing governance, post-2024 reporting and conformal finance literature, and our structured audit of \citet{oukhouya2026}. Section~\ref{sec:data} documents the 16-asset tick archive, friction model, alternative-data publication lags, and anti-leakage controls. Section~\ref{sec:method} specifies the causal SMC/ICT primitives, stationary feature panel, calibrated meta-labeling, conformal collapse analysis, portfolio allocators, and dual-clock risk twin. Section~\ref{sec:dev} presents pre-seal 2020--2024 development results. Section~\ref{sec:blind} reports the hash-sealed 2025--2026 holdout verdict alongside post-hoc ablations, forward-only OOF sensitivity, and the \texttt{XAUUSD} replication. Section~\ref{sec:disc} evaluates finite-sample power, limitations, and threats to validity, and Section~\ref{sec:conc} concludes.
 
 % ==============================================================================
 \section{Related Literature and Critical Audit of Prior SMC/ICT Models}
@@ -199,7 +204,7 @@ Table~\ref{tab:exp6_limits} audits 2025--2026 recorded spread coverage, normal v
 \subsection{Publication-Lagged Alternative Data and Anti-Leakage Governance}
 To evaluate whether macro-financial regime context improves structural price-action signals, we ingest four keyless institutional alternative-data feeds covering 2015--2026 alongside our baseline macro panel: (i) the nine-index CBOE implied-volatility complex (\texttt{VIX1D}, \texttt{VIX9D}, \texttt{VIX}, \texttt{VIX3M}, \texttt{VIX6M}, \texttt{VVIX}, \texttt{SKEW}, \texttt{VXN}, \texttt{GVZ}, lagged $+1$ business day), (ii) Federal Reserve H.4.1 Net Liquidity computed in verified billions of USD as $\text{WALCL}/1000 - \text{WTREGEN}/1000 - \text{RRPONTSYD}$ (range $[3{,}488.23,\; 7{,}127.76]$ Bn USD over 2016--2024; weekly series lagged $+2$ business days from Wednesday to Friday, daily reverse repo lagged $+1$ business day) plus bank reserves (\texttt{WRESBAL}), (iii) NY Fed money-market funding spreads (\texttt{SOFR}, \texttt{EFFR}, \texttt{SRF}, lagged $+1$ business day), and (iv) FRED corporate credit spreads (\texttt{BAA10Y}, \texttt{AAA10Y}, lagged $+1$ business day), supplemented by CFTC net open interest, BIS policy-rate and REER series, and U.S.\ Treasury yields/breakevens. Note that \texttt{VIX1D} launched in May 2022 ($73.65\%$ missing across 2015--2024), so it is excluded from core features rather than backfilled.
 
-Five non-negotiable governance invariants are verified automatically across all scripts by our 22-test verification suite: (1) zero \texttt{.bfill()} or \texttt{method="bfill"} anywhere in the repository; (2) strict publication lag $\text{available\_date} > \text{obs\_date}$ ($0$ lag violations across all four feeds); (3) a programmatic ban on feeding raw non-stationary levels (\texttt{VIX}, \texttt{WALCL}, \texttt{T10Y2Y}, \texttt{BAA10Y}, prices) to any classifier—only stationary differences, log-returns, ratios, rolling $z$-scores, or train-only fractionally differentiated series enter models; (4) zero \texttt{class\_weight="balanced"} in any research meta-model; and (5) automated causal truncation invariance confirming that truncating price and feature histories at \texttt{2023-06-15} alters prior values across all 36 SMC primitives and stationary transforms by $\le 10^{-12}$.
+Five non-negotiable governance invariants are verified automatically across all scripts by our 23-test verification suite: (1) zero \texttt{.bfill()} or \texttt{method="bfill"} anywhere in the repository; (2) strict publication lag $\text{available\_date} > \text{obs\_date}$ ($0$ lag violations across all four feeds); (3) a programmatic ban on feeding raw non-stationary levels (\texttt{VIX}, \texttt{WALCL}, \texttt{T10Y2Y}, \texttt{BAA10Y}, prices) to any classifier—only stationary differences, log-returns, ratios, rolling $z$-scores, or train-only fractionally differentiated series enter models; (4) zero \texttt{class\_weight="balanced"} in any research meta-model; and (5) automated causal truncation invariance confirming that truncating price and feature histories at \texttt{2023-06-15} alters prior values across all 36 SMC primitives and stationary transforms by $\le 10^{-12}$.
 
 % ==============================================================================
 \section{Methodology}
@@ -259,7 +264,7 @@ For every primary trade $i$, the binary meta-label is $y_i = \mathbb{I}(r_{i,1\t
 \label{eq:weights}
 w_i = N \cdot \frac{\tilde{w}_i}{\sum_{j=1}^{N}\tilde{w}_j}, \qquad \tilde{w}_i = u_i \left(\frac{1 - c}{U_N} U_i + c\right), \qquad U_i = \sum_{j=1}^{i} u_j.
 \end{equation}
-Within every semi-annual expanding walk-forward block (2022-H1 through 2024-H2 in development; 2025-H1 through 2026-H2 in blind holdout), training events satisfy $t_{1,i} < \text{test\_start} - 5\text{ BDays}$ (purging overlapping trades plus a five-business-day embargo). Median imputation (\texttt{SimpleImputer}) and standardization (\texttt{StandardScaler}) fit strictly inside each training fold. We evaluate three estimators with zero class reweighting:
+Within every semi-annual expanding walk-forward block (2022-H1 through 2024-H2 in development; 2025-H1 through 2026-H2 in the hash-sealed holdout), training events satisfy $t_{1,i} < \text{test\_start} - 5\text{ BDays}$ (purging overlapping trades plus a five-business-day embargo). Median imputation (\texttt{SimpleImputer}) and standardization (\texttt{StandardScaler}) fit strictly inside each training fold. We evaluate three estimators with zero class reweighting:
 \begin{itemize}\setlength{\itemsep}{1pt}
 \item \texttt{M1} (\emph{Bagged Random Forest}, \citealt{breiman2001}): 200 trees, \texttt{max\_depth=3}, \texttt{min\_weight\_fraction\_leaf=0.05}, \texttt{max\_features="sqrt"}, \texttt{max\_samples} $= \text{clip}(\bar{u}, 0.25, 0.999)$, \texttt{class\_weight=None}.
 \item \texttt{M2} (\emph{Bagged ElasticNet}): 20 bagged logistic regressions ($\ell_1/\ell_2$ ratio $0.5$, $C = 0.25$, \texttt{max\_samples} $= \bar{u}$).
@@ -425,7 +430,7 @@ Leave-One-Group-Out (LOGO) feature ablation on the full 47-feature panel during 
 \label{sec:dev_s3a}
 Panel~B of Table~\ref{tab:s2_s3a_summary} reports the Stage~3A allocator shootout on \emph{Holdout-6} (\texttt{M1} + Cross-Fitted OOF Conformal 90\%) across 2023--2024 causally rebalanced sessions (max dual-clock MtM telescoping error $8.88\times 10^{-15}$). Naive $1/N$ Equal Weight (\texttt{EW}) dominates every sophisticated risk optimizer on risk-adjusted efficiency: Sharpe $+1.711$, Calmar $+2.535$, MaxDD $2.95\text{R}$, and daily $\text{ES}_{0.95} = 0.5185\text{R}$, outperforming \texttt{CVaR LP} (Sharpe $+1.626$, Calmar $+2.377$, MaxDD $3.03\text{R}$), Inverse Volatility ($+1.553$), and Marchenko--Pastur Denoised Hierarchical Risk Parity (\texttt{HRP}, $+1.471$, where $5$ of $6$ eigenvalues fell below the random-matrix upper bound $e_{\max} = 1.1919$). This ranking echoes \citet{demiguel2009}: with six sparse trade streams, covariance and tail-quantile estimation error swamps theoretical optimization gains—confirmed by an allocator-selection CSCV $\text{PBO}$ of $0.80$. Locking zero-parameter \texttt{1/N EW} eliminates allocator overfitting prior to the holdout audit.
 
-Inside the pre-seal Dual-Clock Digital Twin across 28 cells ($56{,}000$ Monte Carlo paths), \texttt{CPPI} ($1\%$ cap, $k = 0.15$) recorded zero simulated policy breaches everywhere (max daily DD $1.32\%$, static DD $2.89\%$). Because double-attenuated conservative sizing ($s_t^{\text{base}} \approx 0.25$--$0.50$ halved again by conformal throttling to $\approx 0.15\%$--$0.25\%$ risk per trade) stalled accounts in Phase~2 with low 90-day pass rates ($4.45\%$--$11.65\%$) and negative net EV ($-$\$58.43 to $-$\$154.78), we pre-registered both Conservative S3A and Normalized CPPI ($1\%$ cap) modes for the blind holdout.
+Inside the pre-seal Dual-Clock Digital Twin across 28 cells ($56{,}000$ Monte Carlo paths), \texttt{CPPI} ($1\%$ cap, $k = 0.15$) recorded zero simulated policy breaches everywhere (max daily DD $1.32\%$, static DD $2.89\%$). Because double-attenuated conservative sizing ($s_t^{\text{base}} \approx 0.25$--$0.50$ halved again by conformal throttling to $\approx 0.15\%$--$0.25\%$ risk per trade) stalled accounts in Phase~2 with low 90-day pass rates ($4.45\%$--$11.65\%$) and negative net EV ($-$\$58.43 to $-$\$154.78), we locked both Conservative S3A and Normalized CPPI ($1\%$ cap) modes for the hash-sealed holdout.
 
 
 % ==============================================================================
@@ -462,7 +467,7 @@ RAW Unfiltered (Recorded) & 288 & 33.33 & 0.956 & -8.50 & -0.192 & 36.40 & -0.11
 RAW Unfiltered ($2\times$ Stressed) & 288 & 33.33 & 0.888 & -22.94 & -0.517 & 45.53 & -0.258 & Ctrl. & Neg. \\
 RAW Unfiltered (Full Swap) & 288 & 33.33 & 0.892 & -21.68 & -0.490 & 44.65 & -0.248 & Ctrl. & Neg. \\
 \midrule
-\multicolumn{10}{@{}l}{\textit{Panel B: Annual Blind Breakdown (2025 vs.\ 2026; Separate Rows for M1+Conf90 and Unfiltered RAW)}} \\
+\multicolumn{10}{@{}l}{\textit{Panel B: Annual Holdout Breakdown (2025 vs.\ 2026; Separate Rows for M1+Conf90 and Unfiltered RAW)}} \\
 \addlinespace[4pt]
 \midrule
 Year / Model & Act. & WR\% & PF 1x & PF Rec & PF Sw. & Tot.\ R & Sh.\ 1x & MaxDD & Cal.\ 1x \\
@@ -472,7 +477,7 @@ Year / Model & Act. & WR\% & PF 1x & PF Rec & PF Sw. & Tot.\ R & Sh.\ 1x & MaxDD
 2026 --- M1+Conf90 & 60 & 38.33 & 1.256 & 1.271 & 1.191 & +2.97 & +0.771 & 4.41 & +0.705 \\
 2026 --- RAW Unfiltered & 132 & 37.12 & 1.090 & 1.104 & 1.031 & +7.75 & +0.347 & 33.47 & +0.242 \\
 \midrule
-\multicolumn{10}{@{}l}{\textit{Panel C: Per-Asset 2025--2026 Blind Breakdown (M1+Conf90) with 5-Asset LOAO Portfolio Sensitivity ($1\times$ Base)}} \\
+\multicolumn{10}{@{}l}{\textit{Panel C: Per-Asset 2025--2026 Holdout Breakdown (M1+Conf90) with 5-Asset LOAO Portfolio Sensitivity ($1\times$ Base)}} \\
 \addlinespace[4pt]
 \midrule
 Instrument & Act. & WR\% & PF 1x & PF Sw. & Asset R & Sh.\ 1x & MaxDD & LOAO PF & LOAO R \\
@@ -551,7 +556,7 @@ Panel~B of Table~\ref{tab:r3_sensitivity} isolates execution spread timing acros
 
 \subsection{Partial Ceteris Paribus Matched-$N$ Replication of Prior Work on Gold}
 \label{sec:blind_exp2}
-\emph{[Post-Hoc Replication]} To test whether realistic execution friction explains the stark divergence between our multi-asset blind verdict and the $46.7\%$ return / $1.18$ Sharpe development headline reported by \citet{oukhouya2026}, we perform a \emph{partial ceteris paribus matched-$N$ replication} of their fixed $h = 6\text{h}$ binary target and probability-forecasting layer on \texttt{XAUUSD} H1 under direct calibrated expected-value sizing. We explicitly term this replication \emph{partial} because it isolates their directional SMC feature set, fixed 6-hour horizon target, class-weighted XGBoost + Isotonic calibrator, and cost assumptions while using direct calibrated expected-value bet sizing rather than their exact per-trade CVaR linear-program loop and using Exness Raw tick-archived bars rather than their proprietary OHLC feed. Both cost regimes share the exact same event universe (07:00--20:59 UTC excluding rollover): $N = 1{,}023$ in the paper development window (January 2023--May 2025), $N = 238$ in the paper held-out window (June--December 2025), and $N = 2{,}766$ across the full July 2020--December 2026 sample.
+\emph{[Post-Hoc Replication]} To test whether realistic execution friction explains the stark divergence between our multi-asset holdout verdict and the $46.7\%$ return / $1.18$ Sharpe development headline reported by \citet{oukhouya2026}, we perform a \emph{partial ceteris paribus matched-$N$ replication} of their fixed $h = 6\text{h}$ binary target and probability-forecasting layer on \texttt{XAUUSD} H1 under direct calibrated expected-value sizing. We explicitly term this replication \emph{partial} because it isolates their directional SMC feature set, fixed 6-hour horizon target, class-weighted XGBoost + Isotonic calibrator, and cost assumptions while using direct calibrated expected-value bet sizing rather than their exact per-trade CVaR linear-program loop and using Exness Raw tick-archived bars rather than their proprietary OHLC feed. Both cost regimes share the exact same event universe (07:00--20:59 UTC excluding rollover): $N = 1{,}023$ in the paper development window (January 2023--May 2025), $N = 238$ in the paper held-out window (June--December 2025), and $N = 2{,}766$ across the full July 2020--December 2026 sample.
 
 \input{tables/tab2_exp2_oukhouya_replication.tex}
 
@@ -574,8 +579,10 @@ Our empirical audit exposes six structural limitations and methodological lesson
 Why did a $+0.619$ blind Sharpe lift over volatility-matched \texttt{RAW} fail to reach statistical significance ($p = 0.303$, Memmel $z = +1.08$)? The answer follows directly from asymptotic Sharpe-ratio variance \citep{jobson1981,memmel2003,ledoit2008}. Over our blind span $T_0 \approx 1.955$ years, the observed paired standard error of the annualized Sharpe difference is $\text{SE}_0(\Delta\text{SR}) = \Delta\text{SR} / z_{\text{JKM}} = 0.6186 / 1.081 \approx 0.572$ (consistent with the moving block-bootstrap $95\%$ CI $[-0.525, +1.619]$). To achieve $80\%$ statistical power ($z_{0.80} = 0.842$) at two-sided $\alpha = 0.05$ ($z_{0.975} = 1.96$) for detecting a genuine Sharpe lift of $\Delta\text{SR} = 0.60$, the required out-of-sample evaluation span scales quadratically as
 \begin{equation}
 \label{eq:power}
-T_{\text{req}} = T_0 \cdot \left(\frac{(z_{0.975} + z_{0.80})\,\text{SE}_0(\Delta\text{SR})}{\Delta\text{SR}}\right)^2
-= 1.955 \cdot \left(\frac{(1.96 + 0.842)\times 0.57}{0.60}\right)^2 \approx 7.08 \times 1.955 \approx 13.8\text{ years},
+T_{\text{req}}
+= T_0 \left(\frac{(z_{0.975} + z_{0.80})\,\text{SE}_0(\Delta\text{SR})}{\Delta\text{SR}}\right)^{\!2}
+= 1.955 \left(\frac{2.802 \times 0.57}{0.60}\right)^{\!2}
+\approx 13.8\text{ years},
 \end{equation}
 or roughly $14$ years of continuous blind trading. Consequently, a two-year holdout has ample power to expose catastrophic drawdown blowups ($p = 0.0008$ vs.\ unfiltered \texttt{RAW}) and to enforce disciplined commercial rejection (\textbf{NO-GO}), yet cannot confirm moderate meta-labeling Sharpe lifts ($\Delta\text{SR} \approx 0.60$) at $5\%$ significance.
 
@@ -586,7 +593,7 @@ The LOGO ablation in Section~\ref{sec:dev_s2} highlights a subtle pitfall in mod
 Four of the six \emph{Holdout-6} instruments carry \texttt{H4} cost-to-ATR ratios above $6\%$ (\texttt{EURCHF} $8.44\%$, \texttt{AUDNZD} $8.35\%$, \texttt{EU50} $6.60\%$, \texttt{NZDCAD} $6.05\%$), creating a steep structural headwind for intraday-to-swing discretionary heuristics. In addition, Table~\ref{tab:exp6_limits} discloses incomplete tick-archive spread coverage on \texttt{CADCHF} ($36.4\%$ non-zero bars) and \texttt{USDJPY} \texttt{M30} ($12.3\%$ non-zero bars), forcing conservative floor fallbacks on missing bars. Equally important is a modeling caveat regarding Gate~3: although our Dual-Clock Digital Twin enforces worst-case intrabar \texttt{SL-First} fills and nine concurrent risk shields across 4-hour and 30-minute bars, bar-level simulation does \emph{not} model weekend price gaps past stop orders, sudden central-bank liquidity vacuums, stop-loss execution slippage beyond bar bounds, partial fills, or broker order rejections during flash volatility. Zero simulated breaches across 24 historical-bar scenarios therefore verifies internal shield discipline rather than guaranteeing zero live breach risk.
 
 \paragraph{4. Temporal Holdout Scope and Indirect Feature-Selection Exposure.}
-Two scope boundaries deserve transparent disclosure. First, the six \emph{Holdout-6} instruments were previously observed in earlier multi-asset research; only their 2025--2026 calendar data remained strictly sealed prior to pre-registration. Our blind audit therefore tests \emph{temporal out-of-sample generalization} into a locked future window rather than cross-sectional transfer to unseen asset classes. Second, ONC/CFI cluster pruning used 2020--2021 events inside the 2020--2024 development partition, creating minor indirect feature-selection exposure across early folds of 2022--2024 CPCV while preserving complete zero exposure to 2025--2026 blind data.
+Two scope boundaries deserve transparent disclosure. First, the six \emph{Holdout-6} instruments were previously observed in earlier multi-asset research; only their 2025--2026 calendar data remained strictly isolated prior to local hash sealing. Our holdout audit therefore tests \emph{temporal out-of-sample generalization} into an isolated future window rather than cross-sectional transfer to unseen asset classes. Second, ONC/CFI cluster pruning used 2020--2021 events inside the 2020--2024 development partition, creating minor indirect feature-selection exposure across early folds of 2022--2024 CPCV while preserving complete zero exposure to 2025--2026 blind data.
 
 \paragraph{5. Vindication of the Pre-Unseal PBO Warning and Asset Concentration.}
 Prior to unsealing 2025--2026 data, the combinatorial overfitting metric of \citet{bailey2017pbo} flagged $\text{PBO} = 0.267$ against our strict $0.250$ threshold, which we overrode transparently rather than tuning away. The blind outcome vindicated that warning: standalone Sharpe dropped from $+1.370$ in development to $+0.397$ in blind holdout, profitable assets fell from $6/6$ to $3/6$, and LOAO concentration revealed that omitting \texttt{EU50} eliminated virtually all blind profit ($+0.03\text{R}$, $\text{PF} = 1.001$). Respecting borderline PBO warnings strictly as hard stop gates is justified when sample sizes are modest.
@@ -617,13 +624,14 @@ The author declares no financial or non-financial competing interests.
 Not applicable; all analyses rely exclusively on anonymized historical financial market prices and publicly available macroeconomic series.
 
 \paragraph{Data and Code Availability.}
-All historical market price data originate from publicly downloadable Exness Raw Spread tick archives (\url{https://ticks.ex2archive.com}) and keyless public institutional feeds (CBOE volatility indices, Federal Reserve H.4.1/FRED, NY Fed Reference Rates, BIS, and CFTC). Full Python replication scripts, the one-command master runner (\texttt{paper\_package/scripts/reproduce\_all.py}), immutable local contract files, complete trade-level replication records (\texttt{paper\_package/data/trade\_level\_holdout6\_2020\_2026.csv}, $1{,}049$ events), statistical ablation outputs, and the automated unit-test suite are publicly archived at \url{https://github.com/MrTornado9/smc-friction-preregistered-audit} (tagged \texttt{v1.1.0}; archival Zenodo DOI to be minted separately upon release).
+All historical market price data originate from publicly downloadable Exness Raw Spread tick archives (\url{https://ticks.ex2archive.com}) and keyless public institutional feeds (CBOE volatility indices, Federal Reserve H.4.1/FRED, NY Fed Reference Rates, BIS, and CFTC). Full Python replication scripts, the one-command master runner (\nolinkurl{paper_package/scripts/reproduce_all.py}), immutable local contract files, complete trade-level replication records (\nolinkurl{paper_package/data/trade_level_holdout6_2020_2026.csv}, $1{,}049$ events), statistical ablation outputs, and the 23-test automated verification suite are publicly archived at \url{https://github.com/MrTornado9/smc-friction-preregistered-audit} (tagged \texttt{v1.1.0}; archival Zenodo DOI to be minted separately upon release).
 
 % ==============================================================================
 \bibliographystyle{plainnat}
 \bibliography{references}
 
 % ==============================================================================
+\clearpage
 \appendix
 
 \section{Local Hash-Sealed Contract, Semi-Annual Refit Audit, and Robustness Tables}
@@ -704,7 +712,7 @@ Exp~4 (2020--24): VB vs.\ TB (24h, 10 Assets) & $\Delta\text{Sharpe}$ & 0.0724 &
 
 \begin{table}[htbp]
 \centering
-\caption{\emph{[Post-Hoc Robustness]} Complete 6-Asset Leave-One-Asset-Out (LOAO) Audit on 2025--2026 Blind \emph{Holdout-6} (\texttt{M1+Conf90}, $1\times$ Base Cost; Full 6-Asset Portfolio $= +3.08\text{R}$, $\text{PF} = 1.126$).}
+\caption{\emph{[Post-Hoc Robustness]} Complete 6-Asset Leave-One-Asset-Out (LOAO) Audit on 2025--2026 Sealed \emph{Holdout-6} (\texttt{M1+Conf90}, $1\times$ Base Cost; Full 6-Asset Portfolio $= +3.08\text{R}$, $\text{PF} = 1.126$).}
 \label{tab:app_loao}
 \footnotesize
 \setlength{\tabcolsep}{4.5pt}
@@ -754,7 +762,7 @@ ID & Stage & Hypothesis / Cohort & Legs & Headline Outcome ($1\times$ Base Unles
 \section{Complete 24-Cell Dual-Clock Digital Twin and Secondary Benchmark Control}
 \label{app:twin}
 
-Table~\ref{tab:app_twin24} presents all 24 pre-registered historical-bar Digital Twin scenarios on \emph{Holdout-6} (2025--2026), and Table~\ref{tab:app_mc} summarizes the 8 pre-registered 2,000-path block-bootstrap Monte Carlo stress cells. Table~\ref{tab:app_jpy} documents the read-only secondary \emph{Benchmark Control} (\texttt{USDJPY}/\texttt{GBPJPY} tick-volume bars, \texttt{M2} Bagged ElasticNet + Platt + Denoised HRP).
+Table~\ref{tab:app_twin24} presents all 24 hash-sealed historical-bar Digital Twin scenarios on \emph{Holdout-6} (2025--2026), and Table~\ref{tab:app_mc} summarizes the 8 hash-sealed 2,000-path block-bootstrap Monte Carlo stress cells. Table~\ref{tab:app_jpy} documents the read-only secondary \emph{Benchmark Control} (\texttt{USDJPY}/\texttt{GBPJPY} tick-volume bars, \texttt{M2} Bagged ElasticNet + Platt + Denoised HRP).
 
 \begin{table}[htbp]
 \centering

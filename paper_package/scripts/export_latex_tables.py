@@ -328,7 +328,7 @@ def build_all() -> None:
         "\\multicolumn{12}{@{}l}{\\textit{Panel B: Execution Spread-Timing Sensitivity on 2025--2026 Sealed Holdout-6 (126 Active Trades; 90.5\\% Identical Entry vs.\\ Signal Cost)}} \\\\",
         "\\addlinespace[3pt]",
         "\\midrule",
-        "\\multicolumn{4}{@{}l}{Spread Cost Rule} & \\multicolumn{2}{r}{Act.} & \\multicolumn{1}{r}{WR\\%} & \\multicolumn{1}{r}{PF} & \\multicolumn{1}{r}{Tot.\\ R} & \\multicolumn{1}{r}{Sh.\\ NY} & \\multicolumn{1}{r}{MaxDD} & \\multicolumn{1}{r}{Calmar} \\\\",
+        "\\multicolumn{5}{@{}l}{Spread Cost Rule} & \\multicolumn{1}{r}{Act.} & \\multicolumn{1}{r}{WR\\%} & \\multicolumn{1}{r}{PF} & \\multicolumn{1}{r}{Tot.\\ R} & \\multicolumn{1}{r}{Sh.\\ NY} & \\multicolumn{1}{r}{MaxDD} & \\multicolumn{1}{r}{Calmar} \\\\",
         "\\midrule",
     ]
     for rk, rlbl in (
@@ -339,7 +339,7 @@ def build_all() -> None:
     ):
         rm = ab["regimes_blind_m1_conf90"][rk]
         t7_lines.append(
-            f"\\multicolumn{{4}}{{@{{}}l}}{{{rlbl}}} & \\multicolumn{{2}}{{r}}{{{rm['n_active']}}} & "
+            f"\\multicolumn{{5}}{{@{{}}l}}{{{rlbl}}} & \\multicolumn{{1}}{{r}}{{{rm['n_active']}}} & "
             f"\\multicolumn{{1}}{{r}}{{{rm['wr_pct']:.2f}\\%}} & \\multicolumn{{1}}{{r}}{{{rm['pf']:.3f}}} & "
             f"\\multicolumn{{1}}{{r}}{{{rm['total_r']:+.2f}}} & \\multicolumn{{1}}{{r}}{{{rm['sharpe']:+.3f}}} & "
             f"\\multicolumn{{1}}{{r}}{{{rm['max_dd_r']:.2f}}} & \\multicolumn{{1}}{{r}}{{{rm['calmar']:.3f}}} \\\\"
