@@ -83,7 +83,7 @@ Get-Content .\reports\v18_stage3b_preregistration.sha256
 │   ├── tables/                            # 9 publication-ready booktabs .tex tables
 │   ├── figures/                           # 9 vector PDF + 300 DPI PNG figures
 │   ├── PAPER_DATA_APPENDIX.md             # Consolidated numeric data appendix
-│   └── manuscript/                        # Overleaf-ready main.tex, references.bib (45 refs), audit script
+│   └── manuscript/                        # Overleaf-ready main.tex, references.bib (45 refs), main.pdf (43 pp.), audit script
 ├── DATA_MANIFEST.md                       # Complete keyless data provenance & publication lag manifest
 ├── requirements.txt                       # Exact pinned core scientific libraries
 ├── CITATION.cff                           # Machine-readable citation metadata (v1.2.0)
