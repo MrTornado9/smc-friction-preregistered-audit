@@ -3,7 +3,7 @@
 **Author:** Kareem Said Ahmed Esa  
 Department of Bioinformatics, Faculty of Artificial Intelligence, Delta University for Science and Technology, Egypt  
 **Contact:** `ahuesa7@gmail.com`  
-**Release:** `v1.2.0` (December 2026 — Revision R4)
+**Release:** `v1.2.1` (December 2026 — Preprint-Ready Final Release)
 
 ---
 
@@ -86,7 +86,7 @@ Get-Content .\reports\v18_stage3b_preregistration.sha256
 │   └── manuscript/                        # Overleaf-ready main.tex, references.bib (45 refs), main.pdf (43 pp.), audit script
 ├── DATA_MANIFEST.md                       # Complete keyless data provenance & publication lag manifest
 ├── requirements.txt                       # Exact pinned core scientific libraries
-├── CITATION.cff                           # Machine-readable citation metadata (v1.2.0)
+├── CITATION.cff                           # Machine-readable citation metadata (v1.2.1)
 ├── LICENSE                                # MIT (code) + CC-BY-4.0 note (manuscript & figures)
 └── .gitattributes                         # Binary / -text rules preserving SHA-256 across OSes
 ```
