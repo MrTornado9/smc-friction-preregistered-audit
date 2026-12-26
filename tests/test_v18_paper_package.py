@@ -23,12 +23,13 @@ from __future__ import annotations
 import ast
 import hashlib
 import json
+import os
 import re
 import unittest
 from pathlib import Path
 
-from v18_config import LAB_ROOT, REPORTS_DIR
-
+LAB_ROOT = Path(os.environ.get("AURION_V18_ROOT", str(Path(__file__).resolve().parents[1])))
+REPORTS_DIR = LAB_ROOT / "reports"
 PKG_ROOT = LAB_ROOT / "paper_package"
 EXPECTED_SHA256 = "22869ae3bea4c8ad115fa3013ce62439179eb36c4c5da2e306d8f00c27a2b0a3"
 
@@ -80,6 +81,11 @@ class TestV18PaperPackage(unittest.TestCase):
                         self.fail(f"Forbidden class_weight='balanced' in {py.name}")
             for bad_tok in ("mt5.login(", "password=", "api_key=", "TELEGRAM_BOT_TOKEN"):
                 self.assertNotIn(bad_tok, src, f"Forbidden secret token {bad_tok} in {py.name}")
+            # Enforce zero hardcoded host Windows paths across all portable paper_package scripts!
+            self.assertNotIn("C:\\Users\\", src, f"Hardcoded host path found in {py.name}")
+        audit_py = PKG_ROOT / "manuscript" / "build_and_audit_overleaf.py"
+        if audit_py.exists():
+            self.assertNotIn("C:\\Users\\", audit_py.read_text(encoding="utf-8"), "Hardcoded host path in build_and_audit_overleaf.py")
 
     def test_02_parity_ram_and_exp_outputs(self) -> None:
         meta = json.loads((PKG_ROOT / "data" / "paper_experiments_meta.json").read_text(encoding="utf-8"))
@@ -229,20 +235,23 @@ class TestV18PaperPackage(unittest.TestCase):
         self.assertEqual(r3["original_sha256_seal_verified"], EXPECTED_SHA256)
         self.assertLess(float(r3["peak_ram_mb"]), 1024.0)
 
-        # Verify sealed baseline parity & exact linear == higher invariance in 2025-2026
+        # Verify sealed baseline parity & exact linear == higher invariance across all 3 modes in 2025-2026
         sb = r3["audit_a_forward_oof_and_quantile"]["summary_blind"]
-        lin = sb["PURGED_KFOLD"]["calibrators"]["ISOTONIC"]["quantile_methods"]["linear"]
-        hi = sb["PURGED_KFOLD"]["calibrators"]["ISOTONIC"]["quantile_methods"]["higher"]
-        self.assertEqual(lin["1x"]["n_active"], 126)
-        self.assertAlmostEqual(lin["1x"]["pf"], 1.126, delta=1e-3)
-        self.assertEqual(lin["1x"], hi["1x"])
-        self.assertEqual(lin["n_conf1"], 0)
+        for mk in ("PURGED_KFOLD", "NESTED_PURGED_KFOLD", "NESTED_FORWARD_EXPANDING"):
+            lin = sb[mk]["calibrators"]["ISOTONIC"]["quantile_methods"]["linear"]
+            hi = sb[mk]["calibrators"]["ISOTONIC"]["quantile_methods"]["higher"]
+            self.assertEqual(lin["1x"], hi["1x"], f"linear vs higher mismatch in {mk}")
+            self.assertEqual(lin["verdict"], "NO_GO")
+        lin_hs = sb["PURGED_KFOLD"]["calibrators"]["ISOTONIC"]["quantile_methods"]["linear"]
+        self.assertEqual(lin_hs["1x"]["n_active"], 126)
+        self.assertAlmostEqual(lin_hs["1x"]["pf"], 1.126, delta=1e-3)
+        self.assertEqual(lin_hs["n_conf1"], 0)
 
-        # Verify forward-only expanding OOF produces valid NO_GO audit & realistic ECE (< 100%)
-        fwd = sb["FORWARD_EXPANDING"]["calibrators"]["ISOTONIC"]
-        self.assertLess(fwd["ece_pct"], 25.0)
-        self.assertEqual(fwd["quantile_methods"]["linear"]["verdict"], "NO_GO")
-        self.assertEqual(fwd["quantile_methods"]["linear"]["n_conf1"], 0)
+        # Verify truly nested forward-only expanding OOF verified all 4 inner folds per block & realistic ECE
+        nf = sb["NESTED_FORWARD_EXPANDING"]
+        self.assertLess(nf["calibrators"]["ISOTONIC"]["ece_pct"], 25.0)
+        for blk in nf["blocks"]:
+            self.assertEqual(blk["n_inner_folds_verified"], 4)
 
         # Verify pre-entry signal-bar spread matches locked PF within 0.002
         ab = r3["audit_b_spread_timing"]["regimes_blind_m1_conf90"]
@@ -252,10 +261,14 @@ class TestV18PaperPackage(unittest.TestCase):
             delta=0.002,
         )
 
-        # Verify blind 95% CIs are well-formed (ECE < 25%) and trade CSV SHA-256 matches
+        # Verify blind 95% CIs (CITL & Debiased L2 ECE properly cover their own point estimates!)
         ac = r3["audit_c_blind_bootstrap_cis"]
+        self.assertLessEqual(ac["citl_pct"]["ci95"][0], ac["citl_pct"]["obs"])
+        self.assertGreaterEqual(ac["citl_pct"]["ci95"][1], ac["citl_pct"]["obs"])
+        self.assertLessEqual(ac["ece_l2_debiased_pct"]["ci95"][0], ac["ece_l2_debiased_pct"]["obs"])
+        self.assertGreaterEqual(ac["ece_l2_debiased_pct"]["ci95"][1], ac["ece_l2_debiased_pct"]["obs"])
         self.assertLess(ac["ece_pct"]["obs"], 10.0)
-        self.assertLess(ac["ece_pct"]["ci95"][1], 25.0)
+        self.assertLess(ac["ece_pct"]["upper95_onesided"], 25.0)
         self.assertEqual(len(r3["audit_d_fold_pbe_reconciliation"]), 4)
         self.assertEqual(len(r3["audit_e_contract_specs_16"]), 16)
 

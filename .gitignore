@@ -7,3 +7,5 @@ __pycache__/
 *.blg
 *.out
 .DS_Store
+paper_package/manuscript/overleaf_bundle/
+paper_package/manuscript/overleaf_bundle_*.zip

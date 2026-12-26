@@ -16,6 +16,7 @@ import gc
 import hashlib
 import json
 import math
+import os
 import sys
 import warnings
 from datetime import datetime, timezone
@@ -34,7 +35,7 @@ from sklearn.metrics import brier_score_loss, log_loss
 from sklearn.preprocessing import StandardScaler
 from xgboost import XGBClassifier
 
-LAB_ROOT = Path(r"C:\Users\hp\Desktop\Aurion_v18_AltData_SMC_AI")
+LAB_ROOT = Path(os.environ.get("AURION_V18_ROOT", str(Path(__file__).resolve().parents[2])))
 if str(LAB_ROOT) not in sys.path:
     sys.path.insert(0, str(LAB_ROOT))
 

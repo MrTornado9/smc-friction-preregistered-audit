@@ -1,6 +1,6 @@
 # Causal Multi-Asset Audit Framework — Master Paper Data Appendix
 
-- **Generated (UTC):** `2026-12-26T19:07:01.289562+00:00`
+- **Generated (UTC):** `2026-12-26T21:05:24.535988+00:00`
 - **Original Stage 3B SHA-256 Seal Verified Unchanged:** `22869ae3bea4c8ad115fa3013ce62439179eb36c4c5da2e306d8f00c27a2b0a3`
 - **Official Blind Verdict (`[PRE-REGISTERED BLIND]`):** **`NO_GO`** (unchanged; post-hoc ablations do NOT overturn this verdict)
 - **Peak RAM:** `226.72 MB` (`< 1,024 MB`)
@@ -126,13 +126,14 @@
 | GBPJPY | M30 (VB) | 3.17% | 100.0% | 505 | $2.47 | $3.71 | $63.04 | $3.09 | $7.00 |
 | XAUUSD | H1 | 1.45% | 100.0% | 0 | $3.70 | $10.00 | --- | $6.30 | $7.00 |
 
-## Revision R3 — Reviewer #2 Sensitivity Audits & Trade-Level Export
+## Revision R4 — Truly Nested Causal OOF Audits, Debiased Calibration CIs & Trade-Level Export
 
-- **Trade-Level CSV Export:** `paper_package/data/trade_level_holdout6_2020_2026.csv` (`1049` rows across 2020–2026; `288` holdout rows, `126` active, `PF = 1.126`, `Total R = +3.0777`, `SHA-256 = e074ebaaf3cbdadcb0e823aaddbe2eb3514bdf5bf3fb5f8493dc20cd900af775`).
-- **Forward-Only Expanding OOF (2025–2026 Holdout, Isotonic):** `Brier = 0.2266`, `BSS = -0.0159`, `ECE = 5.88%`, `PF 1x = 0.957`, `Total R = -2.20`, `Sharpe = -0.179`, `{1} = 0`, Verdict = `NO_GO`.
-- **Conformal Quantile Order Statistic (`higher` vs `linear`, Sealed Holdout):** Bit-for-bit identical (`Act=126`, `PF=1.126`, `R=+3.08`, `Sh=+0.397`, `{1}=0`, `cov=94.79%`).
+- **Trade-Level CSV Export:** `paper_package/data/trade_level_holdout6_2020_2026.csv` (`1049` rows across 2020–2026; `288` holdout rows, `126` active, `PF = 1.126`, `Total R = +3.0777`, `SHA-256 = 41f80d88f6259d0a78bea285522dc2c897df33ad96ef9e8ade8bb91736a8b756`).
+- **Truly Nested PurgedKFold OOF (2025–2026 Holdout, Isotonic):** `Brier = 0.2230`, `BSS = +0.0004`, `ECE = 3.99%`, `PF 1x = 1.151`, `Total R = +3.34`, `Sharpe = +0.428`, `{1} = 0`, Verdict = `NO_GO`.
+- **Truly Nested Forward-Only Expanding OOF (2025–2026 Holdout, Isotonic):** `Brier = 0.2320`, `BSS = -0.0397`, `ECE = 6.41%`, `PF 1x = 0.883`, `Total R = -5.33`, `Sharpe = -0.500`, `{1} = 2`, Verdict = `NO_GO`.
+- **Conformal Quantile Order Statistic (`higher` vs `linear`, All 3 Modes in Holdout):** Bit-for-bit identical trade counts, coverage, PF, Total R, and Sharpe.
 - **Pre-Entry Signal-Bar Spread Sensitivity:** `PF = 1.126` (`mean |diff| = 0.00022R`, `90.48%` identical costs); pre-entry P90 stress `PF = 1.122`.
-- **Holdout 95% Bootstrap CIs (`B=5,000, b=5`):** Brier `0.2213 [0.2041, 0.2399]`, BSS `+0.0083 [-0.0188, 0.0332]`, ECE `1.27% [1.34, 7.97]`, PF 1x `1.126 [0.724, 1.552]`, Win Rate `36.51%` (Wilson `[28.62, 45.2]`).
+- **Holdout 95% CIs (`B=5,000, b=5`):** Brier `0.2213 [0.2041, 0.2399]`, BSS `+0.0083 [-0.0188, 0.0332]`, CITL `-1.27% [-6.62, 4.45]`, Debiased L2 ECE `0.66% [0.0, 9.02]`, L1 ECE `1.27%` (one-sided 95% upper bound `<= 7.26%`), PF 1x `1.126 [0.724, 1.552]`, Win Rate `36.51%` (Wilson `[28.62, 45.2]`).
 
 ## Generated Artifacts Manifest
 - **LaTeX Tables (`paper_package/tables/`):** `tab1_exp1_conformal_ablation.tex`, `tab1b_exp1_conformal_sweep.tex`, `tab1c_exp1_stat_tests.tex`, `tab2_exp2_oukhouya_replication.tex`, `tab3_exp3_logo_feature_ablation.tex`, `tab4_exp4_killzone_volbars_stats.tex`, `tab5_exp5_smc_sensitivity_grid.tex`, `tab6_exp6_limitations_cost_audit.tex`, `tab7_r3_forward_oof_and_spread.tex`.

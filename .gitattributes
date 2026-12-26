@@ -1,5 +1,8 @@
 *.json -text
 *.sha256 -text
+*.py -text
+*.csv -text
+SHA256SUMS.txt -text
 *.parquet binary
 *.pdf binary
 *.png binary

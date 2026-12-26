@@ -56,7 +56,14 @@ def main() -> None:
     _run_step("Export 9 Booktabs LaTeX Tables & Appendix", [py, "-u", str(PKG_ROOT / "scripts" / "export_latex_tables.py")])
     _run_step("Generate 9 Vector PDF + 300 DPI PNG Figures", [py, "-u", str(PKG_ROOT / "scripts" / "generate_paper_figures.py")])
     _run_step("Assemble & Audit Overleaf Bundle", [py, "-u", str(PKG_ROOT / "manuscript" / "build_and_audit_overleaf.py")])
-    _run_step("Run Full Unit-Test Verification Suite", [py, "-m", "unittest", "discover", "-s", "tests", "-v"])
+
+    # On a clean repository clone (no raw Parquet vaults), run the self-contained paper_package
+    # regression & integrity suite; when full local vaults exist, run the entire 23-test suite!
+    has_raw_vaults = (LAB_ROOT / "vault_dev" / "altdata" / "cboe_vol_daily.parquet").exists()
+    if has_raw_vaults:
+        _run_step("Run Full 23-Test Workspace Verification Suite", [py, "-m", "unittest", "discover", "-s", "tests", "-v"])
+    else:
+        _run_step("Run Clean-Clone Paper Package Verification Suite", [py, "-m", "unittest", "discover", "-s", "tests", "-p", "test_v18_paper_package.py", "-v"])
     _verify_seal()
     print("\n=== ALL REPRODUCIBILITY STEPS PASSED ===", flush=True)
 

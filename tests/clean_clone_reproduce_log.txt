@@ -1,0 +1,69 @@
+[OK] Verified local SHA-256 contract intact: 22869ae3bea4c8ad115fa3013ce62439179eb36c4c5da2e306d8f00c27a2b0a3
+
+=== STEP: Export 9 Booktabs LaTeX Tables & Appendix ===
+  Wrote tables/tab1_exp1_conformal_ablation.tex
+  Wrote tables/tab1b_exp1_conformal_sweep.tex
+  Wrote tables/tab1c_exp1_stat_tests.tex
+  Wrote tables/tab2_exp2_oukhouya_replication.tex
+  Wrote tables/tab3_exp3_logo_feature_ablation.tex
+  Wrote tables/tab4_exp4_killzone_volbars_stats.tex
+  Wrote tables/tab5_exp5_smc_sensitivity_grid.tex
+  Wrote tables/tab6_exp6_limitations_cost_audit.tex
+  Wrote tables/tab7_r3_forward_oof_and_spread.tex
+  Wrote PAPER_DATA_APPENDIX.md
+
+=== STEP: Generate 9 Vector PDF + 300 DPI PNG Figures ===
+=== GENERATING 9 PUBLICATION-GRADE FIGURES (300 DPI PNG + VECTOR PDF) ===
+  Saved fig1_pipeline_architecture.png + .pdf
+  Saved fig2_killzone_and_volbars.png + .pdf
+  Saved fig3_oukhouya_2026_replication.png + .pdf
+  Saved fig4_equity_drawdown_ablation.png + .pdf
+  Saved fig5_calibration_reliability.png + .pdf
+  Saved fig6_conformal_coverage_sweep.png + .pdf
+  Saved fig7_feature_importance_logo.png + .pdf
+  Saved fig8_prop_twin_dual_clock.png + .pdf
+  Saved fig9_smc_sensitivity_heatmap.png + .pdf
+=== ALL 9 FIGURES COMPLETE ===
+
+=== STEP: Assemble & Audit Overleaf Bundle ===
+  Packaged overleaf_bundle_R4.zip (392.6 KB, 20 files)
+=== WORD COUNT AUDIT ===
+  Abstract words          : 272
+  Main prose (excl tables): 10146
+  Appendix prose          : 545
+    - Introduction                                              : 1074 words
+    - Related Literature and Critical Audit of Prior SMC/ICT Models:  834 words
+    - Data Architecture, Market Friction, and Anti-Leakage Governance:  961 words
+    - Methodology                                               : 2285 words
+    - Pre-Seal Development Results (2020--2024)                 : 1159 words
+    - Hash-Sealed Holdout Verdict and Post-Hoc Diagnostics      : 2011 words
+    - Discussion, Limitations, and Threats to Validity          :  750 words
+    - Conclusion and Future Research                            :  429 words
+    - Declarations                                              :  137 words
+
+=== CITATIONS & BIBLIOGRAPHY ===
+  Verified BibTeX entries : 45 / 45
+  Unique keys cited       : 45 (uncited: [])
+
+=== FIGURES & TABLES IN OVERLEAF BUNDLE ===
+  Figures linked & valid  : 9 / 9
+  External tables linked  : 9 / 9
+  Total labels / refs     : 71 labels, 50 unique refs (undefined: 0)
+
+=== AUDIT VERDICT ===
+  SHA-256 Seal Intact     : 22869ae3bea4c8ad115fa3013ce62439179eb36c4c5da2e306d8f00c27a2b0a3
+  ALL CHECKS PASSED (0 ERRORS)!
+
+=== STEP: Run Clean-Clone Paper Package Verification Suite ===
+[OK] Verified local SHA-256 contract intact: 22869ae3bea4c8ad115fa3013ce62439179eb36c4c5da2e306d8f00c27a2b0a3
+
+=== ALL REPRODUCIBILITY STEPS PASSED ===
+test_01_original_seal_intact_and_ast_clean (test_v18_paper_package.TestV18PaperPackage) ... ok
+test_02_parity_ram_and_exp_outputs (test_v18_paper_package.TestV18PaperPackage) ... ok
+test_03_all_9_figures_8_tables_and_appendix (test_v18_paper_package.TestV18PaperPackage) ... ok
+test_04_r3_forward_oof_spread_cis_and_trade_csv (test_v18_paper_package.TestV18PaperPackage) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.528s
+
+OK

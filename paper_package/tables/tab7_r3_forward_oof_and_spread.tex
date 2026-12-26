@@ -1,24 +1,29 @@
 \begin{table*}[t]
 \centering
-\caption{[POST-HOC SENSITIVITY] Causal OOF Splitting, Conformal Quantile Order-Statistic, and Spread-Timing Sensitivity on Holdout-6 (1/N EW, Standalone NY-Session Sharpe, 1.0x Base Cost). Panel~A contrasts inner 4-fold PurgedKFold OOF (hash-sealed baseline) against strictly forward-only 5-block Expanding-Window OOF ($t_1 < \min t_{0,\text{val}} - 5$ BDays) across Isotonic and Platt calibration and both \texttt{linear} and conservative \texttt{higher} quantile order statistics. Panel~B compares entry-bar median spread ($t+1$) against strictly pre-entry signal-bar median spread ($t$) and P90 spread stress on the 126 active sealed holdout trades.}
+\caption{[POST-HOC SENSITIVITY] Nested Causal OOF Splitting, Conformal Quantile Order-Statistic, and Spread-Timing Sensitivity on Holdout-6 (1/N EW, Standalone NY-Session Sharpe, 1.0x Base Cost). Panel~A compares the hash-sealed specification (\texttt{Outer-Dyn PurgedKF}, where HMM parameters and sample uniqueness are fit once on the outer training window) against \texttt{Nested PurgedKF} and strictly forward-only \texttt{Nested Fwd-Exp} (recomputing uniqueness, time-decay weights, \texttt{avg\_u}, and fold-local HMM strictly inside every inner fold, with forward HMM bars $< \min t_{0,\text{val}} - 7$ days), across both \texttt{linear} and conservative \texttt{higher} quantile order statistics. Panel~B compares entry-bar median spread ($t+1$) against strictly pre-entry signal-bar median spread ($t$) and P90 spread stress on the 126 active sealed holdout trades.}
 \label{tab:r3_sensitivity}
 \begin{tabular}{llrrrrrrrrrr}
 \toprule
-\multicolumn{12}{@{}l}{\textit{Panel A: Inner OOF Splitting (PurgedKFold vs.\ Strictly Forward-Only Expanding) \& Conformal Quantile Method}} \\
+\multicolumn{12}{@{}l}{\textit{Panel A: Outer-Dyn vs.\ Truly Nested PurgedKFold vs.\ Truly Nested Forward-Only OOF \& Quantile Rule}} \\
 \addlinespace[3pt]
 \midrule
 Window & OOF / Calib. / Quantile & Brier & BSS & ECE & Act. & \{1\} & \{0,1\}\% & Cov\% & PF 1x & Tot.\ R & Sh.\ 1x \\
 \midrule
-2022--24 & PurgedKF / Iso / linear & 0.2266 & +0.0151 & 4.21\% & 201 & 0 & 67.7\% & 90.45\% & 1.535 & +16.40 & +1.244 \\
-2022--24 & PurgedKF / Platt / linear & 0.2271 & +0.0130 & 5.21\% & 178 & 0 & 58.2\% & 88.54\% & 1.359 & +10.63 & +0.884 \\
-2022--24 & Fwd-Exp / Iso / linear & 0.2243 & +0.0251 & 3.47\% & 264 & 4 & 92.4\% & 98.09\% & 1.429 & +18.89 & +1.184 \\
-2022--24 & Fwd-Exp / Platt / linear & 0.2265 & +0.0157 & 3.56\% & 234 & 0 & 74.3\% & 92.36\% & 1.440 & +17.26 & +1.122 \\
-2025--26 & PurgedKF / Iso / linear [HS] & 0.2213 & +0.0083 & 1.27\% & 126 & 0 & 85.1\% & 94.79\% & 1.126 & +3.08 & +0.397 \\
-2025--26 & PurgedKF / Iso / higher & 0.2213 & +0.0083 & 1.27\% & 126 & 0 & 85.1\% & 94.79\% & 1.126 & +3.08 & +0.397 \\
-2025--26 & PurgedKF / Platt / linear & 0.2221 & +0.0045 & 1.34\% & 177 & 0 & 74.7\% & 92.71\% & 1.079 & +2.39 & +0.274 \\
-2025--26 & Fwd-Exp / Iso / linear & 0.2266 & -0.0159 & 5.88\% & 230 & 0 & 100.0\% & 100.00\% & 0.957 & -2.20 & -0.179 \\
-2025--26 & Fwd-Exp / Iso / higher & 0.2266 & -0.0159 & 5.88\% & 230 & 0 & 100.0\% & 100.00\% & 0.957 & -2.20 & -0.179 \\
-2025--26 & Fwd-Exp / Platt / linear & 0.2254 & -0.0104 & 4.97\% & 260 & 0 & 97.6\% & 100.00\% & 0.973 & -1.40 & -0.113 \\
+2022--24 & Outer-Dyn PKF / Iso / linear & 0.2266 & +0.0151 & 4.21\% & 201 & 0 & 67.7\% & 90.45\% & 1.535 & +16.40 & +1.244 \\
+2022--24 & Outer-Dyn PKF / Platt / linear & 0.2271 & +0.0130 & 5.21\% & 178 & 0 & 58.2\% & 88.54\% & 1.359 & +10.63 & +0.884 \\
+2022--24 & Nested PKF / Iso / linear & 0.2284 & +0.0073 & 5.39\% & 230 & 3 & 71.1\% & 90.66\% & 1.374 & +12.83 & +0.997 \\
+2022--24 & Nested PKF / Platt / linear & 0.2281 & +0.0085 & 4.07\% & 178 & 0 & 58.6\% & 88.32\% & 1.412 & +11.83 & +0.973 \\
+2022--24 & Nested Fwd-Exp / Iso / linear & 0.2288 & +0.0058 & 3.36\% & 217 & 4 & 87.5\% & 96.18\% & 1.392 & +16.96 & +1.075 \\
+2022--24 & Nested Fwd-Exp / Platt / linear & 0.2275 & +0.0114 & 2.95\% & 241 & 0 & 76.2\% & 93.21\% & 1.445 & +18.38 & +1.166 \\
+2025--26 & Outer-Dyn PKF / Iso / linear [HS] & 0.2213 & +0.0083 & 1.27\% & 126 & 0 & 85.1\% & 94.79\% & 1.126 & +3.08 & +0.397 \\
+2025--26 & Outer-Dyn PKF / Iso / higher & 0.2213 & +0.0083 & 1.27\% & 126 & 0 & 85.1\% & 94.79\% & 1.126 & +3.08 & +0.397 \\
+2025--26 & Outer-Dyn PKF / Platt / linear & 0.2221 & +0.0045 & 1.34\% & 177 & 0 & 74.7\% & 92.71\% & 1.079 & +2.39 & +0.274 \\
+2025--26 & Nested PKF / Iso / linear & 0.2230 & +0.0004 & 3.99\% & 121 & 0 & 86.8\% & 95.49\% & 1.151 & +3.34 & +0.428 \\
+2025--26 & Nested PKF / Iso / higher & 0.2230 & +0.0004 & 3.99\% & 121 & 0 & 86.8\% & 95.49\% & 1.151 & +3.34 & +0.428 \\
+2025--26 & Nested PKF / Platt / linear & 0.2224 & +0.0030 & 2.73\% & 172 & 0 & 74.0\% & 92.36\% & 1.064 & +1.89 & +0.222 \\
+2025--26 & Nested Fwd-Exp / Iso / linear & 0.2320 & -0.0397 & 6.41\% & 248 & 2 & 99.3\% & 99.31\% & 0.883 & -5.33 & -0.500 \\
+2025--26 & Nested Fwd-Exp / Iso / higher & 0.2320 & -0.0397 & 6.41\% & 248 & 2 & 99.3\% & 99.31\% & 0.883 & -5.33 & -0.500 \\
+2025--26 & Nested Fwd-Exp / Platt / linear & 0.2259 & -0.0125 & 4.87\% & 252 & 0 & 97.6\% & 100.00\% & 0.974 & -1.35 & -0.111 \\
 \midrule
 \multicolumn{12}{@{}l}{\textit{Panel B: Execution Spread-Timing Sensitivity on 2025--2026 Sealed Holdout-6 (126 Active Trades; 90.5\% Identical Entry vs.\ Signal Cost)}} \\
 \addlinespace[3pt]

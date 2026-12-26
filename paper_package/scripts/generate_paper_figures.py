@@ -11,6 +11,7 @@ Design Standard:
 from __future__ import annotations
 
 import json
+import os
 import warnings
 from pathlib import Path
 
@@ -25,7 +26,8 @@ import pandas as pd
 
 warnings.filterwarnings("ignore", category=UserWarning)
 
-PKG_ROOT = Path(r"C:\Users\hp\Desktop\Aurion_v18_AltData_SMC_AI\paper_package")
+LAB_ROOT = Path(os.environ.get("AURION_V18_ROOT", str(Path(__file__).resolve().parents[2])))
+PKG_ROOT = LAB_ROOT / "paper_package"
 DATA_DIR = PKG_ROOT / "data"
 FIG_DIR = PKG_ROOT / "figures"
 

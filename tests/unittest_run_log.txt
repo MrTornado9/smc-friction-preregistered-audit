@@ -23,6 +23,6 @@ test_03_dual_clock_mtm_telescoping_and_volbar_parity (test_v18_stage3b_integrity
 test_04_stage3b_ram_ledger_gates_and_verdict_report (test_v18_stage3b_integrity.TestV18Stage3BIntegrity) ... ok
 
 ----------------------------------------------------------------------
-Ran 23 tests in 30.700s
+Ran 23 tests in 30.194s
 
 OK

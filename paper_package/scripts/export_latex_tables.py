@@ -9,11 +9,13 @@ code names in visible table text), and marks provenance explicitly on every tabl
 from __future__ import annotations
 
 import json
+import os
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
-PKG_ROOT = Path(r"C:\Users\hp\Desktop\Aurion_v18_AltData_SMC_AI\paper_package")
+LAB_ROOT = Path(os.environ.get("AURION_V18_ROOT", str(Path(__file__).resolve().parents[2])))
+PKG_ROOT = LAB_ROOT / "paper_package"
 DATA_DIR = PKG_ROOT / "data"
 TAB_DIR = PKG_ROOT / "tables"
 
@@ -291,26 +293,31 @@ def build_all() -> None:
         t6_rows, wide=True,
     ))
 
-    # Table 7: R3 Sensitivity — Strictly Forward-Only Expanding OOF, Quantile Order Statistic, & Spread Timing
+    # Table 7: R4 Sensitivity — Outer-Dyn vs Truly Nested PurgedKFold vs Truly Nested Forward-Only OOF, Quantile & Spread Timing
     aa = r3["audit_a_forward_oof_and_quantile"]
     ab = r3["audit_b_spread_timing"]
     t7_lines = [
         "\\begin{table*}[t]",
         "\\centering",
-        "\\caption{[POST-HOC SENSITIVITY] Causal OOF Splitting, Conformal Quantile Order-Statistic, and Spread-Timing Sensitivity on Holdout-6 (1/N EW, Standalone NY-Session Sharpe, 1.0x Base Cost). "
-        "Panel~A contrasts inner 4-fold PurgedKFold OOF (hash-sealed baseline) against strictly forward-only 5-block Expanding-Window OOF ($t_1 < \\min t_{0,\\text{val}} - 5$ BDays) across Isotonic and Platt calibration and both \\texttt{linear} and conservative \\texttt{higher} quantile order statistics. "
+        "\\caption{[POST-HOC SENSITIVITY] Nested Causal OOF Splitting, Conformal Quantile Order-Statistic, and Spread-Timing Sensitivity on Holdout-6 (1/N EW, Standalone NY-Session Sharpe, 1.0x Base Cost). "
+        "Panel~A compares the hash-sealed specification (\\texttt{Outer-Dyn PurgedKF}, where HMM parameters and sample uniqueness are fit once on the outer training window) against \\texttt{Nested PurgedKF} and strictly forward-only \\texttt{Nested Fwd-Exp} (recomputing uniqueness, time-decay weights, \\texttt{avg\\_u}, and fold-local HMM strictly inside every inner fold, with forward HMM bars $< \\min t_{0,\\text{val}} - 7$ days), across both \\texttt{linear} and conservative \\texttt{higher} quantile order statistics. "
         "Panel~B compares entry-bar median spread ($t+1$) against strictly pre-entry signal-bar median spread ($t$) and P90 spread stress on the 126 active sealed holdout trades.}",
         "\\label{tab:r3_sensitivity}",
         "\\begin{tabular}{llrrrrrrrrrr}",
         "\\toprule",
-        "\\multicolumn{12}{@{}l}{\\textit{Panel A: Inner OOF Splitting (PurgedKFold vs.\\ Strictly Forward-Only Expanding) \\& Conformal Quantile Method}} \\\\",
+        "\\multicolumn{12}{@{}l}{\\textit{Panel A: Outer-Dyn vs.\\ Truly Nested PurgedKFold vs.\\ Truly Nested Forward-Only OOF \\& Quantile Rule}} \\\\",
         "\\addlinespace[3pt]",
         "\\midrule",
         "Window & OOF / Calib. / Quantile & Brier & BSS & ECE & Act. & \\{1\\} & \\{0,1\\}\\% & Cov\\% & PF 1x & Tot.\\ R & Sh.\\ 1x \\\\",
         "\\midrule",
     ]
+    mode_specs = (
+        ("PURGED_KFOLD", "Outer-Dyn PKF"),
+        ("NESTED_PURGED_KFOLD", "Nested PKF"),
+        ("NESTED_FORWARD_EXPANDING", "Nested Fwd-Exp"),
+    )
     for win_k, win_lbl in (("summary_dev_2022_2024", "2022--24"), ("summary_blind", "2025--26")):
-        for mode_k, mode_lbl in (("PURGED_KFOLD", "PurgedKF"), ("FORWARD_EXPANDING", "Fwd-Exp")):
+        for mode_k, mode_lbl in mode_specs:
             for cal_k, cal_lbl in (("ISOTONIC", "Iso"), ("PLATT", "Platt")):
                 cd = aa[win_k][mode_k]["calibrators"][cal_k]
                 qm_list = ("linear", "higher") if (win_k == "summary_blind" and cal_k == "ISOTONIC") else ("linear",)
@@ -491,15 +498,19 @@ def build_all() -> None:
         rm = "---" if a.get("med_roll_usd") is None else f"${a['med_roll_usd']:.2f}"
         md.append(f"| {a['asset']} | {a['spread_audit_tf']} | {a['c2a_h4_pct']:.2f}% | {a['pct_nonzero_z3']:.1f}% | {a['n_roll_bars_z3']} | ${a['med_norm_usd']:.2f} | ${a['p90_norm_usd']:.2f} | {rm} | ${a['floor_sp_usd']:.2f} | ${a['comm_rt_usd']:.2f} |")
 
+    nf_iso = aa["summary_blind"]["NESTED_FORWARD_EXPANDING"]["calibrators"]["ISOTONIC"]
+    np_iso = aa["summary_blind"]["NESTED_PURGED_KFOLD"]["calibrators"]["ISOTONIC"]
+    ac = r3["audit_c_blind_bootstrap_cis"]
     md += [
         "",
-        "## Revision R3 — Reviewer #2 Sensitivity Audits & Trade-Level Export",
+        "## Revision R4 — Truly Nested Causal OOF Audits, Debiased Calibration CIs & Trade-Level Export",
         "",
         f"- **Trade-Level CSV Export:** `{r3['trade_level_csv_summary']['path']}` (`{r3['trade_level_csv_summary']['total_rows']}` rows across 2020–2026; `{r3['trade_level_csv_summary']['blind_rows']}` holdout rows, `{r3['trade_level_csv_summary']['blind_active']}` active, `PF = {r3['trade_level_csv_summary']['blind_pf_1x']:.3f}`, `Total R = {r3['trade_level_csv_summary']['blind_total_r_1x']:+.4f}`, `SHA-256 = {r3['trade_level_csv_summary']['sha256']}`).",
-        f"- **Forward-Only Expanding OOF (2025–2026 Holdout, Isotonic):** `Brier = {aa['summary_blind']['FORWARD_EXPANDING']['calibrators']['ISOTONIC']['brier']:.4f}`, `BSS = {aa['summary_blind']['FORWARD_EXPANDING']['calibrators']['ISOTONIC']['bss']:+.4f}`, `ECE = {aa['summary_blind']['FORWARD_EXPANDING']['calibrators']['ISOTONIC']['ece_pct']:.2f}%`, `PF 1x = {aa['summary_blind']['FORWARD_EXPANDING']['calibrators']['ISOTONIC']['quantile_methods']['linear']['1x']['pf']:.3f}`, `Total R = {aa['summary_blind']['FORWARD_EXPANDING']['calibrators']['ISOTONIC']['quantile_methods']['linear']['1x']['total_r']:+.2f}`, `Sharpe = {aa['summary_blind']['FORWARD_EXPANDING']['calibrators']['ISOTONIC']['quantile_methods']['linear']['1x']['sharpe']:+.3f}`, `{{1}} = 0`, Verdict = `NO_GO`.",
-        f"- **Conformal Quantile Order Statistic (`higher` vs `linear`, Sealed Holdout):** Bit-for-bit identical (`Act=126`, `PF=1.126`, `R=+3.08`, `Sh=+0.397`, `{{1}}=0`, `cov=94.79%`).",
+        f"- **Truly Nested PurgedKFold OOF (2025–2026 Holdout, Isotonic):** `Brier = {np_iso['brier']:.4f}`, `BSS = {np_iso['bss']:+.4f}`, `ECE = {np_iso['ece_pct']:.2f}%`, `PF 1x = {np_iso['quantile_methods']['linear']['1x']['pf']:.3f}`, `Total R = {np_iso['quantile_methods']['linear']['1x']['total_r']:+.2f}`, `Sharpe = {np_iso['quantile_methods']['linear']['1x']['sharpe']:+.3f}`, `{{1}} = {np_iso['quantile_methods']['linear']['n_conf1']}`, Verdict = `NO_GO`.",
+        f"- **Truly Nested Forward-Only Expanding OOF (2025–2026 Holdout, Isotonic):** `Brier = {nf_iso['brier']:.4f}`, `BSS = {nf_iso['bss']:+.4f}`, `ECE = {nf_iso['ece_pct']:.2f}%`, `PF 1x = {nf_iso['quantile_methods']['linear']['1x']['pf']:.3f}`, `Total R = {nf_iso['quantile_methods']['linear']['1x']['total_r']:+.2f}`, `Sharpe = {nf_iso['quantile_methods']['linear']['1x']['sharpe']:+.3f}`, `{{1}} = {nf_iso['quantile_methods']['linear']['n_conf1']}`, Verdict = `NO_GO`.",
+        f"- **Conformal Quantile Order Statistic (`higher` vs `linear`, All 3 Modes in Holdout):** Bit-for-bit identical trade counts, coverage, PF, Total R, and Sharpe.",
         f"- **Pre-Entry Signal-Bar Spread Sensitivity:** `PF = {ab['regimes_blind_m1_conf90']['STRICT_PRE_ENTRY_SIG_MED_FLOOR']['pf']:.3f}` (`mean |diff| = {ab['mean_abs_cost_diff_r_ent_vs_sig']:.5f}R`, `{ab['pct_trades_identical_cost_ent_vs_sig']:.2f}%` identical costs); pre-entry P90 stress `PF = {ab['regimes_blind_m1_conf90']['STRICT_PRE_ENTRY_SIG_P90_FLOOR']['pf']:.3f}`.",
-        f"- **Holdout 95% Bootstrap CIs (`B=5,000, b=5`):** Brier `{r3['audit_c_blind_bootstrap_cis']['brier']['obs']} {r3['audit_c_blind_bootstrap_cis']['brier']['ci95']}`, BSS `{r3['audit_c_blind_bootstrap_cis']['bss']['obs']:+.4f} {r3['audit_c_blind_bootstrap_cis']['bss']['ci95']}`, ECE `{r3['audit_c_blind_bootstrap_cis']['ece_pct']['obs']}% {r3['audit_c_blind_bootstrap_cis']['ece_pct']['ci95']}`, PF 1x `{r3['audit_c_blind_bootstrap_cis']['pf_1x']['obs']} {r3['audit_c_blind_bootstrap_cis']['pf_1x']['ci95']}`, Win Rate `{r3['audit_c_blind_bootstrap_cis']['win_rate_pct_boot']['obs']}%` (Wilson `{r3['audit_c_blind_bootstrap_cis']['win_rate_pct_wilson95']}`).",
+        f"- **Holdout 95% CIs (`B=5,000, b=5`):** Brier `{ac['brier']['obs']} {ac['brier']['ci95']}`, BSS `{ac['bss']['obs']:+.4f} {ac['bss']['ci95']}`, CITL `{ac['citl_pct']['obs']:+.2f}% {ac['citl_pct']['ci95']}`, Debiased L2 ECE `{ac['ece_l2_debiased_pct']['obs']:.2f}% {ac['ece_l2_debiased_pct']['ci95']}`, L1 ECE `{ac['ece_pct']['obs']:.2f}%` (one-sided 95% upper bound `<= {ac['ece_pct']['upper95_onesided']:.2f}%`), PF 1x `{ac['pf_1x']['obs']} {ac['pf_1x']['ci95']}`, Win Rate `{ac['win_rate_pct_boot']['obs']}%` (Wilson `{ac['win_rate_pct_wilson95']}`).",
         "",
         "## Generated Artifacts Manifest",
         "- **LaTeX Tables (`paper_package/tables/`):** `tab1_exp1_conformal_ablation.tex`, `tab1b_exp1_conformal_sweep.tex`, `tab1c_exp1_stat_tests.tex`, `tab2_exp2_oukhouya_replication.tex`, `tab3_exp3_logo_feature_ablation.tex`, `tab4_exp4_killzone_volbars_stats.tex`, `tab5_exp5_smc_sensitivity_grid.tex`, `tab6_exp6_limitations_cost_audit.tex`, `tab7_r3_forward_oof_and_spread.tex`.",
