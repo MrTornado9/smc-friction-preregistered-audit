@@ -1,9 +1,12 @@
 # When Smart-Money Concepts Meet Market Friction: A Hash-Sealed Multi-Asset Audit with Calibrated Meta-Labeling
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25670327.svg)](https://doi.org/10.5281/zenodo.25670327)
+
 **Author:** Kareem Said Ahmed Esa  
 Department of Bioinformatics, Faculty of Artificial Intelligence, Delta University for Science and Technology, Egypt  
 **Contact:** `ahuesa7@gmail.com`  
-**Release:** `v1.2.1` (December 2026 — Preprint-Ready Final Release)
+**Release:** `v1.2.1` (December 2026 — Preprint-Ready Final Release)  
+**Archival DOI:** [`10.5281/zenodo.25670327`](https://doi.org/10.5281/zenodo.25670327) (Concept DOI: [`10.5281/zenodo.25670326`](https://doi.org/10.5281/zenodo.25670326))
 
 ---
 
