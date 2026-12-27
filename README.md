@@ -1,12 +1,12 @@
 # When Smart-Money Concepts Meet Market Friction: A Hash-Sealed Multi-Asset Audit with Calibrated Meta-Labeling
 
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25670327.svg)](https://doi.org/10.5281/zenodo.25670327)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25670326.svg)](https://doi.org/10.5281/zenodo.25670326)
 
 **Author:** Kareem Said Ahmed Esa  
 Department of Bioinformatics, Faculty of Artificial Intelligence, Delta University for Science and Technology, Egypt  
-**Contact:** `ahuesa7@gmail.com`  
-**Release:** `v1.2.1` (December 2026 — Preprint-Ready Final Release)  
-**Archival DOI:** [`10.5281/zenodo.25670327`](https://doi.org/10.5281/zenodo.25670327) (Concept DOI: [`10.5281/zenodo.25670326`](https://doi.org/10.5281/zenodo.25670326))
+**Contact:** `ai4231569@deltauniv.edu.eg`  
+**Release:** `v1.2.2` (December 2026 — Final Preprint Archival Release)  
+**Archival Concept DOI (Always Latest):** [`10.5281/zenodo.25670326`](https://doi.org/10.5281/zenodo.25670326) (v1.2.1 DOI: [`10.5281/zenodo.25670327`](https://doi.org/10.5281/zenodo.25670327))
 
 ---
 
@@ -45,7 +45,7 @@ sha256sum -c SHA256SUMS.txt
 Get-Content .\reports\v18_stage3b_preregistration.sha256
 ```
 
-> **Exact Hash Scope & Honest Timestamping Note:** `reports/v18_stage3b_preregistration.sha256` certifies bit-for-bit integrity of the locked JSON specification (`reports/v18_stage3b_preregistration_sealed.json`) only; it does not hash the execution script prior to runtime. Release `v1.2.0` adds [`SHA256SUMS.txt`](SHA256SUMS.txt) hashing all core Python scripts, paper-package scripts, trade-level CSV exports, and sealed JSON artifacts for archival provenance. The GitHub commit timestamp anchors the public release going forward and does **not** retroactively prove local pre-unseal file creation timestamps prior to publication (disclosed explicitly in Section 7.6 of the manuscript).
+> **Exact Hash Scope, Legacy Slug & Honest Timestamping Note:** The legacy repository slug `smc-friction-preregistered-audit` refers to this **locally hash-sealed retrospective holdout audit** (not an externally timestamped prospective pre-registration). `reports/v18_stage3b_preregistration.sha256` certifies bit-for-bit integrity of the locked JSON specification (`reports/v18_stage3b_preregistration_sealed.json`) only; it does not hash the execution script prior to runtime. Releases `v1.2.0+` add [`SHA256SUMS.txt`](SHA256SUMS.txt) hashing all core Python scripts, paper-package scripts, trade-level CSV exports, compiled PDF, and sealed JSON artifacts for archival provenance. The GitHub commit timestamp and Zenodo DOI ([`10.5281/zenodo.25670327`](https://doi.org/10.5281/zenodo.25670327)) anchor the public archive going forward and do **not** retroactively prove local pre-unseal file creation timestamps prior to publication (disclosed explicitly in Section 7.6 of the manuscript).
 
 ---
 
@@ -86,10 +86,10 @@ Get-Content .\reports\v18_stage3b_preregistration.sha256
 │   ├── tables/                            # 9 publication-ready booktabs .tex tables
 │   ├── figures/                           # 9 vector PDF + 300 DPI PNG figures
 │   ├── PAPER_DATA_APPENDIX.md             # Consolidated numeric data appendix
-│   └── manuscript/                        # Overleaf-ready main.tex, references.bib (45 refs), main.pdf (43 pp.), audit script
+│   └── manuscript/                        # Overleaf-ready main.tex, references.bib (45 refs), main.pdf (44 pp.), audit script
 ├── DATA_MANIFEST.md                       # Complete keyless data provenance & publication lag manifest
 ├── requirements.txt                       # Exact pinned core scientific libraries
-├── CITATION.cff                           # Machine-readable citation metadata (v1.2.1)
+├── CITATION.cff                           # Machine-readable citation metadata (v1.2.2)
 ├── LICENSE                                # MIT (code) + CC-BY-4.0 note (manuscript & figures)
 └── .gitattributes                         # Binary / -text rules preserving SHA-256 across OSes
 ```

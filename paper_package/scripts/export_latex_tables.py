@@ -301,7 +301,8 @@ def build_all() -> None:
         "\\centering",
         "\\caption{[POST-HOC SENSITIVITY] Nested Causal OOF Splitting, Conformal Quantile Order-Statistic, and Spread-Timing Sensitivity on Holdout-6 (1/N EW, Standalone NY-Session Sharpe, 1.0x Base Cost). "
         "Panel~A compares the hash-sealed specification (\\texttt{Outer-Dyn PurgedKF}, where HMM parameters and sample uniqueness are fit once on the outer training window) against \\texttt{Nested PurgedKF} and strictly forward-only \\texttt{Nested Fwd-Exp} (recomputing uniqueness, time-decay weights, \\texttt{avg\\_u}, and fold-local HMM strictly inside every inner fold, with forward HMM bars $< \\min t_{0,\\text{val}} - 7$ days), across both \\texttt{linear} and conservative \\texttt{higher} quantile order statistics. "
-        "Panel~B compares entry-bar median spread ($t+1$) against strictly pre-entry signal-bar median spread ($t$) and P90 spread stress on the 126 active sealed holdout trades.}",
+        "Panel~B compares entry-bar median spread ($t+1$) against strictly pre-entry signal-bar median spread ($t$) and P90 spread stress on the 126 active sealed holdout trades. "
+        "Development row \\texttt{2022--24 Outer-Dyn PKF / Iso} reports standalone active-session Sharpe ($+1.244$, 869 sessions, $+16.40\\text{R}$) on the continuous 2020--2026 timeline, reconciling exactly with Table~\\ref{tab:exp1_ablation} ($+1.209$, 920 union sessions) and Table~\\ref{tab:s2_s3a_summary} ($+1.303$, truncated pre-2025 $+17.05\\text{R}$; see Footnote~1).}",
         "\\label{tab:r3_sensitivity}",
         "\\begin{tabular}{llrrrrrrrrrr}",
         "\\toprule",

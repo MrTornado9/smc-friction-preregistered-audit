@@ -1,6 +1,6 @@
 # Causal Multi-Asset Audit Framework — Master Paper Data Appendix
 
-- **Generated (UTC):** `2026-12-26T21:05:24.535988+00:00`
+- **Generated (UTC):** `2026-12-27T16:59:08.599911+00:00`
 - **Original Stage 3B SHA-256 Seal Verified Unchanged:** `22869ae3bea4c8ad115fa3013ce62439179eb36c4c5da2e306d8f00c27a2b0a3`
 - **Official Blind Verdict (`[PRE-REGISTERED BLIND]`):** **`NO_GO`** (unchanged; post-hoc ablations do NOT overturn this verdict)
 - **Peak RAM:** `226.72 MB` (`< 1,024 MB`)
